@@ -19,12 +19,15 @@ Use this skill for business/KPI questions answered by specific analytics cuts ov
 
 - these are workspace-scoped read-only cuts; do not ask for workspace/owner ids.
 - date filters are `startDate` / `endDate` (ISO date strings); backend clamps start to two-years-ago and end to today/tomorrow, so out-of-range dates are silently trimmed.
+- date filters are instants: cut days at the seller's local midnight with the offset written out (Brazil: `startDate = 2026-11-13T00:00:00-03:00`, `endDate = 2026-11-27T23:59:59.999-03:00`), the same window in every tool of the answer (`transactionPeriod` / `from` / `to` included). A bare date or `Z` midnight ends the last day at 21:00 Brasília and drops its evening sales.
 - comparison tools (`analytics_sales_metrics`, `analytics_leads_metrics`, `analytics_messages_metrics`) take a current window plus a `previousStartDate` / `previousEndDate` window; set both windows explicitly for honest growth reads.
 - `projectSlugs`, `funnelIds`, `pageIds` are optional array filters; empty means whole workspace.
 - percentage fields are 0..1 fractions (multiply by 100 for display); money fields are already amounts, not cents-strings.
 - revenue splits: `analytics_total_sales` returns `totalInSales` (internal/native), `totalExternalSales` (imported platforms, with `externalBreakdown` per platform), and `totalRevenue` (sum). State which one you mean.
 - there is no direct "lost/refused revenue" cut in this skill; `previousPeriodGrowth` (in `analytics_sales_metrics`) can be negative but means decline vs the prior window, not lost money.
 - `analytics_top_products` `limit` defaults 5 (max 100); `analytics_sales_pages` `limit` defaults 5 (max 20).
+- `analytics_sales_metrics` `totalAmount` / per-product `totalSales` = paid sales at the my-sales value (installment interest excluded); `totalProductsSold` = paid orders.
+- `analytics_top_products` = Overview-card ranking, NOT a sales ledger: paid only, but `totalSales` = offer list price (coupon not deducted), `totalNumberSales` / `totalProductsSold` count each order-bump item as a sale, `yearSales` = Jan 1 → window end (never the period). Missing `startDate`/`endDate` → silently 2 years. Its numbers never answer "quanto vendi" and do not reconcile with Minhas Vendas.
 
 ## Sales overview bundle (MANDATORY)
 
@@ -50,7 +53,8 @@ Run in the SAME Code Mode script, same window + filters:
 1. Sales-overview question → run the bundle above. Otherwise map the question to the narrowest tool:
    - revenue-only cut ("só o faturamento") -> `analytics_total_sales` for the range (headline revenue: internal + external + total), or `analytics_sales_metrics` when they also want conversion, top product, or growth vs a prior period.
    - "quantos leads" / lead conversion / lead price -> `analytics_leads_metrics`; lead-engagement overview across lists -> `analytics_leads_overview`.
-   - "top produtos" / best sellers -> `analytics_top_products`.
+   - "quanto vendi" scoped by product ("sem o produto X", "só do produto Y", "por produto") -> total from `mcp__plugin_clickmax_clickmax__dashboard_my_sales_aggregations` + per-product split from `mcp__plugin_clickmax_clickmax__insights_top_offers` with `groupBy = product` and a `limit` that covers every product, same window for both; excluding = total − the excluded products' `revenue` / `quantity`. Both are paid-only and match Minhas Vendas.
+   - "top produtos" / best sellers -> `mcp__plugin_clickmax_clickmax__insights_top_offers` with `groupBy = product`; `analytics_top_products` only when the user asks for the Overview card ranking itself.
    - "desempenho do funil" -> `analytics_funnel` (step + aggregate stats + sales history).
    - messaging engagement -> `analytics_messages_metrics`; automation reach/executions -> `analytics_flows_overview`.
    - campaign open/click rate, per-channel delivery/open/bounce, WhatsApp template reads -> see `### Campaign and message performance`.
@@ -64,7 +68,7 @@ Run in the SAME Code Mode script, same window + filters:
 - Sales performance with comparison: use `mcp__plugin_clickmax_clickmax__analytics_sales_metrics` with `startDate`/`endDate` for the current window and `previousStartDate`/`previousEndDate` for the prior window; read `totalAmount`, `salesConversionPercentage`, `totalProductsSold`, `products`, `topConversionProduct`, and `previousPeriodGrowth`.
 - Lead metrics: use `mcp__plugin_clickmax_clickmax__analytics_leads_metrics` with the same window/previous-window pattern plus optional `funnelIds` / `pageIds`; read `totalLeads`, `leadConversionPercentage`, `leadAveragePrice`, and `leadsPerMonth`.
 - Lead-engagement overview: use `mcp__plugin_clickmax_clickmax__analytics_leads_overview` with `startDate`/`endDate` for engaged contacts, active flows, and per-list engagement.
-- Top products: use `mcp__plugin_clickmax_clickmax__analytics_top_products` with `startDate`/`endDate`, optional `funnelIds` or `productId`, and `limit` for how many to rank.
+- Overview-card product ranking: use `mcp__plugin_clickmax_clickmax__analytics_top_products` with BOTH `startDate`/`endDate`, optional `funnelIds` or `productId`, and `limit` for how many to rank; label it as the Overview ranking, never as revenue.
 - Funnel performance: use `mcp__plugin_clickmax_clickmax__analytics_funnel` with `funnelIds` and/or `projectSlugs` plus the date window; read `steps`, `stats`, and `salesHistory`.
 - Messaging engagement: use `mcp__plugin_clickmax_clickmax__analytics_messages_metrics` with window + previous window; read `totalMessagesSent` and per-channel (`mail`, `whatsApp`, `telegram`) engaged percentages.
 - Automation reach: use `mcp__plugin_clickmax_clickmax__analytics_flows_overview` with `projectSlugs` and the window for `activeFlows`, `totalExecutions`, and `topFlows`.
@@ -106,6 +110,7 @@ Run in the SAME Code Mode script, same window + filters:
 - Comparison tools need both windows; a missing previous window makes growth meaningless.
 - Do not invent refund, chargeback, or abandoned-cart totals — take them only from `recovery_recoverable_revenue`.
 - Backend clamps dates to the last two years; flag it if the user asked for older data.
+- Do not explain a number mismatch by claiming a sales tool mixes statuses (pending, refused, abandoned): every sales tool here is paid-only. Mismatches come from the window (timezone cut of the last day), coupon discount, or order-bump items counted as sales; re-read with the my-sales tools instead of guessing.
 - Never compare a campaign open rate (`broadcasts_list`, over sent) with a `messages_metrics` open rate (over reached, campaigns + automations) as if they were the same number: different denominators and scopes.
 
 ## Anti-patterns
@@ -119,4 +124,4 @@ Run in the SAME Code Mode script, same window + filters:
 
 ---
 
-Clickmax skill revision: `727937516234`
+Clickmax skill revision: `b47bfb82ab74`

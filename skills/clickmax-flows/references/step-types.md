@@ -67,6 +67,9 @@
   - `grantClassroomAccess` -> `{ classroomIds, sendAccessEmail? }` | `classroomIds` 1..20, ALL must belong to the workspace or the whole step is a no-op | `sendAccessEmail` default `true` (sent only when the contact gains a new portal). The contact needs an e-mail (it is the login), else no-op.
   - `revokeClassroomAccess` -> `{ classroomIds }` (1..20) — removes the contact from those classrooms, and from the portal when no classroom is left there. Needs the contact's e-mail; unknown classrooms are ignored.
 
+  Integrator (only `cxIntegrator` users; save stamps the author or rejects → never create it unasked):
+  - `grantClickmaxPlan` -> `{ planId, offerId, durationDays, name, email, telephone? }` | creates/reuses the contact's Clickmax account + courtesy plan for `durationDays` (then due at the offer price; unpaid → Free after tolerance) | paid plan already active → no-op | `planId`/`offerId` = plan + official offer enabled for that integrator in the admin.
+
   Team:
   - `emailTeammate` -> `{ userId, subject, body }` — SYSTEM e-mail (Clickmax layout and sender) to a workspace member, not to the lead: no credits, no unsubscribe check, nothing in the contact's conversation. `userId` = `id` from `workspace_members_list`; not an active member → no-op. `subject` 1..200, `body` 1..5000, PLAIN text (no HTML; line breaks kept), both with variables; resolving empty → no-op.
 

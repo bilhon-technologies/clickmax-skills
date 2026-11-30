@@ -105,7 +105,7 @@ Sem esses passos, a cópia local fica parada na versão instalada e a IA segue o
 - **clickmax-scheduling** — Use when the user wants to create, list, edit or configure a scheduling agenda (booking page), or get its public link or the embed code to show it on an external site.
 - **clickmax-seller-subscriptions** — Use when the user wants to inspect, chart, or cancel customer subscriptions sold through Clickmax.
 - **clickmax-social** — Use when the user wants to write, approve, schedule, publish or retry social posts, answer post comments, manage queue, templates, goals or social reports in Clickmax.
-- **clickmax-studio** — Use when the user wants to plan, write, review, approve, produce, schedule or measure content in the Cx Studio pauta — editorial lines, the idea inbox, scripts, the video of a script, or the monthly results of a brand.
+- **clickmax-studio** — Use when the user wants to plan, write, review, approve, produce, schedule or measure content in the Cx Studio pauta or Produção — editorial lines, ideas, scripts/posts, the video or images, or the monthly results of a brand.
 - **clickmax-support** — Use when the user asks a how-to, troubleshooting, or "why isn't this working" support question about using Clickmax, and the answer should come from the help center.
 - **clickmax-tags** — Use when the user wants to inspect, X-ray usage of, create, update, delete, clone, or apply CRM tags to leads in Clickmax.
 - **clickmax-team-members** — Use when the user asks who is on the workspace team, how a specific teammate is doing (open opportunities, recent activity, last access), or needs to resolve a person to the right id before acting on their opportunities, tasks, files or shares.

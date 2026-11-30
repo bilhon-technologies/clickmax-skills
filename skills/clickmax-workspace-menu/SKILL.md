@@ -21,11 +21,11 @@ Changes to the menu every member of the workspace sees (Settings › Personaliza
 
 ## Execute guide
 
-1. `workspace_personalization_get_draft`. If `hasDraft` is true, there are unpublished changes that may be someone else's: mention them before adding yours.
+1. `workspace_personalization_get_draft`. `hasDraft` also turns true when only colors are pending: if the draft `nav` differs from the published one (`workspace_personalization_get`), there are unpublished menu changes that may be someone else's; mention them before adding yours.
 2. Resolve each name the user said to an id. Match it against the current name (override `label` in `modules`/`groups`/`items`/`custom*`, else the catalog `label`). If two entries share a name, use `kind` and `parent` to tell them apart, or ask.
 3. Build the new `nav` from the one you read, changing only what was asked, and send it whole with `workspace_personalization_update_draft`. Leaving a key out resets that part to the default menu.
 4. Check the returned draft for your change.
-5. Summarize the change and ask before `workspace_personalization_publish`, unless the user already asked to publish. Publishing also publishes any color changes waiting in the draft, except when they have contrast below 3:1: the response says `themeHeld: true`, the menu goes live and the colors stay in the draft. Tell the user to fix them in Settings › Personalization.
+5. Summarize the change and ask before `workspace_personalization_publish`, unless the user already asked to publish. Publishing sends only the menu live; pending color changes stay in the draft until the user publishes them in Settings › Personalization.
 
 ## Report
 
@@ -36,7 +36,7 @@ Describe the result in menu terms the user sees ("Webinar no longer shows in the
 - Custom SVG icons need a file upload from the browser. Tools only take the built-in icon keys listed in the tool description.
 - `rail` lists every module once. When reordering, keep all the module ids you read, including created ones.
 - Only one nesting level: an item that already has children cannot become a sub-item.
-- `workspace_personalization_discard_draft` throws away every pending change, the admin's too. Confirm first.
+- `workspace_personalization_discard_draft` throws away every pending menu change, the admin's too; pending colors stay. Confirm first.
 
 ## Anti-patterns
 
@@ -48,4 +48,4 @@ Describe the result in menu terms the user sees ("Webinar no longer shows in the
 
 ---
 
-Clickmax skill revision: `fb5eb66116b3`
+Clickmax skill revision: `a949d173fe17`

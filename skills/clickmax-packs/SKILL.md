@@ -100,4 +100,4 @@ Imports stay pinned to the version they imported. When the author publishes a ne
 
 ---
 
-Clickmax skill revision: `5f691e0e1640`
+Clickmax skill revision: `751187381745`

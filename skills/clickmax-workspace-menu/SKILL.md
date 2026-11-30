@@ -25,7 +25,7 @@ Changes to the menu every member of the workspace sees (Settings › Personaliza
 2. Resolve each name the user said to an id. Match it against the current name (override `label` in `modules`/`groups`/`items`/`custom*`, else the catalog `label`). If two entries share a name, use `kind` and `parent` to tell them apart, or ask.
 3. Build the new `nav` from the one you read, changing only what was asked, and send it whole with `workspace_personalization_update_draft`. Leaving a key out resets that part to the default menu.
 4. Check the returned draft for your change.
-5. Summarize the change and ask before `workspace_personalization_publish`, unless the user already asked to publish. Publishing also publishes any color changes waiting in the draft.
+5. Summarize the change and ask before `workspace_personalization_publish`, unless the user already asked to publish. Publishing also publishes any color changes waiting in the draft, except when they have contrast below 3:1: the response says `themeHeld: true`, the menu goes live and the colors stay in the draft. Tell the user to fix them in Settings › Personalization.
 
 ## Report
 
@@ -48,4 +48,4 @@ Describe the result in menu terms the user sees ("Webinar no longer shows in the
 
 ---
 
-Clickmax skill revision: `b47bfb82ab74`
+Clickmax skill revision: `5f691e0e1640`

@@ -108,4 +108,4 @@ Common flow (super-prompt "portal completo"): `portals_check_subdomain` → `por
 
 ---
 
-Clickmax skill revision: `b47bfb82ab74`
+Clickmax skill revision: `5f691e0e1640`

@@ -36,6 +36,8 @@ Describe the result in menu terms the user sees ("Webinar no longer shows in the
 - Custom SVG icons need a file upload from the browser. Tools only take the built-in icon keys listed in the tool description.
 - `rail` lists every module once. When reordering, keep all the module ids you read, including created ones.
 - Only one nesting level: an item that already has children cannot become a sub-item.
+- Max is fixed at the top and not in `rail`; `modules.max.hidden` is the only way to take it off the menu.
+- `home` = the workspace home screen (opens at the workspace root and on the logo): one module, item or `max` id. Without it, or when it is hidden or locked for a member, the first screen of the menu opens.
 - `workspace_personalization_discard_draft` throws away every pending menu change, the admin's too; pending colors stay. Confirm first.
 
 ## Anti-patterns
@@ -48,4 +50,4 @@ Describe the result in menu terms the user sees ("Webinar no longer shows in the
 
 ---
 
-Clickmax skill revision: `4b8d03bdb099`
+Clickmax skill revision: `4ddb007f8009`

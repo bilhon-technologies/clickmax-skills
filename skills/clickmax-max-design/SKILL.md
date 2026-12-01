@@ -45,11 +45,15 @@ Not this skill:
 
 ### Clickmax App (opens inside the Clickmax panel)
 
-- Call `max_design_clickmax_app` with `action: "enable"` first. It writes `.clickmax/app.json` and the SDK files (`src/lib/clickmax-app.ts` for the page, `src/server/clickmax.ts` for the server) and returns the catalogs: copy permission names from `capabilityCatalog`, panel buttons from `actionCatalog`, roles from `roleCatalog`, schedules and events from `automationCatalog`. Never invent names (contacts are `leads`).
-- Page: call `startClickmax()` once on mount, follow the panel theme (`onClickmaxTheme`) and the workspace colors the SDK writes as CSS variables (`--clickmax-primary`, `--clickmax-background`, `--clickmax-text`…, always with a fallback), and call the backend with `clickmaxFetch('/api/...')`. Outside the panel, gate on `onClickmaxAuth` and offer `loginWithClickmax()`.
+- Call `max_design_clickmax_app` with `action: "enable"` first. It writes `.clickmax/app.json` and the SDK files (`src/lib/clickmax-app.ts` for the page, `src/server/clickmax.ts` for the server) and returns the catalogs: copy permission names from `capabilityCatalog`, panel buttons from `actionCatalog`, roles from `roleCatalog`, schedules and events from `automationCatalog`. Never invent names (contacts are `leads`). It also returns `guide`, the app rules it writes to `.clickmax/APP.md`: read it and follow it; on conflict it wins over this section.
+- Page: call `startClickmax()` once on mount, toggle the `dark` class on `<html>` in `onClickmaxTheme`, and call the backend with `clickmaxFetch('/api/...')`. Outside the panel, gate on `onClickmaxAuth` and offer `loginWithClickmax()`.
+- Interface: the shadcn/ui components in `src/components/ui` (Button, Input, Select, Dialog, Tabs, Table, Card, Badge…) + Tailwind; never a hand-written button, field, select or table. Colors only through the theme tokens of `src/styles.css` (`bg-primary`, `text-muted-foreground`, `border-border`), which read the workspace colors (`--clickmax-*`). The workspace primary can be light (lime, yellow): `primary` only as a fill under `text-primary-foreground`, never `text-primary` on the background. A project without `src/components/ui` (older template): write each component there in shadcn's shape, with the tokens mapped to `var(--clickmax-*, <fallback>)`.
+- Modals: never an overlay drawn inside the app (it darkens only the iframe, not the panel). `openClickmaxModal({ path, title, size })` opens a screen of this app in the panel modal; that screen reads `surface: 'modal'` from `onClickmaxContext`, renders only body and footer (the panel draws title and close) and ends with `closeClickmax({ refresh: true })` after a change; the page behind reloads in `onClickmaxRefresh`. Panel buttons (`actions`) open their `path` the same way (`surface: 'action'`).
+- Records and messages: `openClickmax('lead' | 'opportunity' | 'scheduled-call' | 'custom-object-record', id)` instead of a link to a panel URL; `showClickmaxToast` for feedback. A screen kept in React state goes in the query (`/?tela=…`) with `setClickmaxPath`, so reopening from the panel lands on it (only prerendered routes exist).
 - Server: mount the SDK routes in the Hono app (the bridge reads `/api/clickmax/config`); in each handler `const api = await clickmax(c)` then `api.get('/v0/...')`, wrapped in `try`/`catch` returning `clickmaxErrorResponse(c, error)`. Return only what the page needs.
 - Data the app keeps = custom objects declared in `.clickmax/app.json` `objects`, created by the publish; never create them at runtime. Find them at runtime by `appKey`/key, never hardcode the generated `apiName`.
-- Access = the app's permission AND the person's permission, checked on every call. A 403 → add the permission to the manifest or tell the user which role lacks it.
+- Access = the app's permission AND the person's permission, checked on every call. A 403 → add the permission to the manifest or tell the user which role lacks it. Some routes check a permission with another name: `/v0/leads/search` needs `segments:read`.
+- API reads: `custom-object-records/query` does not filter by field (read the object and filter in the server, within the 20 fetches); `custom-object-records/get` returns each value in its typed column (`textValue`, `numberValue`, `dateValue`, `jsonValue`), not in `value` as the query does.
 - Credentials (`APP_CLIENT_ID`/`APP_CLIENT_SECRET`) are created and saved by the platform; never ask the user for them.
 
 ### Publish
@@ -79,7 +83,8 @@ Not this skill:
 - Editing `.clickmax/config.json`, the plugin version or the lockfile by hand to "fix" a build.
 - Putting API keys in a config file or in page code.
 - Publishing to test; build locally instead.
+- A Clickmax App with a modal drawn inside the iframe, hand-written form controls, or colors hardcoded instead of the theme tokens.
 
 ---
 
-Clickmax skill revision: `a949d173fe17`
+Clickmax skill revision: `b04a7ef58e91`

@@ -72,4 +72,4 @@ Translate the tool's `code` into the seller's language (PT example / EN example)
 
 ---
 
-Clickmax skill revision: `b04a7ef58e91`
+Clickmax skill revision: `4b8d03bdb099`

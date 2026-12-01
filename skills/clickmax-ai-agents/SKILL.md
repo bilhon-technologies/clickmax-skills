@@ -21,7 +21,7 @@ Not this skill:
 - There is no suggest/draft mode: an active agent on an active deployment sends to contacts by itself, nobody reviews the messages. `autonomy` in the output only mirrors the deployment status.
 - Role available today: `sdr_inbound` only. Channels: WhatsApp, Instagram, Telegram, Webchat (`channel_instances_list`).
 - `allow*` abilities (schedule meetings, create tasks, custom fields, tags) and audience ("Com quem o agente conversa": after meeting, upcoming meeting, won opportunity, owned opportunity, human elsewhere) default ON. Turning an audience switch off makes the agent stay silent for those contacts.
-- Knowledge: URL and FAQ via tools; documents only in the app. Max 20 sources per agent.
+- Knowledge: URL and FAQ via tools; documents only in the app. Max 50 sources per agent.
 
 ## Thought process
 
@@ -59,4 +59,4 @@ Not this skill:
 
 ---
 
-Clickmax skill revision: `b04a7ef58e91`
+Clickmax skill revision: `4b8d03bdb099`

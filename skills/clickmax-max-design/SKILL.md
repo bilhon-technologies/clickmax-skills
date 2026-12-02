@@ -1,11 +1,11 @@
 ---
 name: clickmax-max-design
-description: Use when building, uploading or publishing a Max Design site or Clickmax App written by your own AI client (code written locally, files uploaded to a Clickmax-hosted project).
+description: Use when building, uploading or publishing a Max Maker site or Clickmax App written by your own AI client (code written locally, files uploaded to a Clickmax-hosted project).
 ---
 
 ## When this applies
 
-A Max Design project is one site (or one Clickmax App) hosted by Clickmax: a git-backed project built from the Clickmax starter template, published with one build per publish. You write the code with your own tools and upload the files; Clickmax installs dependencies, builds, prerenders and serves it.
+A Max App is one site (or one Clickmax App) hosted by Clickmax: a git-backed project built from the Clickmax starter template, published with one build per publish. You write the code with your own tools and upload the files; Clickmax installs dependencies, builds, prerenders and serves it.
 
 Not this skill:
 
@@ -87,4 +87,4 @@ Not this skill:
 
 ---
 
-Clickmax skill revision: `019be0a1f0f8`
+Clickmax skill revision: `01fc803804db`

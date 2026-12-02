@@ -82,7 +82,7 @@ Not this skill:
 - Route images by intent: an image FOR the product ("add an image to product X", "imagem do produto") → `offers_set_product_image`, NEVER the banner. Only use `bannerDesktop`/`bannerMobile` (via `offers_update`) when the user explicitly asks for checkout banner art. A "product image" request must never end up in `offers_update`.
 - Delete can be blocked by transaction history.
 - Duplicate access after buying an order bump of the same product = inheritance, not a bug to report: fix it with `offers_deliverables_set` on the bump offer. Do not delete the deliverable or add a new one.
-- **Max Design republish warning.** An offer sold on a published Max Design site has its price in the site's HTML, so a visible change (price, installments, name, images, timer, coupon) republishes that site. `offers_update` / `offers_set_product_image` then save nothing and return the warning: relay the sites/pages, say saving republishes them (about 1 minute, then 2 to 5 minutes per site), ask "save and republish, or cancel?", and only on yes repeat the same call with `confirmRepublish: true`. That yes is the approval for this republish (same live code, new offer data); do not ask for a separate publish approval.
+- **Max Maker republish warning.** An offer sold on a published Max Maker site has its price in the site's HTML, so a visible change (price, installments, name, images, timer, coupon) republishes that site. `offers_update` / `offers_set_product_image` then save nothing and return the warning: relay the sites/pages, say saving republishes them (about 1 minute, then 2 to 5 minutes per site), ask "save and republish, or cancel?", and only on yes repeat the same call with `confirmRepublish: true`. That yes is the approval for this republish (same live code, new offer data); do not ask for a separate publish approval.
 
 ## Anti-patterns
 
@@ -92,4 +92,4 @@ Not this skill:
 
 ---
 
-Clickmax skill revision: `019be0a1f0f8`
+Clickmax skill revision: `01fc803804db`

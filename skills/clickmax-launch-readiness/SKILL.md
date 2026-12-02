@@ -22,7 +22,7 @@ Not this skill:
 - Read-only diagnosis. Nothing is changed while checking; fixes are offered afterwards.
 - Scope: funnel named or shown on screen → that funnel | "minha conta", "tudo" → account checks + every funnel with `status` `published`/`unpublished_changes` (more than 5 → ask which ones) | nothing said → the only published funnel, else ask which. Account-wide checks (seller, channels, e-mail) run in every scope: a funnel cannot sell without them.
 - A problem only counts as a blocker when the launch path USES the resource. A disconnected WhatsApp number no active automation or scheduled campaign sends from = info, not a blocker.
-- Tracking: `pages_tracking_status.lastPageViewAt: null` means no visit was ever recorded. That is also what a page with no traffic yet looks like. Flag it only for an EXTERNAL page (`editorVersion: external`) that is a node of a published funnel, as "script not seen yet", and ask the user to open the live URL once and re-check before calling it "not installed". Builder/Max Design pages get the script automatically; no views there = no traffic, never a script problem.
+- Tracking: `pages_tracking_status.lastPageViewAt: null` means no visit was ever recorded. That is also what a page with no traffic yet looks like. Flag it only for an EXTERNAL page (`editorVersion: external`) that is a node of a published funnel, as "script not seen yet", and ask the user to open the live URL once and re-check before calling it "not installed". Builder/Max Maker pages get the script automatically; no views there = no traffic, never a script problem.
 - `funnels_validate.stepsWithoutNextStep` may be a deliberate last step (a checkout that ends the funnel, an upsell decline that ends). Report it as a question, never as a confirmed error.
 - Every link points to the real screen: a screen-lookup tool (screen ids below) or the entity's own link (funnel, automation, page, offer). Never type a route from memory.
 
@@ -121,4 +121,4 @@ User-fixable vs platform bug:
 
 ---
 
-Clickmax skill revision: `019be0a1f0f8`
+Clickmax skill revision: `01fc803804db`

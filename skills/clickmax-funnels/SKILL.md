@@ -32,6 +32,7 @@ For AI-authored pages, read [AI funnel creation](references/ai-funnel-creation.m
 - Never end the turn with page nodes whose triggers still have no `target`: unrouted triggers show up as loose, disconnected nodes with no edges in the editor.
 - Multi-node builds should do create + connect as one continuous workflow, not in stop-and-go calls that might stop before the connect step.
 - Before reporting done: call `funnels_structure_get`, confirm every intended route has an edge, then call `funnels_validate`; if there are leftover `disconnectedTriggers` or `orphanNodeIds`, surface them instead of silently finishing.
+- Report only what this turn's reads returned: "ligado" = the edges seen in `funnels_structure_get` after the last connect; "validação passou" = a `funnels_validate` called in this turn with `valid: true` and nothing left to surface. Not called → say it was not validated. `funnels_triggers_connect` error (unknown `triggerId`) → use the node's triggers listed in the error, never report it as connected.
 - Missing offer (no product/price yet) = a gap to report, never a reason to stop the build: author + connect every page that does not need it (capture, sales, thank-you); checkout = `mcp__plugin_clickmax_clickmax__pages_create` from a checkout template WITHOUT `offerId`, linked to its node, offer bound later with `mcp__plugin_clickmax_clickmax__checkouts_set`. Price, offer name and other commercial facts stay as visible "a confirmar" placeholders, never invented. User said "fill as a confirmar and continue" = that IS the skip: do not pause for it.
 - Ending the turn still needing user data (offer name/price, a missing link…) = ask it with the `question` tool, never only as the last line of the report; a plan phase left `in_progress` with the turn over reads as a stalled build.
 
@@ -154,4 +155,4 @@ Common flows:
 
 ---
 
-Clickmax skill revision: `01fc803804db`
+Clickmax skill revision: `bfb26e4500ef`

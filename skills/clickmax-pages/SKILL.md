@@ -22,8 +22,10 @@ Scope boundary — pick the right skill first:
 
 - A page with real content is authored as **one full HTML document** and imported. `pages_create` alone produces a blank page or a template copy — no copy, no sections, no working form.
 - The authoring path is validated by machine, not by taste: recipe capabilities and every `requiredSections` id are checked before import. Guessing the shape wastes a round trip.
+- Draft before page: options/versions/directions to compare before the page exists (or a new look for an existing one) → [page design](references/page-design.md): N ≥ 2 complete draft documents (default 3), integration points only marked, the approved one becomes a new page or the new look of an existing one; facts from the conversation and account go in as text, markers only for what is missing. Directions replace the catalog pick below.
 - **Default design = a catalog design** (`page_designs_list` → `page_designs_get` → slug in manifest `designIdOrSlug`). Its palette/type become the page tokens; the style guide only keeps logo + brand name. New page, no design named, restyle, or the user asks to see/list the designs → `question` type `pageDesign` (cards + full catalog in the chat), never a text list; skipped → choose the best fit and say which. Bundled editorial HTML = section structure only, or full fallback when nothing fits → [visual system](references/visual-system.md).
 - The project's style guide is a fresh default (commonly light mode, blue/navy palette, small type scale) until someone changes it, and no tool changes it. A dark/accent request that conflicts with it must be satisfied by an explicit local palette applied to every section — never by half-styled markup that lets bare tags inherit the default.
+- `editorVersion` (`mcp__plugin_clickmax_clickmax__pages_get`) decides the edit path: `html` = HTML page (from a page design or an import), with NO manual editor: it changes only through its design artboard (`mcp__plugin_clickmax_clickmax__pages_apply_design`) or the `pages_source_*` tools → [HTML pages](references/html-pages.md); `v3` = editor blocks, edited in the page editor or rebuilt by import. A v3 page never becomes html and an html page never goes back to v3.
 - Imported author scripts are stripped. Use native HTML/CSS interactions or the documented declarative motion contract.
 - Page created from the Pages list AI box = placeholders: name `Nova página`|`New page`|`Nueva página`, type guessed from the goal chip, path `/rascunho-<id>`, project default domain. After authoring → `mcp__plugin_clickmax_clickmax__pages_update` name|type|description|slug `path` from the content; never change `domainId` (the user picks it in the first-publish review).
 - Images: real asset known → use it; otherwise mark a reserved image slot (`data-cx-image-slot` + hint + kind) from the context's `imageSlots`, never a guessed URL → [components](references/components.md#reserved-image-slots).
@@ -33,8 +35,8 @@ Scope boundary — pick the right skill first:
 ## Thought process
 
 1. Resolve the target page first — existing page, new page in a project, or a page inside a funnel. Never act on a remembered id without a fresh lookup this turn.
-2. Classify the job: read/config · blueprint only · new page with content · targeted edit · explicit full rebuild · clone · publish.
-3. Narrow request on an existing page → smallest possible edit. Never regenerate unrelated sections.
+2. Classify the job: read/config · blueprint only · design directions (draft) · new page with content · targeted edit · explicit full rebuild · clone · publish.
+3. Narrow request on an existing page → smallest possible edit (`html` page → `mcp__plugin_clickmax_clickmax__pages_source_patch`). Never regenerate unrelated sections.
 4. Resolve account facts and ask the unanswered [content discovery](references/content-discovery.md) questions. A request for the default design does not skip discovery.
 5. Pick the recipe, read its bundled HTML base (or the explicit reference), then select composition variants and map verified content into slots. Reuse the funnel palette.
 6. Author, validate, fix every error, import as draft.
@@ -47,7 +49,9 @@ Scope boundary — pick the right skill first:
 2. **Visual system** — choosing the curated design, mapping it onto the injected tokens, type scale, color ramp, spacing, container, and breakpoints: [visual system](references/visual-system.md).
 3. **Structure and copy** — the mandatory spine, page jobs, section logic, and copy rules: [sections and copy](references/sections-and-copy.md).
 4. **Components** — the CSS-only building blocks that survive import, plus the form, checkout, CTA, and motion contracts: [components](references/components.md).
-5. **Whop/Hotmart/Stripe/Pagar.me/PagBank/InfinitePay checkout** — selling through the workspace's own account: integration check FIRST (no integration → instruct the user to connect it, never build without it), catalog walk, `externalCheckout`, limits to tell the user: [external checkout](references/external-checkout.md).
+5. **Design directions (draft)** — plan per direction (palette, type, wireframe, signature), review against the brief, integration markers, marker → native block at approval, accessibility/mobile/performance review: [page design](references/page-design.md).
+6. **HTML pages** — read/patch/save the document, revision conflicts, undo by revision, editing from the design: [HTML pages](references/html-pages.md).
+7. **Whop/Hotmart/Stripe/Pagar.me/PagBank/InfinitePay checkout** — selling through the workspace's own account: integration check FIRST (no integration → instruct the user to connect it, never build without it), catalog walk, `externalCheckout`, limits to tell the user: [external checkout](references/external-checkout.md).
 
 ## Report
 
@@ -67,12 +71,14 @@ Scope boundary — pick the right skill first:
 - Whop/Hotmart/Stripe/Pagar.me/PagBank/InfinitePay checkout requested and the integration is missing or incomplete → instruct the user to connect/complete it in Integrações and stop; never deliver that page without its checkout.
 - Never invent an image URL. A broken image in production is worse than a section without one.
 - A validation call that returns `valid: false` means fix and revalidate — not try a different tool.
-- Warnings on a successful import are actionable: re-import the same page id with the corrected CSS.
+- Warnings on a successful import are actionable: re-import the same page id with the corrected CSS (`html` page → `mcp__plugin_clickmax_clickmax__pages_source_patch` with `appendCss`).
+- `CONTENT_REVISION_CONFLICT` → read the page again and reapply only your change; resending the old document erases the user's edits.
 
 ## Anti-patterns
 
 - Recreating the default visual system from prose instead of adapting the bundled HTML base.
 - A generic "modern and clean" direction with no concrete visual concept.
+- "Directions" that are the same layout recolored, or a draft with markers on facts the user already gave.
 - Writing copy before deciding the page job, the audience's awareness level, and the objection being answered.
 - The same centered card layout in every section.
 - Padding the page with schedule, modules, instructors, certificate, and bonus blocks the user never gave data for.
@@ -81,4 +87,4 @@ Scope boundary — pick the right skill first:
 
 ---
 
-Clickmax skill revision: `bfb26e4500ef`
+Clickmax skill revision: `fa855fa0ca35`

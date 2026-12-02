@@ -30,7 +30,7 @@ Project is the top-level container. Almost every build starts "in project X", so
 
 1. Resolve intent: read/list vs create vs rename vs set-default vs destructive delete.
 2. If the user names a project by label, resolve its `slug` via `projects_list` before acting.
-3. Project is an organizing filter the user picks. User named none for new work → `projects_filters`: no projects → omit `projectId` (lands in "Sem projeto"), no question; has projects → ONE `question` before creating: current/default project first, other projects, "Sem projeto". Never create a project unless the user asks for one.
+3. Project is an organizing filter the user picks. New work that joins pages or a funnel that already exist (e.g. a funnel for pages just created from a page design) → their project, no question: a funnel only links pages of its own project. User named none for other new work → `projects_filters`: no projects → omit `projectId` (lands in "Sem projeto"), no question; has projects → ONE `question` before creating: current/default project first, other projects, "Sem projeto". Never create a project unless the user asks for one.
 4. `projects_create` → `PLAN_LIMIT_REACHED (metric: projects)` → stop, tell the user the plan allows no more projects, then ask ONE question: the current project, another existing one (`projects_list`), or "Sem projeto" (default); upgrade only as the last option. Build nothing before the answer.
 5. Inspect dependency counts before delete so the cascade impact is explicit.
 6. Confirm destructive delete when intent is not already explicit.
@@ -71,4 +71,4 @@ Project is the top-level container. Almost every build starts "in project X", so
 
 ---
 
-Clickmax skill revision: `bfb26e4500ef`
+Clickmax skill revision: `fa855fa0ca35`

@@ -59,7 +59,7 @@ For AI-authored pages, read [AI funnel creation](references/ai-funnel-creation.m
 ## Thought process
 
 1. Classify the request: read/list/analytics vs create/build/connect vs AI-authored funnel vs publish/deactivate/delete.
-2. Resolve `projectId` and `funnelId` first.
+2. Resolve `projectId` and `funnelId` first. Funnel for pages that already exist (a page design's artboards → `page_design_check`, its `pages`, or a `<page_design_page_link>` note = a page the studio created, with its project; pages the user named) → their project, never asked. Funnel for those pages = the one they already belong to | one the user named | else a NEW funnel; never reuse a project funnel by name or replace its pages (`funnels_nodes_connect_page` `replacedPageId`) without asking.
 3. Prefer template scaffolds for common funnel families; prefer manual graph creation only when the user describes a custom route.
 4. Use `funnels_structure_get` as the canonical graph view before connecting, publishing, deleting, or diagnosing.
 5. Keep graph wiring separate from page authoring: page nodes can exist before page ids are connected.
@@ -70,7 +70,7 @@ For AI-authored pages, read [AI funnel creation](references/ai-funnel-creation.m
 
 Use the tools in dependency order when later ids come from earlier results.
 
-- Resolve the target project with `mcp__plugin_clickmax_clickmax__projects_filters` or list funnels with `mcp__plugin_clickmax_clickmax__funnels_list` when the project or funnel is not yet known. No project named → follow `clickmax-projects` (ask when the workspace has projects; "Sem projeto" = omit `projectId`); never create a project just for the funnel.
+- Resolve the target project with `mcp__plugin_clickmax_clickmax__projects_filters` or list funnels with `mcp__plugin_clickmax_clickmax__funnels_list` when the project or funnel is not yet known. Pages already exist (page design → `page_design_check` `pages` first) → their project, no question. No project named and no existing pages → follow `clickmax-projects` (ask when the workspace has projects; "Sem projeto" = omit `projectId`); never create a project just for the funnel.
 - Read one funnel with `mcp__plugin_clickmax_clickmax__funnels_get`, passing the `funnelId`.
 - Use `mcp__plugin_clickmax_clickmax__funnels_structure_get`, passing the `funnelId`, as the canonical graph view before wiring, publishing, deleting, or diagnosing.
 - For a standard starter, create the funnel with `mcp__plugin_clickmax_clickmax__funnels_create`, then scaffold the graph with `mcp__plugin_clickmax_clickmax__funnels_sequences_create`. Set `objective` on create to the funnel's obvious goal (`capture` | `sales` | `scheduling` | `diagnosis`); it pre-configures the Analytics metrics. When you scaffold from a template, the objective + metrics are auto-derived — don't re-set them.
@@ -91,6 +91,7 @@ Common flows:
 - Template funnel = use `mcp__plugin_clickmax_clickmax__funnels_create`, then `mcp__plugin_clickmax_clickmax__funnels_sequences_create`, then `mcp__plugin_clickmax_clickmax__funnels_validate`, then publish only if the user asked for it.
 - Custom funnel = use `mcp__plugin_clickmax_clickmax__funnels_nodes_create`, then the correct connection tool for that node family, then `mcp__plugin_clickmax_clickmax__funnels_structure_get`, then `mcp__plugin_clickmax_clickmax__funnels_validate`.
 - Go live with existing pages = use `mcp__plugin_clickmax_clickmax__funnels_nodes_connect_page`, then `mcp__plugin_clickmax_clickmax__funnels_validate`, then `mcp__plugin_clickmax_clickmax__funnels_publish`.
+- Funnel from page design artboards (or pages that already exist) = funnel in the project of the existing pages, never a project picked again; empty scaffold pages never replace them. Sequence + project conflict → `clickmax-pages` page design reference, "Funnel with the design's pages".
 - Pages built as a Max Maker site = funnel + one page node per route -> all routes in one Max App of the funnel's Clickmax project -> `mcp__plugin_clickmax_clickmax__funnels_nodes_connect_page` per route with its draft page (`design_checkpoint` `routePages`) -> site published when the user approves, same pages go live. Selling inside the site (checkout, upsell, downsell routes) = one `checkout`/`upsell`/`downsell` component per route on a node of the same `pageType`, offer = its `hash` written in the site's code (another offer = code change + republish); a checkout outside the site stays a Clickmax checkout page the buttons link to. See [pages and checkout](references/pages-and-checkout.md#max-maker-site-pages).
 - Page WITH a checkout = `mcp__plugin_clickmax_clickmax__pages_templates_list` (`type: ["checkout"]`, pick `canUse: true`), then `mcp__plugin_clickmax_clickmax__pages_create` (`type: "checkout"` + `templateId` + `offerId` + `funnelId`) so the offer is auto-bound to the checkout, then `mcp__plugin_clickmax_clickmax__funnels_nodes_connect_page` to link it. See [pages and checkout](references/pages-and-checkout.md).
 - Step that sells through the workspace's Whop, Hotmart, Stripe, Pagar.me, PagBank or InfinitePay account = an `external_checkout` node (`config.provider` `whop`|`hotmart`|`stripe`|`pagarme`|`pagbank`|`infinitepay`) + a page built with `externalCheckout` of the same provider, linked with `mcp__plugin_clickmax_clickmax__funnels_nodes_connect_page`. Start with `mcp__plugin_clickmax_clickmax__external_checkout_accounts_list`; its `setup` not null (not connected / incomplete) → relay the instructions and stop before creating the node. See [pages and checkout](references/pages-and-checkout.md#whop-or-hotmart-checkout-step).
@@ -155,4 +156,4 @@ Common flows:
 
 ---
 
-Clickmax skill revision: `bfb26e4500ef`
+Clickmax skill revision: `fa855fa0ca35`

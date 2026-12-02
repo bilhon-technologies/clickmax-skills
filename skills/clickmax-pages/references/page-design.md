@@ -1,0 +1,156 @@
+# Page design: directions, review, integration contract
+
+Draft phase before a page exists: several visual **directions** of the same page, each one complete standalone HTML document, compared and adjusted until the user approves one. The approved draft becomes the page through the [authoring pipeline](authoring-pipeline.md). Nothing in a draft is wired to a funnel, offer or form yet, so layout, CSS and copy can change freely; the integration points are only **marked** (contract below) and bound at approval.
+
+Sources (adapted and condensed, not copied): direction process from Anthropic `frontend-design` (github.com/anthropics/skills, `skills/frontend-design/SKILL.md`, Apache-2.0); review rules from Vercel Web Interface Guidelines (github.com/vercel-labs/web-interface-guidelines, `command.md` @ `434b7f9`, MIT), used by `vercel-labs/agent-skills` `web-design-guidelines`.
+
+## When
+
+- New single-route page (sales, capture, thank-you, upsell/downsell, VSL, presell) and the user wants to see options, or the client offers a design draft step → directions.
+- Existing page, user asks for a new look / "other versions" → directions from its current content; approval re-imports the same `pageId`.
+- Small change on an existing page (text, color, one section) → never directions: edit the page ([HTML pages](html-pages.md)).
+
+## Brief first
+
+- Must know before drafting: what is sold (subject), audience, page job (= recipe: `capture` | `sales` | `thank-you` | `upsell` | `downsell` | `checkout`), brand assets that exist (logo, colors, photos). Unknown subject → propose one concrete subject + audience + job and confirm.
+- Fill before marking: collect every content fact from the request, the whole conversation and the account (product/offer → `clickmax-products`/`clickmax-offers`; brand/logo/style guide → `mcp__plugin_clickmax_clickmax__pages_generation_context_get`) and write it as real text.
+- Bracket marker (below) only for a fact the page needs AND that cannot be inferred safely: price, dates, social-proof numbers, real testimonials, guarantee, delivery links. Supporting copy (benefits, objections, FAQ, subheads) → plausible copy from the brief, never a marker. Markers do NOT block drafting; they block approval → [content discovery](content-discovery.md).
+- Video/photos: a direction with a VSL or photos and no asset in the brief → ask with the delivery of the directions, never before it (is there a video? link or Vturb? photos of the product/author?); meanwhile `data-cx-video` / `data-cx-image-slot` with a hint that says what goes there.
+- Count: what the user asked, minimum 2; unsaid → 3. Each extra direction must earn its place.
+- Funnel with several pages → directions only for the first page; the rest go into the same design ([more pages](#more-pages-of-the-same-funnel)).
+
+## Plan each direction before any HTML
+
+Per direction, a compact plan:
+
+|Axis|Content|
+|-|-|
+|Name|Short label of the idea (`Editorial calmo`, `Pop ousado`), never `Option 1`|
+|Palette|4–6 named hex values with roles (background, surface, ink, muted ink, accent, accent tint)|
+|Type|1–2 families with roles; two only when clearly distinct; from the editor font list (Google Fonts the page builder loads)|
+|Layout|One-sentence concept + ASCII wireframe of hero and 2–3 key sections + alignment (left/center)|
+|Signature|The ONE memorable element where boldness goes (hero treatment, a concept graphic, a type moment); everything else quiet|
+|Principles|2–3 rules specific to this brief|
+
+Grounding: distinct choices come from the subject's world (materials, vernacular, audience). A toy for kids and a tax course must not share a palette logic.
+
+Directions are really different: each pair differs on ≥3 of palette mode, type, layout concept, signature. Same layout recolored = one direction.
+
+## Review the plan against the brief (before building)
+
+Ask of each axis: would a similar prompt land here anyway? Yes → it is a default, not a choice → revise and say in one line what changed and why. The brief's explicit words always win, including when they ask for one of these looks.
+
+Generated-page tells (legitimate only when the brief asks for them):
+
+- warm cream background + serif display + terracotta/clay accent; near-black + one acid-green/vermilion accent
+- newspaper columns with hairlines and zero radius as a default
+- identical rounded cards everywhere, one radius on all, same grey shadow, gradient washes as decoration
+- template chrome: ALL-CAPS tracked eyebrow over every heading, `A · B · C` meta strings, `→` appended to every button, monospace for small labels
+- hero = big number + small label + gradient accent by default
+- one word of the headline accented in another color/italic
+- `01 / 02 / 03` markers on content that is not a sequence
+- fade-and-slide-up on every section, hover motion on every card
+
+## Build rules (draft HTML that survives approval)
+
+- One full document per direction: `<html lang>` matching the copy, `<head>` with `<meta name="viewport" content="width=device-width, initial-scale=1">`, one `<style>`, `<body>`. No `<script>`, no `on*` attributes (stripped on import): interactions = CSS (`<details>`, `:target`) or the [native components](components.md#interactive-components).
+- Brand variables in `:root`, used everywhere by `var()` (no repeated hex literals); these are what the user tweaks without touching code:
+
+```css
+:root {
+  --cx-color-background: #f6f3ee;
+  --cx-color-surface: #ffffff;
+  --cx-color-headline: #1d1a16;
+  --cx-color-content: #3d3832;
+  --cx-color-inkMuted: #6f675d;
+  --cx-color-colored: #2f6b4f; /* primary action fill + focus */
+  --cx-color-on-colored: #ffffff;
+  --cx-color-hairline: #e4ddd2;
+  --cx-font-headline: 'Fraunces', serif;
+  --cx-font-content: 'Inter', sans-serif;
+  --cx-radius-base: 12px;
+}
+```
+
+Same names as the page tokens ([visual system](visual-system.md#step-2--resolve-the-effective-palette)), so the approved page keeps the look and later color edits touch one place. Extra steps (accent tint, dark surface) → more `--cx-color-<name>` in the same block. Fonts only through `--cx-font-*` (the published page loads families it finds there); no `@import`/`<link>` of fonts.
+
+- Base CSS under your `<style>` (artboard = published page): modern-normalize, `*{margin:0}` + UA margins back, and element rules `h1,h2,h3 → var(--cx-color-headline)` · `h4–h6 → --cx-color-subheadline` · `p, li, label, span → --cx-color-content` · `a → --cx-color-link` · `button → --cx-color-colored` (undeclared `--cx-*` = workspace defaults, e.g. headline `#212529`). Text never inherits a section's `color`: in a dark/colored section redefine the variables on the section (`.hero { --cx-color-headline: #fff; --cx-color-content: #d6d3cf }`) or set `color` on the headings/text themselves (`.hero h1 { color: #fff }`).
+
+- Type, spacing, breakpoints, section rhythm and CSS discipline → [visual system](visual-system.md). Specificity: scope rules to the section class; two generic classes (`.section`, `.cta`) setting the same padding/margin cancel each other.
+- Real copy from the brief, written for the visitor: CTA says what happens ("Quero minha vaga", never "Enviar"), same name for the same action across the page. Copy rules → [sections and copy](sections-and-copy.md).
+- Restraint: spend boldness in the signature; remove one decoration before finishing.
+
+## Integration contract (mark, never build)
+
+|Marker in the draft|Meaning|
+|-|-|
+|`id="<kebab>"` + `data-cx-section="<recipe id>"` on every top-level section|Stable section identity: recipe validation, patch selectors, editor layers. Use the recipe's ids (`hero`, `benefits`, `lead-form`, `offer`, `cta`, `faq`…); keep them across directions and edits|
+|`data-cx-cta="<intent>"` + stable `id` on every action link/button|Funnel exit. Intent: `checkout` (go pay) · `next-step` (next funnel page) · `whatsapp` · `form` (opens/scrolls to the capture form). `href` = in-page anchor or `#` while the destination is unknown. In-page navigation links get no marker|
+|`<form data-cx-ingest-form id="capture-form">` with fields `data-cx-field="name"` · `"email"` · `"telephone"`|The single capture form, already in the import [form contract](components.md#capture-form) (labels, types, one submit). Never `data-cx-form` (that attribute embeds a Form Builder form by slug)|
+|`<div data-cx-video="vsl" data-cx-video-hint="VSL 16:9">mock poster</div>`|Where a video goes; mock content inside (poster, play icon) only for the draft. Draft-only marker|
+|`<div data-cx-checkout>mock summary</div>`|Where checkout goes. The import replaces the whole element with the real block, so the mock inside is never published. One per page|
+|`data-cx-image-slot` + `data-cx-image-hint` + `data-cx-image-kind`|Image without a real asset → [reserved slot](components.md#reserved-image-slots)|
+|`<span data-cx-draft-placeholder>[PREÇO]</span>`|Missing fact, ONLY when the brief, conversation and account do not have it and it cannot be inferred safely: `[PREÇO]`, `[DATA]`, `[GARANTIA]`, `[DEPOIMENTO]`, `[LINK DO GRUPO]` (language of the page). Never invent the value|
+
+Known facts go in as real text; a marker on a fact the user gave is a defect.
+
+### Marker → native block at approval
+
+|Draft marker|Native result on the page|Needs from the user|
+|-|-|-|
+|`data-cx-cta="checkout"`|CTA `[data-cx-cta]` with id (trigger `button_click`/`link_click`), `href` → this page's checkout section or the checkout page|Which offer/checkout page|
+|`data-cx-cta="next-step"`|Same CTA; the funnel step is chosen in the funnel, on the trigger bound to its id|Funnel step|
+|`data-cx-cta="whatsapp"`|Same CTA with the real `https://wa.me/...` link|The number/link|
+|`data-cx-cta="form"`|Same CTA, `href="#<id of the form section>"`|—|
+|`form[data-cx-ingest-form]`|Lead form, triggers `form_submit` / `contact_captured`|List/funnel that receives the lead (funnel side)|
+|`data-cx-video`|Vturb → `<div data-cx-vturb="<videoId>" data-cx-vturb-script="<player.js>">`; YouTube/Vimeo → `<iframe>` with `title` ([video](components.md#video))|Embed code / video URL; none → remove the block and report the gap|
+|`data-cx-checkout`|Native: same marker + `offerId` on import → checkout iframe; external: same marker + `externalCheckout` ([external checkout](external-checkout.md))|Offer or external product/plan|
+|`data-cx-image-slot`|Stays a slot (placeholder in the draft, hidden when published) or gets the real `src`|Asset, optional|
+|`data-cx-draft-placeholder` / `[...]`|Real text, or element removed|The fact|
+|`:root` `--cx-*`|Kept as page CSS: overrides the injected tokens, so the page looks like the draft|—|
+
+## Review before showing directions
+
+Fix, do not list. Condensed for landing pages:
+
+- **Accessibility**: one `h1`, ordered headings; `alt` on informative images, `alt=""` + `aria-hidden="true"` on decorative ones; icon-only controls get `aria-label`; `<a>` navigates, `<button>` acts, never a clickable `div`; contrast checked on each section's real background, color never the only signal; floor in [accessibility](components.md#accessibility-floor).
+- **Focus**: visible `:focus-visible` style on every link/button/input (outline + offset, legible on light and dark sections); never `outline: none` without a replacement; sticky bars never cover the focused element.
+- **Forms**: real `<label for>` per field; correct `type` + `autocomplete` (`name`, `email`, `tel`) + `inputmode`; no `spellcheck` on email; placeholder = example ending in `…`, never the label; never block paste; submit enabled until sending.
+- **Typography**: `…` not `...`, curly quotes, `&nbsp;` between number and unit (`7&nbsp;dias`, `R$&nbsp;47`); `text-wrap: balance` on headings; `font-variant-numeric: tabular-nums` on prices/comparisons; lines ≤ ~75 characters.
+- **Images**: `width` + `height` (or `aspect-ratio`) on every `<img>` to avoid layout shift; `loading="lazy"` below the fold only; hero image `fetchpriority="high"`.
+- **Motion**: only `transform`/`opacity`; never `transition: all`; one orchestrated moment beats effects everywhere; everything that moves stops or simplifies under `@media (prefers-reduced-motion: reduce)`. Entrance motion → `data-cx-motion` ([motion](components.md#motion)).
+- **Mobile**: no horizontal overflow at 360px; tap targets ≥ 48px; never `user-scalable=no` / `maximum-scale=1`; full-bleed bars respect `env(safe-area-inset-*)`; mobile is a redesign ([breakpoints](visual-system.md#spacing-container-breakpoints)).
+- **Content**: long words/prices wrap (`overflow-wrap: anywhere` where needed); flex children that truncate get `min-width: 0`; anchors to sections get `scroll-margin-top` when a header is sticky.
+- **Theming**: dark direction → `color-scheme: dark` on `:root` and a `<meta name="theme-color">` matching the background; native `<select>` gets explicit colors.
+- **Performance**: no web-font `@import`; no animated GIF (video `muted loop playsinline` with a still fallback); no heavy decorative images where CSS geometry does the job.
+
+Then look at the rendered result (desktop and mobile) when the client can show it; repair before presenting.
+
+## Iterate and approve
+
+- Delivering directions: one line with the markers left (`Faltam: [PREÇO], [GARANTIA]`), all asked at once, plus the video/photo question when it applies. Answer → rewrite every direction that has them: real text in place of each `[...]`, `https` photo as the slot `src`; a video link/Vturb code stays out of the draft (keep `data-cx-video`) and is bound at approval.
+- Adjust = change only what was asked on the named direction(s); keep ids, markers and `:root` names stable. "Mix A's hero with C's palette" → new direction built from both.
+
+### More pages of the same funnel
+
+- "Follow B and make the thank-you / capture page" ("segue a B e cria captura e obrigado") → new artboards in the SAME design (`page_design_update` `add`, one per page), never a new design and never real pages (no `page_design_approve`, no project lookup); a separate design only when the user asks for one.
+- Name = direction letter + page: `B · Captura`, `B · Obrigado` (page names in the user's language).
+- Same `<style>` as the chosen direction (`:root` `--cx-*`, fonts, buttons, section rhythm); only content and the page's recipe sections change. Each page keeps the integration contract (capture → `form[data-cx-ingest-form]`, sales → `data-cx-cta="checkout"`, thank-you → no checkout).
+- Limit = 12 artboards and 2.4 MB of HTML per design (3 directions + a full funnel fit). Full → remove the discarded directions first, after the user picked one.
+
+- Approval = explicit request for real pages: "create the page with B", "create the pages", "approved", "create the funnel with these pages", or the studio button. Picking a direction or adding artboards ≠ approval. New page:
+  1. `page_design_check` (Max chat) or `mcp__plugin_clickmax_clickmax__pages_design_analyze` (HTML in hand): lists CTAs by intent, videos, checkout, `[...]` tokens, empty image slots, contract `issues`. `error` → fix the artboard (`page_design_update`) first.
+  2. Ask only what it lists as missing ([content discovery](content-discovery.md)): each token's real text or `null` (removes its sentence); a token without an answer is NOT required → stays on the page as written (`PLACEHOLDER_KEPT` warning; the pages list warns before publishing), so never block creation on it; WhatsApp number with country code, video (Vturb embed code, YouTube/Vimeo link, or remove), offer (`offerId`) or external checkout, or no checkout (`removeCheckout`), placement.
+  3. `page_design_approve` (Max chat; reads the current artboard, manual edits included) or `mcp__plugin_clickmax_clickmax__pages_create_from_design` (HTML + `design` origin): converts the markers (table above), keeps section/CTA/form ids, creates the `html` page as a draft with a `conversion` revision. The studio button "Criar página com esta versão" does the same.
+  4. Inspect the draft; publish only as a separate approved step.
+- Existing page ("apply B to page X", new look for a page): which page unclear → ask. Steps 1–2, then:
+  1. Check: `page_design_apply` with `dryRun: true` (chat) or `mcp__plugin_clickmax_clickmax__pages_apply_design_check` (HTML in hand); writes nothing. `lostBindings` non-empty = funnel triggers bound to element ids the design lacks → would stop firing: name them (`label`/`triggerType`) and apply only after the user confirms.
+  2. Apply: `page_design_apply` (chat) or `mcp__plugin_clickmax_clickmax__pages_apply_design` (`pageId`, `baseRevision` = `contentRevision` from the check or `mcp__plugin_clickmax_clickmax__pages_source_get`, HTML, the same `choices`, `design` origin): same conversion, the page keeps its id, address, domain and funnel; previous document stays a restorable revision. Still a draft change → publish only as a separate approved step. No catalog design in the manifest unless the direction was built on one.
+- Funnel with the design's pages:
+  1. Project = the project of the pages already created from the design (`page_design_check` `pages` or a `<page_design_page_link>` note, both include studio-button pages); never ask it again. None yet → ask once (`clickmax-projects`); never pick a project by name yourself.
+  2. Funnel, BEFORE the pages so they are created with its `funnelId`: the one the existing pages already belong to (`funnelId` in `pages`/the note) | the one the user named | else a NEW funnel in that project (`clickmax-funnels`). An existing funnel of the project with other pages is never reused by name, and its pages are never replaced without asking.
+  3. Every artboard still without a page → `page_design_approve` in ONE call (`pages[]`, same `placement`), or `mcp__plugin_clickmax_clickmax__pages_create_from_design` per artboard with the same `projectId` + `funnelId`. An artboard that already has a page → reuse that `pageId`.
+  4. Page nodes in visitor order (capture → sales → checkout → upsell/downsell → thank-you) → `mcp__plugin_clickmax_clickmax__funnels_nodes_connect_page` per page → route each node to the next → `mcp__plugin_clickmax_clickmax__funnels_validate`.
+  5. Report the funnel and each linked page; publish only when asked.
+  - User picks another project than the existing pages' → a funnel only links pages of its own project: say where the pages are and offer (a) the funnel there or (b) recreating the pages in the chosen project (`otherProject: true` on `page_design_approve`; the old pages stay).
+- After the page exists: edits = [HTML pages](html-pages.md) (`mcp__plugin_clickmax_clickmax__pages_source_patch`), brand color = patch `:root` via `appendCss`. New directions only when the user asks for a new look.

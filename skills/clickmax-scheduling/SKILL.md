@@ -25,6 +25,7 @@ Not this skill:
 - Defaults on create: `duration` 30 min, `isPublic` false (private = no link, no widget), slug generated when omitted.
 - The link and the widget only work while `isPublic` is true. The widget renders inside the host page itself (no iframe) and shows the same agenda as the public link.
 - Embed = `embedSnippet` from `mcp__plugin_clickmax_clickmax__appointment_schedules_embed_get`, verbatim: a `<div data-cx-booking="…">` where the agenda appears + one `<script … async>`. Optional attributes on the div: `data-cx-locale`, `data-cx-theme` (`light` | `dark` | `auto`), `data-cx-accent` (hex color). Never rebuild the snippet by hand.
+- Max Maker site with `ClickmaxProvider` (runtime, plugin ≥ 1.7.0) → no snippet: `ClickmaxBooking` with the `data-cx-booking` value as `booking` (`max-maker-components`, `references/booking.md`).
 - The script is the same Clickmax page script bundle: a page that already has the Clickmax page script (external page set up via `clickmax-external-pages`) needs only the `<div>`.
 - Prefill: query params of the HOST page URL fill the widget form, same as on the link (`?name=…&email=…&phone=…`, active form fields only; `+` as `%2B`).
 
@@ -81,4 +82,4 @@ Not this skill:
 
 ---
 
-Clickmax skill revision: `fa855fa0ca35`
+Clickmax skill revision: `61db901bb7b0`

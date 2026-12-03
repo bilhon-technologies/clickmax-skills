@@ -128,8 +128,9 @@ Then look at the rendered result (desktop and mobile) when the client can show i
 
 ## Iterate and approve
 
-- Delivering directions: one line with the markers left (`Faltam: [PREÇO], [GARANTIA]`), all asked at once, plus the video/photo question when it applies. Answer → rewrite every direction that has them: real text in place of each `[...]`, `https` photo as the slot `src`; a video link/Vturb code stays out of the draft (keep `data-cx-video`) and is bound at approval.
+- Delivering directions: one line with the markers left (`Faltam: [PREÇO], [GARANTIA]`), all asked at once, plus the video/photo question when it applies. Answer → `patch` every direction that has them: real text in place of each `[...]`, `https` photo as the slot `src`; a video link/Vturb code stays out of the draft (keep `data-cx-video`) and is bound at approval.
 - Adjust = change only what was asked on the named direction(s); keep ids, markers and `:root` names stable. "Mix A's hero with C's palette" → new direction built from both.
+- Artboards may hold the user's hand edits from the studio: change them with `page_design_update` `patch` (selectors or a comment's `path`, run on the saved html). Whole-artboard `replace` only when the user asks to redo it, written from `page_design_read`; both send `baseVersion`, `conflict` = read again and reapply only your change.
 
 ### More pages of the same funnel
 

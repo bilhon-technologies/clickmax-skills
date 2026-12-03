@@ -71,4 +71,4 @@ Project is the top-level container. Almost every build starts "in project X", so
 
 ---
 
-Clickmax skill revision: `61db901bb7b0`
+Clickmax skill revision: `9a073421c0f8`

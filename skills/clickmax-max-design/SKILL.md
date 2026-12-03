@@ -10,6 +10,7 @@ A Max App is one site (or one Clickmax App) hosted by Clickmax: a git-backed pro
 Not this skill:
 
 - a page that already lives on another host → `clickmax-external-pages`
+- a Clickmax App served by the user's own server (own OAuth install, own bridge code) → `clickmax-apps-external`
 - a page in the classic Clickmax page builder → `clickmax-pages`
 - reading or summing the data an app keeps (records, totals) → `clickmax-custom-objects`
 - linking the site's routes into a funnel → `clickmax-funnels`
@@ -87,4 +88,4 @@ Not this skill:
 
 ---
 
-Clickmax skill revision: `9a073421c0f8`
+Clickmax skill revision: `baa3a275940a`

@@ -10,7 +10,7 @@ Use this skill for offer-level commercial control: pricing/currency/checkout var
 Not this skill:
 
 - product catalog identity/archive/delete -> use the direct product tools
-- "checkout" through the user's own Whop, Hotmart, Stripe, Pagar.me, PagBank or InfinitePay account (embedded on a page or as a funnel step) -> `clickmax-pages` external checkout: it starts with `mcp__plugin_clickmax_clickmax__external_checkout_accounts_list` and, with no integration, instructs the user to connect it. Do NOT create a Clickmax product/offer or an `externalUrl` offer as a substitute.
+- "checkout" through the user's own Whop, Hotmart, Stripe, Pagar.me, PagBank, InfinitePay or Appmax account (embedded on a page or as a funnel step) -> `clickmax-pages` external checkout: it starts with `mcp__plugin_clickmax_clickmax__external_checkout_accounts_list` and, with no integration, instructs the user to connect it. Do NOT create a Clickmax product/offer or an `externalUrl` offer as a substitute.
 
 ## Key assumptions
 
@@ -92,4 +92,4 @@ Not this skill:
 
 ---
 
-Clickmax skill revision: `a9aeb2e59d4a`
+Clickmax skill revision: `0d25e65fc6f2`

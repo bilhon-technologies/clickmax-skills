@@ -51,7 +51,7 @@ Scope boundary — pick the right skill first:
 4. **Components** — the CSS-only building blocks that survive import, plus the form, checkout, CTA, and motion contracts: [components](references/components.md).
 5. **Design directions (draft)** — plan per direction (palette, type, wireframe, signature), review against the brief, integration markers, marker → native block at approval, accessibility/mobile/performance review: [page design](references/page-design.md).
 6. **HTML pages** — read/patch/save the document, revision conflicts, undo by revision, editing from the design: [HTML pages](references/html-pages.md).
-7. **Whop/Hotmart/Stripe/Pagar.me/PagBank/InfinitePay checkout** — selling through the workspace's own account: integration check FIRST (no integration → instruct the user to connect it, never build without it), catalog walk, `externalCheckout`, limits to tell the user: [external checkout](references/external-checkout.md).
+7. **Whop/Hotmart/Stripe/Pagar.me/PagBank/InfinitePay/Appmax checkout** — selling through the workspace's own account: integration check FIRST (no integration → instruct the user to connect it, never build without it), catalog walk, `externalCheckout`, limits to tell the user: [external checkout](references/external-checkout.md).
 
 ## Report
 
@@ -68,7 +68,7 @@ Scope boundary — pick the right skill first:
 - Never publish without explicit consent, and never as part of a build step.
 - Never replace a non-empty page unless the user asked for a full rebuild.
 - Never hand-write checkout markup — the payment runtime looks for specific ids and a mistake breaks charging with no visible symptom.
-- Whop/Hotmart/Stripe/Pagar.me/PagBank/InfinitePay checkout requested and the integration is missing or incomplete → instruct the user to connect/complete it in Integrações and stop; never deliver that page without its checkout.
+- Whop/Hotmart/Stripe/Pagar.me/PagBank/InfinitePay/Appmax checkout requested and the integration is missing or incomplete → instruct the user to connect/complete it in Integrações and stop; never deliver that page without its checkout.
 - Never invent an image URL. A broken image in production is worse than a section without one.
 - A validation call that returns `valid: false` means fix and revalidate — not try a different tool.
 - Warnings on a successful import are actionable: re-import the same page id with the corrected CSS (`html` page → `mcp__plugin_clickmax_clickmax__pages_source_patch` with `appendCss`).
@@ -87,4 +87,4 @@ Scope boundary — pick the right skill first:
 
 ---
 
-Clickmax skill revision: `a9aeb2e59d4a`
+Clickmax skill revision: `0d25e65fc6f2`

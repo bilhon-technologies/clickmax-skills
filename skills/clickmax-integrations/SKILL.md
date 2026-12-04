@@ -86,4 +86,4 @@ Templates (API oficial only):
 
 ---
 
-Clickmax skill revision: `0d25e65fc6f2`
+Clickmax skill revision: `93da56c0ff00`

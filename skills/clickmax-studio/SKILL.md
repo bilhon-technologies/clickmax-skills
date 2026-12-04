@@ -1,6 +1,6 @@
 ---
 name: clickmax-studio
-description: Use when the user wants to plan, write, review, approve, produce, schedule or measure content in the Cx Studio pauta or Produção — editorial lines, ideas, scripts/posts, the video or images, or the monthly results of a brand.
+description: Use when the user wants to plan, write, review, approve, produce, schedule or measure content in the Cx Studio pauta or Produção — editorial lines, ideas, scripts/posts, the video or images, or the monthly results of a brand — or to make a video now in the Cx Studio editor.
 ---
 
 ## When this applies
@@ -11,7 +11,7 @@ Not this skill:
 
 - the brand voice itself (tone, words, samples) -> `brand_get` / `brand_save_draft`
 - a social post that is not born from a script -> `clickmax-social`
-- making the video by hand in the Cx Studio desktop app -> the person does it there
+- one video made now, outside the pauta -> the editor in the panel (Execute guide, "Video now")
 
 ## Key assumptions
 
@@ -38,6 +38,8 @@ Not this skill:
 4. Prefer reversible: discard (`studio_scripts_transition` to `discarded`, `studio_ideas_update` `status: discarded`) or archive a line over deleting.
 
 ## Execute guide
+
+- Video now (no line, no script): Max: `panel_open` kind `video`, `params.pedido` = the brief (subject, format, duration, narration, captions, music, CTA; ≤ 2000 chars) -> the editor opens next to the chat and the Studio agent produces it on the person's connected instance (computer or cloud machine); no instance = the panel asks to connect. Change it: `panel_open` with `video` (from `screen`) + `pedido` = the instruction. Never say the video is done: render and export are in the editor. No `panel_open` (MCP clients) -> say the person creates it in Cx Studio.
 
 - Monthly pauta: `mcp__plugin_clickmax_clickmax__studio_scripts_plan` (`studioProjectId`, `count`, `mix` of kinds, `from`/`to`, `notes`, `usePerformance`) -> show title, kind, date and `why` -> `mcp__plugin_clickmax_clickmax__studio_scripts_create_bulk` with the picked ones, each with its `idea`.
 - Capture an idea: `mcp__plugin_clickmax_clickmax__studio_ideas_create`. Triage the inbox: `mcp__plugin_clickmax_clickmax__studio_ideas_suggest` -> read `suggestedProjectId` / `suggestedDiscard` -> confirm -> `mcp__plugin_clickmax_clickmax__studio_ideas_promote` (line, date, kind per idea) or discard.
@@ -71,4 +73,4 @@ Not this skill:
 
 ---
 
-Clickmax skill revision: `93da56c0ff00`
+Clickmax skill revision: `2e9048a29e7d`

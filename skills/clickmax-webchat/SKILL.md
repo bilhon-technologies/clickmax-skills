@@ -69,4 +69,4 @@ When the user says "create the webchat with AI" from the builder, the channel AL
 
 ---
 
-Clickmax skill revision: `890132f348fe`
+Clickmax skill revision: `a9aeb2e59d4a`

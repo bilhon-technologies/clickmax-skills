@@ -54,7 +54,8 @@ Not this skill:
 - Server: mount the SDK routes in the Hono app (the bridge reads `/api/clickmax/config`); in each handler `const api = await clickmax(c)` then `api.get('/v0/...')`, wrapped in `try`/`catch` returning `clickmaxErrorResponse(c, error)`. Return only what the page needs.
 - Data the app keeps = custom objects declared in `.clickmax/app.json` `objects`, created by the publish; never create them at runtime. Find them at runtime by `appKey`/key, never hardcode the generated `apiName`.
 - Access = the app's permission AND the person's permission, checked on every call. A 403 → add the permission to the manifest or tell the user which role lacks it. Some routes check a permission with another name: `/v0/leads/search` needs `segments:read`.
-- API reads: `custom-object-records/query` does not filter by field (read the object and filter in the server, within the 20 fetches); `custom-object-records/get` returns each value in its typed column (`textValue`, `numberValue`, `dateValue`, `jsonValue`), not in `value` as the query does.
+- Links between records (appointment → professional, order → contact) = a `relation` in the manifest, never a `*_id` text field nor a copied name (it goes stale and the panel cannot show or filter by it). Relation id at runtime from `/v0/custom-object-relations/list?objectId=` by `appKey`; link on create with `links: [{ relationId, targetId }]`; query rows bring `relations[].preview` (`id` + `label`); relink = `custom-object-links/delete` + `create`.
+- API reads: `custom-object-records/query` filters by object fields, title, dates and linked records (`filters`); filter there, not in the server. `custom-object-records/get` returns each value in its typed column (`textValue`, `numberValue`, `dateValue`, `jsonValue`), not in `value` as the query does.
 - Credentials (`APP_CLIENT_ID`/`APP_CLIENT_SECRET`) are created and saved by the platform; never ask the user for them.
 
 ### Publish
@@ -88,4 +89,4 @@ Not this skill:
 
 ---
 
-Clickmax skill revision: `890132f348fe`
+Clickmax skill revision: `a9aeb2e59d4a`

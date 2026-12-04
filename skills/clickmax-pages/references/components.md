@@ -151,6 +151,8 @@ Six components hydrate via the platform's runtime bundle, already inlined into e
 - only units carrying `visible-block` are shown; the import derives the editor's `data-show-<unit>` flags from them, so the timer keeps working after the page is opened and saved in the visual editor
 - `data-unit`: `hours` \| `minutes` \| `seconds` \| `days` \| `weeks` \| `months` \| `years`
 
+Per-visitor countdown (each visitor gets the same duration from their first visit): `timer-type="visitor-evergreen"` + `evergreen-duration-clock="HH:MM:SS"` (+ optional `evergreen-duration-days`), no end date; `evergreen-on-complete="reset"` (default) restarts, `"stop"` stops. On zero (fixed date or `stop`): `action-type="link"` + `data-action-link="https://…"` redirects.
+
 ### Accordion
 
 ```html
@@ -195,6 +197,47 @@ Toggled purely by class; header and content must share the same parent. No compa
 - keep `not-visible` on the root or it opens on load (skip only when `on-load="show"` is set on `.cm-popup-modal` on purpose)
 - close: `.cm-popup-close-button` inside the modal
 - optional attributes on `.cm-popup-modal`: `on-load="show"`, `on-see="#targetId"`, `when-click="#targetId"`, `close-page="show"`
+
+### WhatsApp button
+
+```html
+<a
+  id="cta-whatsapp"
+  class="cm-button"
+  data-cx-whatsapp
+  href="https://wa.me/5511999990000?text=Oi"
+  target="_blank"
+  rel="noopener"
+  >Falar no WhatsApp</a
+>
+```
+
+Digits only after `wa.me/`, with country code (10–15 digits); unknown number → ask, never invent one.
+
+### Video pop-up and audio
+
+```html
+<div class="cm-video-popup">
+  <img class="cm-video-popup-image cm-image" src="<cover>" alt="" />
+  <div class="cm-video-popup-modal">
+    <div class="cm-video-popup-overlay"></div>
+    <div class="cm-video">
+      <iframe
+        class="cm-video-player"
+        src="https://www.youtube.com/embed/<id>?enablejsapi=1&rel=0"
+        allowfullscreen
+      ></iframe>
+    </div>
+  </div>
+</div>
+<div class="cm-audio" data-has-audio="true">
+  <audio controls class="cm-audio-player">
+    <source class="cm-audio-source" type="audio/mpeg" src="https://…/audio.mp3" />
+  </audio>
+</div>
+```
+
+Click on the cover opens the modal; click on the overlay closes it.
 
 ### Order-bump toggle
 

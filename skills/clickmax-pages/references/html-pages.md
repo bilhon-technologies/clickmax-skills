@@ -2,7 +2,7 @@
 
 An HTML page is created from an approved page design artboard or by an HTML import, and stores one document (`html` body + `css` + `embeds` + `js` + `head`/`footer`) instead of editor blocks. `mcp__plugin_clickmax_clickmax__pages_get` → `editorVersion` says which kind the page is; decide the edit path from it, never from memory.
 
-An HTML page has no manual editor: "Edit" in Clickmax opens the design artboard it came from (with "Update page"), or the assistant when no design is linked. So every change happens either in that artboard (then `mcp__plugin_clickmax_clickmax__pages_apply_design`) or with the tools below. There is no conversion in either direction: a v3 page stays v3 and an html page stays html.
+An HTML page is edited in the new page editor ("Edit" in Clickmax), in the design artboard it came from ("Edit in the design", then `mcp__plugin_clickmax_clickmax__pages_apply_design`), or with the tools below. A v3 page becomes html only when the user asks to move it to the new editor: `mcp__plugin_clickmax_clickmax__pages_convert_to_html` with `dryRun: true`, tell the `warnings`, then without `dryRun` after they confirm (same id, URL and funnel; the live page changes on the next publish). html never goes back to v3.
 
 ## Which tool
 
@@ -34,3 +34,12 @@ New pages: with HTML pages on for the workspace, `mcp__plugin_clickmax_clickmax_
 - Checkout: native = `<div data-cx-checkout></div>` + page offer via `mcp__plugin_clickmax_clickmax__checkouts_set`, one per page. External checkout blocks are kept as they are; a new one only comes from a re-import with `externalCheckout` → [external checkout](external-checkout.md).
 - `<script>` and `on*` in `html` are stripped on save. Custom code = `embeds[id]` + `<div class="cm-html-js" data-cx-embed="<id>"></div>`; page JS = `js`.
 - `pages_source_update` replaces the whole document: send back every field you did not change (`embeds`, `js`, `head`, `footer`, `bodyAttributes`).
+
+## "Put a countdown/checkout/form here"
+
+The user asks for a component at a spot of an `html` page (editor or chat): `pages_source_get` → copy the block from `nativeBlocks` (`pages_generation_context_get`) → `pages_source_patch` inserting it before/after the element they pointed at → say which field still needs filling in the editor panel (Properties tab, opens when the block is selected).
+
+- Countdown, FAQ, popup (+ its open button), progress bar, WhatsApp button, video pop-up, audio, lead form and extra fields: markup from `nativeBlocks` / [components](components.md); fill what you know (end date, number, link), leave the rest for the panel.
+- Native checkout: `<div data-cx-checkout></div>` + `mcp__plugin_clickmax_clickmax__checkouts_set` for the offer; one per page.
+- External checkout (Whop, Hotmart, Ticto, Stripe, Pagar.me, PagBank, InfinitePay): with the choice known, re-import with `externalCheckout` → [external checkout](external-checkout.md); otherwise insert `<div class="cm-<gateway>-checkout" data-cm-<gateway>-block-id="<10 random [a-z0-9]>"></div>` and tell the user to pick account and offer in the panel. Until then publishing turns the block off (fail-closed), never sells wrong.
+- Styling afterwards ("make it pretty"): change CSS around the block and its children; never the classes or `data-*` attributes it ships with.

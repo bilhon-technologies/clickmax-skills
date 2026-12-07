@@ -9,7 +9,7 @@ Changes to the menu every member of the workspace sees (Settings › Personaliza
 
 ## Not this skill
 
-- app colors, themes, logo and favicon → the user does it in Settings › Personalization (no tool edits colors)
+- app colors and themes → `clickmax-workspace-theme`; logo and favicon → the user does it in Settings › Personalization
 - who can open a page → permissions (`clickmax-team-members`); hiding a menu entry never removes access
 
 ## Key assumptions
@@ -50,4 +50,4 @@ Describe the result in menu terms the user sees ("Webinar no longer shows in the
 
 ---
 
-Clickmax skill revision: `e039efc3e7f1`
+Clickmax skill revision: `6c3da6a687fa`

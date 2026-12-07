@@ -13,6 +13,7 @@ Sources (adapted and condensed, not copied): direction process from Anthropic `f
 ## Brief first
 
 - Must know before drafting: what is sold (subject), audience, page job (= recipe: `capture` | `sales` | `thank-you` | `upsell` | `downsell` | `checkout`), brand assets that exist (logo, colors, photos). Unknown subject → propose one concrete subject + audience + job and confirm.
+- Short, vague or personal request ("a site for my cat", a hobby, a small local business) → subject and job are already known: draft without questions, unknown facts as markers, asked with the delivery.
 - Fill before marking: collect every content fact from the request, the whole conversation and the account (product/offer → `clickmax-products`/`clickmax-offers`; brand/logo/style guide → `mcp__plugin_clickmax_clickmax__pages_generation_context_get`) and write it as real text.
 - Bracket marker (below) only for a fact the page needs AND that cannot be inferred safely: price, dates, social-proof numbers, real testimonials, guarantee, delivery links. Supporting copy (benefits, objections, FAQ, subheads) → plausible copy from the brief, never a marker. Markers do NOT block drafting; they block approval → [content discovery](content-discovery.md).
 - Video/photos: a direction with a VSL or photos and no asset in the brief → ask with the delivery of the directions, never before it (is there a video? link or Vturb? photos of the product/author?); meanwhile `data-cx-video` / `data-cx-image-slot` with a hint that says what goes there.
@@ -50,6 +51,9 @@ Generated-page tells (legitimate only when the brief asks for them):
 - one word of the headline accented in another color/italic
 - `01 / 02 / 03` markers on content that is not a sequence
 - fade-and-slide-up on every section, hover motion on every card
+- headline mixing a serif and a sans half each; Inter (or Geist) for everything
+- purple/indigo/violet gradients; glassmorphism, aurora blobs or neon glow as decoration
+- centered pill badge over the H1 + two buttons; 3 identical cards with an icon on top; emoji or sparkles standing for "AI"
 
 ## Build rules (draft HTML that survives approval)
 
@@ -58,16 +62,16 @@ Generated-page tells (legitimate only when the brief asks for them):
 
 ```css
 :root {
-  --cx-color-background: #f6f3ee;
+  --cx-color-background: #eef1f4;
   --cx-color-surface: #ffffff;
-  --cx-color-headline: #1d1a16;
-  --cx-color-content: #3d3832;
-  --cx-color-inkMuted: #6f675d;
-  --cx-color-colored: #2f6b4f; /* primary action fill + focus */
+  --cx-color-headline: #101418;
+  --cx-color-content: #33393f;
+  --cx-color-inkMuted: #67707a;
+  --cx-color-colored: #ff4f1a; /* primary action fill + focus */
   --cx-color-on-colored: #ffffff;
-  --cx-color-hairline: #e4ddd2;
-  --cx-font-headline: 'Fraunces', serif;
-  --cx-font-content: 'Inter', sans-serif;
+  --cx-color-hairline: #d9dee3;
+  --cx-font-headline: 'Bebas Neue', sans-serif;
+  --cx-font-content: 'Karla', sans-serif;
   --cx-radius-base: 12px;
 }
 ```

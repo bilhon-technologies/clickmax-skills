@@ -55,7 +55,7 @@ Same terminating, incremental flow as the quiz, minus the scoring/branching bloc
 
 1. `mcp__plugin_clickmax_clickmax__forms_create` with `{ name, kind: 'form' }` and NO `schema` → seeded starter (valid `theme`/`settings` + one step).
 2. `mcp__plugin_clickmax_clickmax__forms_get` by that `id` → read the step ids, `theme`, `settings`, `updatedAt`.
-3. Add/edit steps one at a time with `mcp__plugin_clickmax_clickmax__forms_steps_upsert`, using only field blocks (`capture`, `text`, `number`, `currency`, `scale`, `measure`, `description`, …) — NO `options.score`/`goto`, `loading`, or `results`. See [quiz build](references/quiz-build.md) for the exact block shapes (a form is those same blocks without the scoring/branching ones).
+3. Add/edit steps one at a time with `mcp__plugin_clickmax_clickmax__forms_steps_upsert` (always the form `id`), using only field blocks (`capture`, `text`, `number`, `currency`, `scale`, `measure`, `description`, …) — NO `options.score`/`goto`, `loading`, or `results`. See [quiz build](references/quiz-build.md) for the exact block shapes (a form is those same blocks without the scoring/branching ones).
 4. Publish with `mcp__plugin_clickmax_clickmax__forms_update` `{ status: 'active' }`.
 
 ## Build a quiz from scratch
@@ -64,7 +64,7 @@ Terminating flow — build INCREMENTALLY on the server seed; never hand-author t
 
 1. `mcp__plugin_clickmax_clickmax__forms_create` with `{ name, kind: 'quiz' }` and NO `schema` → returns a complete valid seed (valid `theme`/`settings` + one step). Do not author `theme`/`settings` by hand.
 2. `mcp__plugin_clickmax_clickmax__forms_get` by that `id` → read the seed's step ids, `theme`, `settings`, and `updatedAt` (real ids needed for `goto`/`next`/`displayRule` targets).
-3. Add/edit steps one at a time with `mcp__plugin_clickmax_clickmax__forms_steps_upsert` (omit `stepId` to create, pass it to edit; `blocks` = the full list for that ONE step). Wire branching with `options.score`/`options.goto`, `button` `goto`, and `loading.displayRule` over `$score`.
+3. Add/edit steps one at a time with `mcp__plugin_clickmax_clickmax__forms_steps_upsert` (always the quiz `id`; omit `stepId` to create, pass it to edit; `blocks` = the full list for that ONE step). Wire branching with `options.score`/`options.goto`, `button` `goto`, and `loading.displayRule` over `$score`.
 4. For per-answer checkout: give each result step an `offer` block with a REAL `checkoutUrl`/`offerId` (see the anti-loop rule below), reached by score/goto.
 5. Global `theme`/`settings`/`qualification` edits → `mcp__plugin_clickmax_clickmax__forms_replace_schema` (whole document). Publish with `mcp__plugin_clickmax_clickmax__forms_update` `{ status: 'active' }`.
 
@@ -102,4 +102,4 @@ If a `mcp__plugin_clickmax_clickmax__forms_steps_upsert` is rejected, fix that o
 
 ---
 
-Clickmax skill revision: `69295d056f8e`
+Clickmax skill revision: `b1de9f246da0`

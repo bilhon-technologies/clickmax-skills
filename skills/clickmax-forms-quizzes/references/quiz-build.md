@@ -15,7 +15,7 @@ schema and re-try on rejection.
 2. `mcp__plugin_clickmax_clickmax__forms_get` by the returned `id` → read `schema.steps[].id`, `schema.theme`,
    `schema.settings`, and `updatedAt`. Real step/block ids come from here; you need them for
    `goto`/`next`/`displayRule` targets.
-3. Add or edit one step at a time with `mcp__plugin_clickmax_clickmax__forms_steps_upsert`:
+3. Add or edit one step at a time with `mcp__plugin_clickmax_clickmax__forms_steps_upsert`, ALWAYS passing the quiz `id`:
    - omit `stepId` → creates a step (optional `index` sets position; default append).
    - pass `stepId` → edits that step; `blocks` REPLACES that one step's block list (send the full
      list for that step, not the whole quiz). `name`/`next` optional.
@@ -37,7 +37,8 @@ define both what renders and how it branches. `next` = default-next step id when
 option/button/loading target applies (linear fall-through). Every block shares
 `{ id, displayRule? }` (`displayRule` gates visibility, see Conditions).
 
-`forms_steps_upsert` body = `{ stepId?, name?, next?, blocks?, index?, expectedUpdatedAt? }`. It only
+`forms_steps_upsert` input = `{ id, stepId?, name?, next?, blocks?, index?, expectedUpdatedAt? }`;
+`id` (required) = the quiz id from `forms_create`/`forms_get`, never a step id. It only
 carries step-level fields — theme/settings/qualification/formulas are NOT settable here (use
 `forms_replace_schema`).
 

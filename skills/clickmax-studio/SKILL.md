@@ -1,6 +1,6 @@
 ---
 name: clickmax-studio
-description: Use when the user wants to plan, write, review, approve, produce, schedule or measure content in the Cx Studio pauta or Produção — editorial lines, ideas, scripts/posts, the video or images, or the monthly results of a brand — or to make a video now in the Cx Studio editor.
+description: Use when the user wants to plan, write, review, approve, produce, schedule or measure content in the Cx Studio pauta or Produção — editorial lines, ideas, scripts/posts, the video or images, or the monthly results of a brand — or to make a video, image or carousel now in the Cx Studio editor.
 ---
 
 ## When this applies
@@ -11,7 +11,7 @@ Not this skill:
 
 - the brand voice itself (tone, words, samples) -> `brand_get` / `brand_save_draft`
 - a social post that is not born from a script -> `clickmax-social`
-- one video made now, outside the pauta -> the editor in the panel (Execute guide, "Video now")
+- one video, image or carousel made now, outside the pauta -> the editor in the panel (Execute guide, "Video now" / "Image or carousel now")
 
 ## Key assumptions
 
@@ -40,6 +40,7 @@ Not this skill:
 ## Execute guide
 
 - Video now (no line, no script): Max: `panel_open` kind `video`, `params.pedido` = the brief (subject, format, duration, narration, captions, music, CTA; ≤ 2000 chars) -> the editor opens next to the chat and the Studio agent produces it on the person's connected instance (computer or cloud machine); no instance = the panel asks to connect. Change it: `panel_open` with `video` (from `screen`) + `pedido` = the instruction. Never say the video is done: render and export are in the editor. No `panel_open` (MCP clients) -> say the person creates it in Cx Studio.
+- Image or carousel now ("cria um carrossel", "criativos de Natal", a post/story, no line asked for): same `panel_open` kind `video`; `params.pedido` names the piece ("Carrossel de 6 slides 4:5", "Post", "Story") + the text of each slide + the CTA, never duration or video words (they make it a video); `params.marca` = the brand id. The Studio agent makes the pages with AI images in the editor. Never answer with only a line, ideas or a script: the pauta is for a planned calendar the user asked for.
 
 - Monthly pauta: `mcp__plugin_clickmax_clickmax__studio_scripts_plan` (`studioProjectId`, `count`, `mix` of kinds, `from`/`to`, `notes`, `usePerformance`) -> show title, kind, date and `why` -> `mcp__plugin_clickmax_clickmax__studio_scripts_create_bulk` with the picked ones, each with its `idea`.
 - Capture an idea: `mcp__plugin_clickmax_clickmax__studio_ideas_create`. Triage the inbox: `mcp__plugin_clickmax_clickmax__studio_ideas_suggest` -> read `suggestedProjectId` / `suggestedDiscard` -> confirm -> `mcp__plugin_clickmax_clickmax__studio_ideas_promote` (line, date, kind per idea) or discard.
@@ -59,7 +60,7 @@ Not this skill:
 ## Warnings
 
 - `studio_lines_update` replaces `defaults`, `cadence`, `gates`, `rules`, `automation` and `accounts` as a whole: send the full value. `automation` or `visualReview: agent` → needs approve permission and makes the line approve/schedule alone: confirm with the user.
-- Cadence advice: `mcp__plugin_clickmax_clickmax__studio_lines_recommended_slots` (best weekday × time of the line, empty = too few published posts). Carousel/image scripts: `mcp__plugin_clickmax_clickmax__studio_scripts_images_list` instead of the video link. Templates a flow can fill per contact: `mcp__plugin_clickmax_clickmax__studio_templates_list`.
+- Cadence advice: `mcp__plugin_clickmax_clickmax__studio_lines_recommended_slots` (best weekday × time of the line, empty = too few published posts). Carousel/image scripts: images only exist after copy approval + `mcp__plugin_clickmax_clickmax__studio_scripts_produce` (the producer's Studio makes them), then `mcp__plugin_clickmax_clickmax__studio_scripts_images_list` instead of the video link; say so instead of promising images. Templates a flow can fill per contact: `mcp__plugin_clickmax_clickmax__studio_templates_list`.
 - Line `rules` = guard rail (`avoid`, `require`). `studio_scripts_get` → `guardRail.violations` (term + scene, `beatIndex` null = caption): fix before review; with a violation an `auto` copy gate does not approve. `studio_lines_rules_add` adds one rule with its origin (script + comment) and keeps the rest; `studio_lines_update` keeps origins only of rules still in the list.
 - A video in `production` only moves when the assigned person opens the Cx Studio app.
 - Scheduling puts content on a PUBLIC profile: confirm caption, video, accounts and time first.
@@ -73,4 +74,4 @@ Not this skill:
 
 ---
 
-Clickmax skill revision: `6c3da6a687fa`
+Clickmax skill revision: `264c0523f2eb`

@@ -90,4 +90,4 @@ Use this skill for product-catalog identity: create a product (which also mints 
 
 ---
 
-Clickmax skill revision: `264c0523f2eb`
+Clickmax skill revision: `6eecae82d90e`

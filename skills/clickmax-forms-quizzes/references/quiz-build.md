@@ -46,8 +46,9 @@ carries step-level fields — theme/settings/qualification/formulas are NOT sett
 Discriminated union by `type`. Full set (`BLOCK_TYPES`): `text, description, image, video, spacer,
 options, scale, number, currency, measure, button, capture, alert, offer, loading, metrics, results,
 testimonials, beforeAfter, faq, checklist, pricing, resultChart`. `video` = `{ url, title?,
-autoplay? }` — `url` accepts a YouTube/Vimeo page url (rendered as embed) or a direct video file
-url; autoplay always starts muted. The load-bearing ones:
+autoplay? }` — `url` accepts a YouTube/Vimeo/Panda url (rendered as embed), a VTurb
+`https://scripts.converteai.net/…/player.js` from the user's embed code (autoplay ignored: set in
+VTurb) or a direct video file url; autoplay always starts muted. The load-bearing ones:
 
 ### `options` — the question that branches + scores
 

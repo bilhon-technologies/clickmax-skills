@@ -35,6 +35,8 @@ Scope boundary — pick the right skill first:
 ## Thought process
 
 1. Resolve the target page first — existing page, new page in a project, or a page inside a funnel. Never act on a remembered id without a fresh lookup this turn.
+   - The user sent a page link → ONE `mcp__plugin_clickmax_clickmax__pages_list` with the link as `search`; the match is the result whose `pageUrl` is that link. Its `linkedFunnels` says which funnel(s) the page is in: name the funnel when you answer, and when the user is working on another funnel, say the link belongs to that one before changing anything.
+   - No page matches the link → say so and ask; never fall back to the offer or the product. Something shown ON the page (top image, banner, headline, section) is page content and is changed on the page, even when the page sells an offer through its checkout block.
 2. Classify the job: read/config · blueprint only · design directions (draft) · new page with content · targeted edit · explicit full rebuild · clone · publish.
 3. Narrow request on an existing page → smallest possible edit (`html` page → `mcp__plugin_clickmax_clickmax__pages_source_patch`). Never regenerate unrelated sections.
 4. Resolve account facts and ask the unanswered [content discovery](references/content-discovery.md) questions. A request for the default design does not skip discovery.
@@ -87,4 +89,4 @@ Scope boundary — pick the right skill first:
 
 ---
 
-Clickmax skill revision: `00207141d5e3`
+Clickmax skill revision: `69295d056f8e`

@@ -98,7 +98,12 @@ So when the requested look conflicts with that default, `var(--cx-color-...)` al
 
 ## Spacing, container, breakpoints
 
-- Spacing in multiples of 8. Vertical rhythm between sections: 56–80px desktop, 40–56px mobile.
+- Spacing in multiples of 8 (4, 12 and 20 only for small steps), from a fixed scale, never per element.
+- **Margins start at zero.** `h1, h2, h3, h4, p, ul, ol, figure, blockquote { margin: 0 }`: browser default margins grow with the font size, so a large title drags a large gap below it and the page looks assembled by hand. Every gap below is declared on purpose.
+- **Inside a text group, items sit close and evenly:** over-line → title 20px (14px mobile); title → description 24px (16px mobile); description → buttons the SAME 24px (16–20px mobile); paragraph → paragraph 12px. Never a larger gap between title and description than between description and button.
+- **Between a heading group and the content it introduces** (cards, grid, list, form): one value for the whole page, `clamp(32px, 4vw, 48px)`. Between two columns: `clamp(32px, 5.4vw, 88px)`.
+- **Sections:** the same `padding-block` on every section, top equal to bottom: `clamp(72px, 8vw, 112px)` (64px under 780px). First and last child of a section carry no outer margin, so the space after a section's last button equals the space before the next section's title.
+- **Separate sections with a background step, not a rule:** alternate the page background and a slightly lighter or darker surface tone; no `<hr>` or border between sections. A hairline only inside a section (between rows of a list).
 - Container width and gutters come from the chosen design's own layout section — not from a universal recipe. Applying the same max-width to every page is what makes different products look identical.
 - Write the container in the hard-to-break form:
 

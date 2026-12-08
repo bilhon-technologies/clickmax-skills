@@ -358,11 +358,13 @@ Real image unknown at authoring time (product photo, logo, person, scene) → MA
 <h1 data-cx-motion="fade-up" data-cx-motion-duration="450" data-cx-motion-delay="80">…</h1>
 ```
 
-- Presets: `fade-in` · `fade-up` · `slide-left` · `slide-right` · `scale-in`
+- Presets: `fade-in` · `fade-up` · `slide-left` · `slide-right` · `scale-in` · `blur-up` · `reveal-circle` · `wipe-right` · `tilt-up` · `rotate-up` · `zoom-up`
 - `data-cx-motion-duration` and `data-cx-motion-delay` are optional, in milliseconds
+- `data-cx-motion-stagger="<preset>"` on a container animates its direct children one after another, 75ms apart (a child with its own `data-cx-motion` keeps it): `<ul data-cx-motion-stagger="blur-up">…</ul>`
+- `reveal-circle` and `wipe-right` clip the element while it is visible: never on an element that has its own `clip-path`
 - Runs once on entering the viewport, respects reduced-motion, and leaves content visible when unsupported
 - **Text is born visible.** Never write a custom reveal toggle; without JavaScript it would hide the content permanently
-- Animate a few focal elements, not every block
+- One entrance per section, chosen for it (text and media of the section, or its list items with `data-cx-motion-stagger`); vary it between sections instead of `fade-up` everywhere
 
 ## Accessibility floor
 

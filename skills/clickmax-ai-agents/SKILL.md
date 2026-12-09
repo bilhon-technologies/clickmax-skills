@@ -21,7 +21,7 @@ Not this skill:
 - There is no suggest/draft mode: an active agent on an active deployment sends to contacts by itself, nobody reviews the messages. `autonomy` in the output only mirrors the deployment status.
 - Role available today: `sdr_inbound` only. Channels: WhatsApp, Instagram, Telegram, Webchat (`channel_instances_list`).
 - `allow*` abilities (schedule meetings, create tasks, custom fields, tags) and audience ("Com quem o agente conversa": after meeting, upcoming meeting, won opportunity, owned opportunity, human elsewhere) default ON. Turning an audience switch off makes the agent stay silent for those contacts.
-- Knowledge: URL and FAQ via tools; documents only in the app. Max 50 sources per agent.
+- Knowledge: URL, FAQ and documents via tools. Max 50 sources per agent. A document the user attached in the chat (or one in the Drive) goes in as the original file by its Drive id — never retype its text as FAQ or ask the user to upload it in the app when the id exists.
 
 ## Thought process
 
@@ -32,8 +32,9 @@ Not this skill:
 
 ## Execute guide
 
-- Create end to end: `mcp__plugin_clickmax_clickmax__ai_agents_credentials_list` → `mcp__plugin_clickmax_clickmax__ai_agents_models_list({ credentialId })` (prefer `curated` + `available`) → `mcp__plugin_clickmax_clickmax__ai_agents_create` → optional `mcp__plugin_clickmax_clickmax__ai_agents_knowledge_add_faq` / `mcp__plugin_clickmax_clickmax__ai_agents_knowledge_add_url` → `mcp__plugin_clickmax_clickmax__ai_agents_deployments_create({ agentId, role: 'sdr_inbound', channelInstanceIds, ... })`. Stop there and summarize; publish/activate only after the user says go.
+- Create end to end: `mcp__plugin_clickmax_clickmax__ai_agents_credentials_list` → `mcp__plugin_clickmax_clickmax__ai_agents_models_list({ credentialId })` (prefer `curated` + `available`) → `mcp__plugin_clickmax_clickmax__ai_agents_create` → optional `mcp__plugin_clickmax_clickmax__ai_agents_knowledge_add_faq` / `mcp__plugin_clickmax_clickmax__ai_agents_knowledge_add_url` / `mcp__plugin_clickmax_clickmax__ai_agents_knowledge_add_file` → `mcp__plugin_clickmax_clickmax__ai_agents_deployments_create({ agentId, role: 'sdr_inbound', channelInstanceIds, ... })`. Stop there and summarize; publish/activate only after the user says go.
 - Go live: `mcp__plugin_clickmax_clickmax__ai_agents_publish` → `mcp__plugin_clickmax_clickmax__ai_agents_deployments_activate`. Before asking, say plainly that from then on the agent answers contacts by itself on those connections.
+- Attached document as knowledge ("usa esse PDF como playbook/base de conhecimento"): take `drive_file_id` from that document's `<document>` tag → `mcp__plugin_clickmax_clickmax__ai_agents_knowledge_add_file({ agentId, fileId })` (after create, for a new agent). No `drive_file_id` (Drive off or upload failed) → ask the user to add it in Meus agentes > Conhecimento. Document in the Drive, not attached → `mcp__plugin_clickmax_clickmax__drive_search` for the id. You may still use the text read in the chat to write the persona; the file itself is the knowledge.
 - Edit persona: `mcp__plugin_clickmax_clickmax__ai_agents_get` → change the text the user asked → `mcp__plugin_clickmax_clickmax__ai_agents_update({ persona })`. Escalation is replaced whole: send every rule to keep (reuse existing `id`s).
 - Audience/abilities/follow-up/hours: `mcp__plugin_clickmax_clickmax__ai_agents_deployments_update`; `null` clears pipeline, stage, calendar, team or follow-up.
 - Stop now: `mcp__plugin_clickmax_clickmax__ai_agents_pause` (everywhere) or `mcp__plugin_clickmax_clickmax__ai_agents_deployments_pause` (one deployment). No confirmation needed.
@@ -48,6 +49,7 @@ Not this skill:
 
 - Editing an active agent or deployment changes live conversations immediately — say it before applying (both updates ask for approval).
 - FAQ answers are repeated to contacts as fact: only use answers the user gave or confirmed.
+- `AI_KNOWLEDGE_NO_TEXT` = scanned PDF: ask for a version with selectable text. `AI_KNOWLEDGE_UNSUPPORTED_FILE` = the agent provider does not read that type (DOCX on Anthropic/Google): ask for PDF or TXT. Over 20 MB → ask the user to split the file.
 - A 409 on activate = agent not published/active or deployment without connection; fix that, do not retry blindly.
 
 ## Anti-patterns
@@ -59,4 +61,4 @@ Not this skill:
 
 ---
 
-Clickmax skill revision: `e84786023323`
+Clickmax skill revision: `e25275cecade`

@@ -69,4 +69,4 @@ Not this skill:
 
 ---
 
-Clickmax skill revision: `94253938497b`
+Clickmax skill revision: `30833cd80e8c`

@@ -13,6 +13,7 @@ An HTML page is edited in the new page editor ("Edit" in Clickmax), in the desig
 |Change touching most of the page, or explicit rebuild of the document|`mcp__plugin_clickmax_clickmax__pages_source_update` (full `doc`)|
 |Rebuild from a new generated artifact (recipe, manifest, validation)|authoring pipeline → `mcp__plugin_clickmax_clickmax__pages_import_html_draft` with `pageId` (page stays `html`)|
 |Undo a change|`mcp__plugin_clickmax_clickmax__pages_revisions_list` → `mcp__plugin_clickmax_clickmax__pages_revisions_restore`|
+|Address the comments people pinned in the page editor|`mcp__plugin_clickmax_clickmax__pages_comments_list` → `mcp__plugin_clickmax_clickmax__pages_source_patch` per comment → `mcp__plugin_clickmax_clickmax__pages_comments_answer`|
 |New look from a design artboard on an existing html page|`mcp__plugin_clickmax_clickmax__pages_apply_design_check` → `mcp__plugin_clickmax_clickmax__pages_apply_design` → [page design](page-design.md)|
 
 New pages: with HTML pages on for the workspace, `mcp__plugin_clickmax_clickmax__pages_import_html_draft` with `placement` creates an `html` page by itself, and a blank `mcp__plugin_clickmax_clickmax__pages_create` (no `templateId`) does too, so a later import with its `pageId` stays `html`; the authoring pipeline does not change.

@@ -45,6 +45,7 @@ Not this skill:
 - Rehearse: `mcp__plugin_clickmax_clickmax__playbooks_simulate` runs the real copilot on a made-up conversation. It has no playbook id: pass the method through `briefing`. For a saved playbook take `script` and `guardrails` from `playbooks_meeting_guides_get`; add `briefing.goal` and `briefing.persona`. Send the whole `turns` list each call (host/guest); a guest line as the last turn mimics how the room wakes the copilot. Vary `reason` (`objection`, `question`, `silence`...) to probe stages. Use 3-6 scenarios at most (each is a real AI call).
 - Trigger check: the simulator does not run keyword triggers. To verify one, compare the sample sentence with the trigger terms by hand using the matching rule above and say so.
 - Delete: `mcp__plugin_clickmax_clickmax__playbooks_list` -> read `pipelinesCount` -> state how many pipelines lose their suggestion -> `mcp__plugin_clickmax_clickmax__playbooks_delete` only after explicit confirmation.
+- Changing a playbook other people rely on: skill `clickmax-second-brain` -> search the workspace second brain (notes in the Drive) by the entity id (`playbooks`) before the change, record the decision right after it. A 403 on that search = the workspace has no Drive: skip both steps, say nothing.
 
 ## Report
 
@@ -74,4 +75,4 @@ Not this skill:
 
 ---
 
-Clickmax skill revision: `b2069a1fbb46`
+Clickmax skill revision: `e84786023323`

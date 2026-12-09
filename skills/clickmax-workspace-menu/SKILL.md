@@ -50,4 +50,4 @@ Describe the result in menu terms the user sees ("Webinar no longer shows in the
 
 ---
 
-Clickmax skill revision: `b2069a1fbb46`
+Clickmax skill revision: `e84786023323`

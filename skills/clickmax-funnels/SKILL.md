@@ -111,6 +111,7 @@ Common flows:
 - Read [templates and starters](references/templates-and-starters.md) to choose between `sales`, `lead-magnet`, `webinar`, `tripwire`, `vsl-auto`, and `upsell-downsell`.
 - Read [node types and edges](references/node-types-and-edges.md) when deciding which connection tool owns each edge.
 - Read [lifecycle and safety](references/lifecycle-and-safety.md#publish-checklist) before publishing, deactivating, or deleting.
+- Changing a funnel other people rely on: skill `clickmax-second-brain` -> search the workspace second brain (notes in the Drive) by the entity id (`funnels`) before the change, record the decision right after it. A 403 on that search = the workspace has no Drive: skip both steps, say nothing.
 
 ## Report
 
@@ -158,4 +159,4 @@ Common flows:
 
 ---
 
-Clickmax skill revision: `b2069a1fbb46`
+Clickmax skill revision: `e84786023323`

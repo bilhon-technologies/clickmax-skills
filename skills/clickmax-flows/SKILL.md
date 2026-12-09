@@ -81,6 +81,7 @@ Not this skill:
 - Branch pattern: [conditional -> true/false branch](references/examples.md#conditional-branch)
 - Adjustments: [insert in the middle](references/examples.md#insert-in-the-middle) | [swap two steps](references/examples.md#swap-two-steps) | [message that waits for a reply](references/examples.md#message-that-waits-for-a-reply)
 - Read-only diagnostics: [inspect -> validate](references/examples.md#inspect-and-validate)
+- Changing a flow other people rely on: skill `clickmax-second-brain` -> search the workspace second brain (notes in the Drive) by the entity id (`flows`) before the change, record the decision right after it. A 403 on that search = the workspace has no Drive: skip both steps, say nothing.
 
 ## Report
 
@@ -136,4 +137,4 @@ Not this skill:
 
 ---
 
-Clickmax skill revision: `b2069a1fbb46`
+Clickmax skill revision: `e84786023323`

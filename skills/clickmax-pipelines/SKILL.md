@@ -74,6 +74,7 @@ Not this skill:
 - Update structure only after resolving the exact target object: to add a stage to an EXISTING pipeline, use `mcp__plugin_clickmax_clickmax__stages_create` with `id` = that pipeline's id (not a `pipelineId` field, and not the new stage's id — the stage has no id yet); `mcp__plugin_clickmax_clickmax__stages_update`/`mcp__plugin_clickmax_clickmax__stages_delete` instead take `id` = the STAGE's own id, since those two target one stage directly. Use `mcp__plugin_clickmax_clickmax__stages_reorder` (`id` = pipeline id) to resequence. Use `mcp__plugin_clickmax_clickmax__pipelines_create`, `mcp__plugin_clickmax_clickmax__pipelines_update`, or `mcp__plugin_clickmax_clickmax__pipelines_delete` for pipeline changes.
 
 - Treat settings and analytics as separate from board CRUD: read current configuration with `mcp__plugin_clickmax_clickmax__pipelines_settings_get` before `mcp__plugin_clickmax_clickmax__pipelines_settings_update`, use `mcp__plugin_clickmax_clickmax__pipelines_attendant_types_set` only when changing the pipeline's attendant-role structure itself, and use `mcp__plugin_clickmax_clickmax__pipelines_analytics` for performance/throughput answers rather than card-by-card inspection.
+- Changing a pipeline or stage other people rely on: skill `clickmax-second-brain` -> search the workspace second brain (notes in the Drive) by the entity id (`pipelines`) before the change, record the decision right after it. A 403 on that search = the workspace has no Drive: skip both steps, say nothing.
 
 ## Report
 
@@ -102,4 +103,4 @@ Not this skill:
 
 ---
 
-Clickmax skill revision: `b2069a1fbb46`
+Clickmax skill revision: `e84786023323`

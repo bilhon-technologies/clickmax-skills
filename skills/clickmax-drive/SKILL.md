@@ -12,6 +12,7 @@ Not this skill:
 - files attached to a CRM opportunity/task, meeting recordings, page images, message media -> they appear in the Drive read-only (see assumptions) but are managed in their own area
 - publishing a file on the internet (image on a page, product deliverable) -> `clickmax-pages`, `clickmax-products`
 - uploading a file or reading its bytes -> not possible through tools; upload happens in the Clickmax web app
+- team notes and decisions (markdown notes written and searched by content) -> `clickmax-second-brain`; they are Drive files, so moving, sharing, commenting and trashing them is still this skill
 
 ## Key assumptions
 
@@ -85,4 +86,4 @@ Not this skill:
 
 ---
 
-Clickmax skill revision: `b2069a1fbb46`
+Clickmax skill revision: `e84786023323`

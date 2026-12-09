@@ -10,7 +10,7 @@ Use this skill for the Redes sociais module: publishing accounts, posts and thei
 Not this skill:
 
 - Instagram DMs as conversations -> messaging / live chat
-- paid ads in Tráfego -> not covered here
+- paid ads, campaigns and boosted posts results in Tráfego -> `clickmax-ads`
 - social numbers inside an Analytics dashboard -> `clickmax-insights-dashboards` (entity `social`)
 
 ## Key assumptions
@@ -78,4 +78,4 @@ Not this skill:
 
 ---
 
-Clickmax skill revision: `30833cd80e8c`
+Clickmax skill revision: `ec2887b119a3`

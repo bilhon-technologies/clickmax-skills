@@ -5,7 +5,7 @@
 - `trigger`
   - entry point
   - `input = { type: 'event' }`
-  - flow-level entry events live in `triggerStart` (exits = flow goal, read-only here)
+  - flow-level entry events live in `triggerStart` (exits = flow goal → `flows_goal_set`)
 
 - `action`
   - requires `action` + action-specific `input`
@@ -163,5 +163,5 @@ Unknown handle → rejected with the step's valid outputs; `flows_structure_get`
 ## Trigger event placement
 
 - Do not put entry/exit events into arbitrary step input fields
-- Use `triggerStart` via the `setTriggers` op of `flows_graph_apply` (or `flows_steps_triggers_set`); exits are the flow goal, configured by the user in the editor
+- Use `triggerStart` via the `setTriggers` op of `flows_graph_apply` (or `flows_steps_triggers_set`); exits are the flow goal, set with `flows_goal_set`
 - These arrays replace the current lists

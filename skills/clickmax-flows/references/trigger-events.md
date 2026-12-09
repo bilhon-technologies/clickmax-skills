@@ -3,7 +3,7 @@
 Flow entry is driven by **events** matched against **constraints**. Set them
 inline when creating the trigger step (`triggerStart`) or later via
 `flows_steps_triggers_set` (which replaces the whole list). Exits became the flow
-goal ("Objetivo"), configured by the user in the editor — `triggerExit` is read-only. A flow has at most
+goal ("Objetivo") — `triggerExit` is read-only; set exits with `flows_goal_set` (see [the goal](#flow-goal-exit)). A flow has at most
 one trigger step; the events live at flow level, not in arbitrary step fields.
 
 ## Live catalog + labels
@@ -159,6 +159,18 @@ or a constraint `field` name (`offerId`, `projectId`, `tagId`, …); those are i
 ### Manual start (pseudo-event — valid `eventName` value but not a real AMQP event)
 
 - `manual` — "Início manual": the flow reacts to nothing; a published flow is run on demand ("Executar" in the editor, `flows_runs_start` here) for an audience chosen at that moment (contacts, list, tag or segment), now or scheduled — see [manual runs](runs-and-cadences.md). No scopes/config on the trigger — the audience belongs to the run, not the trigger. (Replaced the old `manual`+listId / `manual-tag` / `scheduled` / `scheduled-tag` mass-send triggers.)
+
+## Flow goal (exit)
+
+The goal is the automation's exit rule + conversion metric. Each criterion uses the same `eventName` + `constraints` vocabulary as entry triggers, but list scopes take `IN`/`NOT_IN` with `valueJson` (array).
+
+- Shape: one group with N criteria = ALL must happen; N groups of one criterion = ANY. Max 5 criteria; mixed shapes rejected.
+- `finishOnGoal: true` = the contact leaves the flow on reach; `false` = keeps going, only counts the conversion.
+- `attributionDays` ∈ {0, 1, 3, 7, 30} = days after the natural end that a conversion still counts.
+- Sales recovery default ("se comprar, sai da automação"): `groups: [[{eventName: 'checkout.transaction.paid.v1', constraints: [{field: 'productId', op: 'IN', valueType: 'STRING', valueJson: [productId]}]}]]`, `finishOnGoal: true`, `attributionDays: 7`. `productId` covers every offer of the product (future ones too); use `offerId` instead only for specific offers — never both in one criterion.
+- `groups: []` removes the goal; if other automations start from "reached the goal of this automation", the call fails until the user agrees and you resend with `confirmDependents: true`.
+- Changing criteria or settings closes the current conversion measurement and opens a new one; the old numbers stay as history.
+- Not available on automations owned by a pipeline/agenda/webinar.
 
 ## Notes
 

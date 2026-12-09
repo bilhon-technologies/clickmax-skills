@@ -47,7 +47,7 @@ Not this skill:
 ### Clickmax App (opens inside the Clickmax panel)
 
 - Call `max_design_clickmax_app` with `action: "enable"` first. It writes `.clickmax/app.json` and the SDK files (`src/lib/clickmax-app.ts` for the page, `src/server/clickmax.ts` for the server) and returns the catalogs: copy permission names from `capabilityCatalog`, panel buttons from `actionCatalog`, roles from `roleCatalog`, schedules and events from `automationCatalog`. Never invent names (contacts are `leads`). It also returns `guide`, the app rules it writes to `.clickmax/APP.md`: read it and follow it; on conflict it wins over this section.
-- Page: call `startClickmax()` once on mount, toggle the `dark` class on `<html>` in `onClickmaxTheme`, and call the backend with `clickmaxFetch('/api/...')`. Outside the panel, gate on `onClickmaxAuth` and offer `loginWithClickmax()`.
+- Page: call `startClickmax()` once on mount, toggle the `dark` class on `<html>` in `onClickmaxTheme`, and call the backend with `clickmaxFetch('/api/...')`. Outside the panel, gate on `onClickmaxAuth` and offer `loginWithClickmax()`; own email+password form only with manifest `"auth": { "password": true }` (private app, consent on publish): `loginWithPassword` → on `'two-factor'` `verifyClickmaxTwoFactor(code)`, never store or forward the password.
 - Interface: the shadcn/ui components in `src/components/ui` (Button, Input, Select, Dialog, Tabs, Table, Card, Badge…) + Tailwind; never a hand-written button, field, select or table. Colors only through the theme tokens of `src/styles.css` (`bg-primary`, `text-muted-foreground`, `border-border`), which read the workspace colors (`--clickmax-*`). The workspace primary can be light (lime, yellow): `primary` only as a fill under `text-primary-foreground`, never `text-primary` on the background. A project without `src/components/ui` (older template): write each component there in shadcn's shape, with the tokens mapped to `var(--clickmax-*, <fallback>)`.
 - Modals: never an overlay drawn inside the app (it darkens only the iframe, not the panel). `openClickmaxModal({ path, title, size })` opens a screen of this app in the panel modal; that screen reads `surface: 'modal'` from `onClickmaxContext`, renders only body and footer (the panel draws title and close) and ends with `closeClickmax({ refresh: true })` after a change; the page behind reloads in `onClickmaxRefresh`. Panel buttons (`actions`) open their `path` the same way (`surface: 'action'`).
 - Records and messages: `openClickmax('lead' | 'opportunity' | 'scheduled-call' | 'custom-object-record', id)` instead of a link to a panel URL; `showClickmaxToast` for feedback. A screen kept in React state goes in the query (`/?tela=…`) with `setClickmaxPath`, so reopening from the panel lands on it (only prerendered routes exist).
@@ -89,4 +89,4 @@ Not this skill:
 
 ---
 
-Clickmax skill revision: `24b65e34cbc1`
+Clickmax skill revision: `3a80491204a1`

@@ -12,6 +12,7 @@
   - routes by variants
   - update all variants with `funnels_abtest_variants_update`
   - connecting a variant = filling `connectedTo`
+  - ending, winning criterion and autopilot with `funnels_abtest_settings_update`; current state = `abTest` in `funnels_structure_get` / `funnels_nodes_get`
 
 - `traffic_source`
   - one output path
@@ -29,6 +30,12 @@
   - connect a page trigger INTO it with `funnels_triggers_connect` (target = workflow id): with a linked flow this records the link in the workflow's `inputTriggers` (a real FlowTrigger, mapped event + constraints) and LEAVES the trigger's `connectedTo` (page route) intact — so the SAME trigger sends the visitor to a page AND starts the automation. Shows in `funnels_structure_get` as an edge `via: "workflow_input"`; disconnecting (`target: null`)/deleting removes it, relinking re-syncs
   - the flow's goal ("Objetivo": criteria that count a conversion and optionally remove the lead from the flow) belongs to the linked flow and is set by the user on the node — it is NOT a page-navigation edge
   - a workflow without `flowId` is flagged by `funnels_validate.workflowsMissingFlow`
+
+- `quiz`
+  - serves a quiz (`crm.Form` `kind: "quiz"`): link it with `quizFormId` on `funnels_nodes_create`, or link/swap it on an existing node with `funnels_nodes_connect_quiz` (activates the quiz; never delete the node to relink)
+  - no page triggers: its exit is "quiz completed", set with `funnels_nodes_connect_quiz` `nextNodeId`; `funnels_triggers_connect` refuses quiz nodes
+  - state = `quiz` (`formId`, `url`, `nextNodeId`) in `funnels_structure_get` / `funnels_nodes_get`; `formId: null` = empty node: `funnels_publish` refuses it when listed and the trigger leading to it redirects nowhere
+  - a page trigger INTO the quiz (e.g. `contact_captured` → quiz node) is a normal `funnels_triggers_connect` on the page
 
 - `notes`
   - informational node
@@ -51,4 +58,5 @@ Choose the connection tool by node family, not by habit:
 - A/B variant -> `funnels_abtest_variants_update`
 - traffic source output -> `funnels_traffic_source_update`
 - conditional branch -> `funnels_conditional_branches_update`
+- quiz exit / quiz link -> `funnels_nodes_connect_quiz`
 - workflow flow link -> `funnels_workflow_flow_set` (page trigger INTO a workflow still uses `funnels_triggers_connect`)

@@ -11,6 +11,7 @@ Not this skill:
 
 - lead cohort search from submissions -> use the relevant CRM lead/list/segment skill after identifying the submitted form
 - page/funnel placement for a form -> resolve page/funnel work separately
+- quiz as a funnel step -> `clickmax-funnels` (quiz node with `quizFormId`; `funnels_nodes_connect_quiz` links/swaps it and sets its exit)
 
 - Read [quiz build](references/quiz-build.md) when creating a quiz from scratch or wiring branching/scoring/checkout — it has the exact step/block/condition shapes so you never guess the schema.
 
@@ -102,4 +103,4 @@ If a `mcp__plugin_clickmax_clickmax__forms_steps_upsert` is rejected, fix that o
 
 ---
 
-Clickmax skill revision: `3a80491204a1`
+Clickmax skill revision: `b2069a1fbb46`

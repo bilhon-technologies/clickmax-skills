@@ -11,6 +11,7 @@ Not this skill:
 
 - sales/subscription KPIs and revenue analysis -> `clickmax-payments-dashboard-analysis`
 - refund/transaction mutations -> `clickmax-transaction-operations`
+- explaining/reconciling the balance, or "o saldo não bate com o extrato" -> `clickmax-wallet-balance-statement`
 
 ## Key assumptions
 
@@ -39,7 +40,7 @@ Not this skill:
 
 - Lead with the direct answer: ready or not, and the single blocker if any.
 - Present money as amounts only; never expose bank account numbers, pix keys, ids, or hashes.
-- For balances, separate available vs pending ("a receber") vs anticipatable.
+- For balances, separate available vs pending ("a receber") vs under review ("em revisão") vs anticipatable; the total balance (last extrato line) is available + a receber + em revisão.
 
 ## Warnings
 
@@ -54,4 +55,4 @@ Not this skill:
 
 ---
 
-Clickmax skill revision: `08e608b5cc99`
+Clickmax skill revision: `94253938497b`

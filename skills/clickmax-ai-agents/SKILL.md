@@ -51,6 +51,7 @@ Not this skill:
 - FAQ answers are repeated to contacts as fact: only use answers the user gave or confirmed.
 - `AI_KNOWLEDGE_NO_TEXT` = scanned PDF: ask for a version with selectable text. `AI_KNOWLEDGE_UNSUPPORTED_FILE` = the agent provider does not read that type (DOCX on Anthropic/Google): ask for PDF or TXT. Over 20 MB → ask the user to split the file.
 - A 409 on activate = agent not published/active or deployment without connection; fix that, do not retry blindly.
+- Key errors are the user's to fix, never "service down", never retried: `AI_INVALID_API_KEY` = provider refused the key (check it is correct and active in the provider account); `AI_KEY_UNREADABLE` = Clickmax cannot read the saved key (add the same key again in Chaves de IA, it replaces the saved one, then test; or pick another key for the agent). Both block models, create/publish, knowledge and tests until fixed.
 
 ## Anti-patterns
 
@@ -61,4 +62,4 @@ Not this skill:
 
 ---
 
-Clickmax skill revision: `1c9189e8a485`
+Clickmax skill revision: `08a0286c1afd`

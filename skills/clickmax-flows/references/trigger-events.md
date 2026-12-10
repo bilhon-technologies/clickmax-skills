@@ -150,6 +150,7 @@ or a constraint `field` name (`offerId`, `projectId`, `tagId`, …); those are i
 - `crm.conversation.started.v1` — new conversation on any connected channel · `[channelInstanceId, channel]`
 - `crm.conversation.contact-silent.v1` — conversation contact silent for a set time · `[channel, offset]` (note the HYPHEN in `contact-silent`, not a dot — a guessed `crm.conversation.contact.silent.v1` is wrong and silently never fires)
 - `crm.conversation.human-takeover.v1` — team member took over the conversation (assumed, assigned, or received from AI SDR escalation) or the owner replied from the phone (`origin: device`, no attendant, so attendant/team filters never match it); main use = EXIT trigger of a follow-up cadence · `[channel, channelInstanceId]` (both optional = any account)
+- `crm.ai_sdr.conversation.ended.v1` — AI SDR handed the conversation off (any path, also to the general queue) or closed it · `[channelInstanceId, channel, result]` (`result` ∈ `handed_off | resolved | not_a_fit`; empty = any)
 
 ### Webhook received (scope = `flowWebhookId`)
 

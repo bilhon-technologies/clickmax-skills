@@ -28,7 +28,8 @@ Not this skill:
 - create needs `editor` in the space and refuses an existing path (409); replace needs the `version` you read (409 if it changed); edit needs `oldText` to occur exactly once (422 otherwise)
 - spaces connected to Google Drive or Dropbox do not take notes (422) -> pick a native space
 - a `.md` file uploaded through the Drive screen is a plain file, not a note: no content search, `mcp__plugin_clickmax_clickmax__drive_notes_read` answers 404
-- every write keeps a version with its `reason` (recent ones only)
+- every write keeps a version with its `reason` (recent ones only); saves by the same person from the screen within 10 min, without `reason`, merge into one
+- `drive://<fileId>` in a note = image (`![name](drive://…)`) or attachment (`[name](drive://…)`) the user put in, stored in the note's folder -> keep these links untouched when rewriting; read with `mcp__plugin_clickmax_clickmax__drive_files_get` / `mcp__plugin_clickmax_clickmax__drive_files_download_url`
 - `entities` links a note to what it is about: `type` = the resource key the audit log uses (`flows`, `funnels`, `pipelines`, `forms`, `playbooks`, `broadcasts`, `message-templates`, `pages`, `products`, `ai-agents`, `segments`, `tags`, `channels`, `integrations`...) or `projects`; `id` = the entity id returned by the tool that listed or changed it
 - search = words in title/body (any word, accent-insensitive, prefix match) and/or exact entity link. It does not understand meaning: try the entity link first, then 2-3 distinctive words. `mcp__plugin_clickmax_clickmax__drive_search` matches file names only
 - `hiddenMatches` > 0 (entity search) = a decision about that entity is recorded in a space the user cannot open
@@ -124,4 +125,4 @@ Decision note template:
 
 ---
 
-Clickmax skill revision: `8b8b662a90a0`
+Clickmax skill revision: `59c28409b16f`

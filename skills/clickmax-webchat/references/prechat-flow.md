@@ -38,9 +38,9 @@ field is what makes the update reject; use these shapes verbatim.
 - `answerField` (either question mode) maps the answer to a lead field: a native key (`name`,
   `email`, `telephone`, `city`, …) or `cf.<customFieldId>` for a custom field. Omit when in doubt.
 - `condition` — IF over the last choice or a captured field.
-  `{ id, type: "condition", variable: "choice" | "name" | "email" | "phone" | "score" | "grade", op: "contains" | "equals" | "exists" | "gte" | "lte", value?, next?, elseNext? }`
+  `{ id, type: "condition", variable: "choice" | "name" | "email" | "phone" | "score" | "grade", op: "contains" | "equals" | "exists" | "gte" | "lte" | "in", value?, next?, elseNext? }`
   — `value` unused with `exists`; `next` = true branch, `elseNext` = false branch. `gte`/`lte` with
-  `score`; `equals` with `grade`.
+  `score`; `equals` with `grade`; `in` takes a comma list (`"A,B,C"`), one condition per route.
 - `ai` — free-text answer classified into branches by the model.
   `{ id, type: "ai", text, instruction?, branches: [{ id, label, description?, next? }], fallbackNext? }`
   — 1 to 8 branches; `label`/`description` are what the model matches on; `fallbackNext` when
@@ -58,9 +58,15 @@ Texts accept `{{first_name}}`, `{{name}}`, `{{email}}`, `{{phone}}`, `{{score}}`
 Flow-level `restartOnReturn?` (default `true`): a returning visitor answers the flow again instead
 of seeing the old conversation; never while a human attendant is in it.
 
-Flow-level `scoring?: { field?, grades?: [{ label, min }] }` (≤10 grades): grade = highest `min`
-reached by the score; `field` (native key or `cf.<uuid>`) receives the grade (or score) when the
-flow ends.
+Flow-level `scoring?: { field?, grades?: [{ label, min }], mode?, matrix? }` (≤10 grades): grade =
+highest `min` reached by the score; `field` (native key or `cf.<uuid>`) receives the grade (or
+score) when the flow ends. `mode: "matrix"` + `matrix: { rowStepId, colStepId, cells: [{ row, col,
+grade }], fallback? }` takes the grade from the cell of the two chosen option ids (two option
+questions) instead — use it when the grade is not a sum (e.g. revenue × role); `min` is ignored,
+`grades` only list the labels; missing cell/answer = `fallback`.
+Grade labels are free text (`"A"`, `"Hot"`, `"90"`). When the flow ends the session stores `score`
+and `result` (shown in the channel's submissions); the lead only gets them through `field`. The
+chatbot never touches opportunities: a Flows automation copies the lead field if needed.
 
 ## Canonical flow (sales qualification)
 

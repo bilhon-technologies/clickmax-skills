@@ -11,7 +11,7 @@ Not this skill:
 
 - files attached to a CRM opportunity/task, meeting recordings, page images, message media -> they appear in the Drive read-only (see assumptions) but are managed in their own area
 - publishing a file on the internet (image on a page, product deliverable) -> `clickmax-pages`, `clickmax-products`
-- uploading a file or reading its bytes -> not possible through tools; upload happens in the Clickmax web app
+- reading file bytes -> not possible through tools; `drive_files_download_url` returns a temporary link only
 - team notes and decisions (markdown notes written and searched by content) -> `clickmax-second-brain`; they are Drive files, so moving, sharing, commenting and trashing them is still this skill
 
 ## Key assumptions
@@ -74,11 +74,12 @@ Not this skill:
 - Purge / empty trash / delete space / connect Google are irreversible; never chain them onto a search result without an explicit user confirmation naming the items.
 - Seat cap: a role granted to a viewer/guest/finance_only/attendant seat still behaves as reader; do not promise write access.
 - 404 on an item can mean "no access", not only "does not exist".
+- Upload = `drive_files_upload_begin` -> `PUT` bytes to the signed URL (same `Content-Type`, no auth header; `multipart` mode: `drive_files_upload_sign_part` per part) -> `drive_files_upload_complete`; abandoned uploads -> `drive_files_upload_cancel`. Bytes never pass through the tools.
 - A `pending` file is an unfinished upload; an `orphaned` file has a broken Google link (still listed, not downloadable, nothing deleted).
 
 ## Anti-patterns
 
-- Promising public links, uploads, downloads of content, cross-space moves, copies or content search.
+- Promising public links, downloads of content, cross-space moves, copies or content search.
 - Creating a folder or space without listing existing ones.
 - Passing an attendant `id` as `userId`.
 - Treating trash as freed storage.
@@ -87,4 +88,4 @@ Not this skill:
 
 ---
 
-Clickmax skill revision: `59c28409b16f`
+Clickmax skill revision: `1c9189e8a485`

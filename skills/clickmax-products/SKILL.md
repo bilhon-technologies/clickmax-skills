@@ -28,7 +28,7 @@ Use this skill for product-catalog identity: create a product (which also mints 
   - subscription/recurring → `paymentConfig.recurrence = { frequency, interval, duration, tolerancePeriod, gracePeriod }`; in that shape boleto is forced off and credit is forced on.
 - `type`, `productClass`, and `productCategory` are CLOSED enums — present each as a plain pick-one `select` (NO custom / free-text field, NEVER a "create new category" option) and NEVER invent a value outside the list; a value not in the enum fails or misfiles the product.
   - `type` (offer nature): `community | course | ebook | event | physical | other | services | software | consultancy | mentorship`. ASK which format — do not infer from the name. For `physical`, also ask `quantityItems` (0–100, required).
-  - `productClass` maps 1:1 to the chosen `type` (Comunidade | Curso | E-book | Evento | Produto físico | Outro | Serviço | Software | Consultoria | Mentoria) — set it to match `type`, do not ask it separately.
+  - `productClass` follows `type` when omitted (`mentorship` → Mentoria, `consultancy` → Consultoria) — do not ask it separately.
   - **`productCategory` depends on `type`: the valid list is DIFFERENT for physical vs everything else, and the two sets are mutually exclusive.** So ASK `type` FIRST, then build the category `select` from the matching list below. Sending a category from the wrong list fails the creation.
     - `type = physical` → EXACTLY and ONLY these 5: Chás · Cosméticos · Livros · Nootrópicos · Nutracêuticos. No digital category is accepted for a physical product, so never offer "Saúde e Esportes", "Moda e Beleza" or "Outros" here — for a physical supplement the answer is "Nutracêuticos" or "Nootrópicos", for a physical book "Livros", for a cream/makeup "Cosméticos".
     - any other `type` → these 25: Saúde e Esportes · Finanças e Investimentos · Relacionamentos · Negócios e Carreira · Espiritualidade · Sexualidade · Entretenimento · Culinária e Gastronomia · Idiomas · Direito · Apps & Software · Literatura · Casa e Construção · Desenvolvimento Pessoal · Moda e Beleza · Animais e Plantas · Educacional · Hobbies · Design · Internet · Ecologia e Meio Ambiente · Músicas e Artes · Tecnologia da Informação · Empreendedorismo Digital · Outros. The 5 physical ones are reserved for physical products and MUST NOT appear here (an ebook about teas is "Literatura" or "Culinária e Gastronomia", never "Chás").
@@ -90,4 +90,4 @@ Use this skill for product-catalog identity: create a product (which also mints 
 
 ---
 
-Clickmax skill revision: `08a0286c1afd`
+Clickmax skill revision: `9b47f01a8979`

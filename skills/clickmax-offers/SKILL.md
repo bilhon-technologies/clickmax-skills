@@ -15,13 +15,13 @@ Not this skill:
 ## Key assumptions
 
 - the offer is the sellable variant; one main offer is created with the product
-- lifecycle is `draft -> pending_approval -> active`
+- lifecycle (`status`) is `incomplete`/`ready_to_submit` -> `pending` (in moderation) -> `approved` (or `refused`/`pending_corrections`)
 - `offers_get_incomplete_reason` is the preflight diagnostic before approval
 - **Sellability gate (internal checkout).** An internal-checkout offer becomes approvable only when `offers_get_incomplete_reason` returns empty. For a fresh offer it typically flags: `softDescriptor` (the ≤15-char name shown on the buyer's card/invoice statement; some gateways trim it further, to ~13 alphanumeric chars), `supportPhone`, `deliverables` (what the buyer receives — required for `community|course|ebook|physical|other|software|mentorship`; NOT for `event|services|consultancy`), and `description`. `supportEmail` defaults to the account owner's email, so it rarely blocks. External-checkout offers (any `externalUrl`) skip all of these.
 - **Blocker Max cannot fix:** `sellerStatus` comes from the seller's own registration; no offer edit clears it. Surface it as "finish your seller registration" and stop. The bank account never blocks an offer (only withdrawals).
 - **Custom support email = verified flow.** The default support email is the account owner's, so `supportEmail` rarely blocks. A DIFFERENT address must be registered (`offers_create_support_email`) and then verified by the user clicking a link sent to that inbox (out-of-band). Only after `verifiedAt` is set (check via `offers_list_support_emails`) can it be attached with `offers_update` (`offerSupportEmailId`); attaching an unverified one fails. Do not register a custom email unless the user explicitly wants one.
 - **Product image ≠ checkout banner — never confuse them.** `bannerDesktop`/`bannerMobile` (settable via `offers_update`) are the checkout's promotional banner art. The product's OWN image (the photo/thumbnail that represents the product) is a SEPARATE slot: it is set by uploading a file to the offer's product-image slot, and NO offer field turns an arbitrary image URL into it — `offers_update` cannot set the product image. Never drop a product image into `bannerDesktop`/`bannerMobile` as a stand-in; that is a different thing (checkout background art). The banner shows only on the offer's default checkout: a page link (a page with a checkout block) shows its own images, so a "change the top image of this checkout" request that comes with a page link is a page edit (`clickmax-pages`), never `bannerDesktop`/`bannerMobile`.
-- **Approval is moderated, not automatic.** `offers_send_to_approval` moves a cleared offer to review (`pending_approval`); a human moderator turns it `active`. Max can complete fields and submit, never self-approve. Checkout sells only an `active` offer; before that it renders as preview only.
+- **Approval is moderated, not automatic.** `offers_send_to_approval` moves a cleared offer to review (`pending`); a Clickmax moderator turns it `approved`. Completing fields and submitting is the whole job; approving is the moderator's. Checkout sells only an `approved` offer; before that it renders as preview only.
 - **Deliverables are inherited.** The main offer's deliverables are the product's set; every other offer of the product (including an offer of the same product used as an order bump) delivers that set too, unless the item was excluded on that offer. So adding a deliverable on the main offer also reaches the other offers, and an offer can stop delivering an inherited item without touching the product. Per offer, each item is `inherited` (delivered), `excluded` (not delivered) or `own` (delivered only by that offer).
 - `offers_create` creates secondary offers only; clone-main is the safer variant path
 - `offers_update` preserves the same offer id and existing checkout identity
@@ -70,6 +70,7 @@ Not this skill:
 - Start with the offer identity and whether it is main or secondary.
 - Then report lifecycle state, commercial settings changed or inspected, and any remaining blockers.
 - For approval requests, say clearly `ready for approval` or list each blocking item.
+- After `offers_send_to_approval` succeeds, say the offer WAS sent and now waits for a Clickmax moderator (relay its `outcome`); never that it can't be sent or approved from here.
 - For create/clone/update/archive/unarchive/delete actions, state the action result first and keep follow-up actions opt-in.
 - After a create/publish that finishes the requested work, follow `clickmax-getting-started` to close with at most one opt-in offer of the next setup task.
 
@@ -92,4 +93,4 @@ Not this skill:
 
 ---
 
-Clickmax skill revision: `08a0286c1afd`
+Clickmax skill revision: `9b47f01a8979`

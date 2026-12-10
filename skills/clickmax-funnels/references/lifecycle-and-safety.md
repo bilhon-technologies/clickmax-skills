@@ -25,5 +25,5 @@
 1. resolve the intended funnel
 2. inspect `funnels_structure_get`
 3. run `funnels_validate`
-4. check for disconnected triggers / orphan nodes / missing pages
+4. check for disconnected triggers / orphan nodes / missing pages / nodes with `pendingSetup` (publish refuses them)
 5. confirm the user actually wants the funnel live

@@ -61,6 +61,7 @@ Not this skill:
 ## Report
 
 - Lead with what was found/changed and WHERE: `Space / Folder / Subfolder`.
+- After creating or changing a space, its folders or its members: Max: `panel_open` kind `drive`, id = `spaceId`, without asking, so the space opens next to the chat. A note -> kind `brain` (`clickmax-second-brain`). No `panel_open` (MCP clients) -> text only.
 - Lists: newest-modified first for search; folders before files when browsing. Show up to 10 rows unless the user asked for everything (then fetch every page and list all); when rows are left out, say how many (`+N more`) and offer to continue.
 - Sizes in human units (GB/MB) converted from the byte strings; quota as `used of quota (ratio %)` + level.
 - Shares: name the person, the item, the role and what the role allows; mention that access applies to everything inside a shared folder.
@@ -86,4 +87,4 @@ Not this skill:
 
 ---
 
-Clickmax skill revision: `62cd8a486a30`
+Clickmax skill revision: `59c3a1f946b6`

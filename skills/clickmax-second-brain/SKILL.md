@@ -68,15 +68,19 @@ Decision note template:
 - Substitui: <caminho da nota anterior, se houver>
 
 ## O que mudou
+
 <antes -> depois, com os nomes que aparecem na tela>
 
 ## Por quê
+
 <o motivo dado por quem pediu>
 
 ## Alternativas descartadas
+
 <só se foram discutidas>
 
 ## Como desfazer
+
 <o que voltar e onde>
 ```
 
@@ -95,7 +99,7 @@ Decision note template:
 
 ## Report
 
-- After writing: one line with the space, the path and what the note records. No recap of the note body.
+- After writing: one line with the space, the path and what the note records. No recap of the note body. Max: then `panel_open` kind `brain`, `params.note` = the note's `fileId`, without asking, so the note opens next to the chat. Answering from one note -> same panel on that note. No `panel_open` (MCP clients) -> the line alone.
 - Answering "why": lead with the decision and its reason, then space, path, date and author; quote the reason, do not paraphrase it into certainty the note does not have. Several notes on the same entity -> newest first, and say which one is in force (the latest that was not replaced).
 - Nothing found: say that nothing is recorded where the user can read, offer the audit log for who/when, and offer to record the answer once the user finds out.
 - Backfill: list of changes found, which already had notes, which were recorded now, which are still waiting for a reason.
@@ -120,4 +124,4 @@ Decision note template:
 
 ---
 
-Clickmax skill revision: `62cd8a486a30`
+Clickmax skill revision: `59c3a1f946b6`

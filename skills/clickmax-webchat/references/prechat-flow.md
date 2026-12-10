@@ -18,21 +18,29 @@ field is what makes the update reject; use these shapes verbatim.
 
 ## Steps (discriminated by `type`)
 
-- `message` — bot bubble. `{ id, type: "message", text, next? }` (`text` 1–2000 chars).
-- `capture` — collects lead data and creates/enriches the CRM lead.
-  `{ id, type: "capture", text?, fields: [{ key: "name" | "email" | "phone", label?, required }], next? }`
-  — 1 to 3 fields, `required` is mandatory on each. Put it BEFORE the qualifying questions so
-  every later answer lands on a real lead.
-- `question` (clickable options, default) — `{ id, type: "question", text, options: [{ id, label, next? }], answerField? }`
-  — 1 to 6 options, `label` ≤120 chars. Each option branches by its own `next`; an option
+- `message` — bot bubble. `{ id, type: "message", text, next?, waitNotes?, waitMs? }` (`text` 1–2000
+  chars). `waitNotes` (≤5, ≤120 chars) rotate under the typing dots for `waitMs` (500–10000) first.
+- `capture` — collects data; each answer is saved on the CRM lead as soon as the step is sent.
+  `{ id, type: "capture", text?, fields: [{ key, type?, label?, placeholder?, required, requireFullName?, mask?, field? }], next? }`
+  — 1 to 6 fields, `required` mandatory. `key` = any id unique in the step (`name`/`email`/`phone`
+  without `type` = legacy fields of that type). `type`: `name` | `email` | `phone` | `text` |
+  `number`; name/email/phone always identify the contact. `mask` (text/number) like
+  `(XX) XXXXX-XXXX` (`X`/`9`/`#` digit, `A` letter, `*` either). `field` = lead field to fill (native
+  key or `cf.<customFieldId>`). `requireFullName` (name) demands first + last name. Put it BEFORE
+  the qualifying questions; one field per step = diagnostic format.
+- `question` (clickable options, default) — `{ id, type: "question", text, options: [{ id, label, next?, points? }], answerField?, display?, inputLabel?, placeholder? }`
+  — 1 to 40 options, `label` ≤120 chars. `display`: `"buttons"` | `"select"` (modal list, search
+  from 13; the editor's default for new questions); `"buttons"` or absent = buttons stacked in the chat. `points` (integer) add to the visitor score. Each option branches by its own `next`; an option
   without `next` falls through to the next step in the array. No `next` on the step itself.
-- `question` (free text) — `{ id, type: "question", text, answerMode: "text", options: [], next?, answerField? }`
-  — the visitor types; single exit through `next`.
+- `question` (free text) — `{ id, type: "question", text, answerMode: "text", options: [], next?, answerField?, inputLabel?, placeholder?, validation? }`
+  — the visitor types; single exit through `next`. `validation`: `"none"` | `"full_name"` |
+  `"phone"` | `"email"`.
 - `answerField` (either question mode) maps the answer to a lead field: a native key (`name`,
   `email`, `telephone`, `city`, …) or `cf.<customFieldId>` for a custom field. Omit when in doubt.
 - `condition` — IF over the last choice or a captured field.
-  `{ id, type: "condition", variable: "choice" | "name" | "email" | "phone", op: "contains" | "equals" | "exists", value?, next?, elseNext? }`
-  — `value` unused with `exists`; `next` = true branch, `elseNext` = false branch.
+  `{ id, type: "condition", variable: "choice" | "name" | "email" | "phone" | "score" | "grade", op: "contains" | "equals" | "exists" | "gte" | "lte", value?, next?, elseNext? }`
+  — `value` unused with `exists`; `next` = true branch, `elseNext` = false branch. `gte`/`lte` with
+  `score`; `equals` with `grade`.
 - `ai` — free-text answer classified into branches by the model.
   `{ id, type: "ai", text, instruction?, branches: [{ id, label, description?, next? }], fallbackNext? }`
   — 1 to 8 branches; `label`/`description` are what the model matches on; `fallbackNext` when
@@ -40,7 +48,19 @@ field is what makes the update reject; use these shapes verbatim.
 - `handoff` — terminal; sends the conversation to a human in LiveChat.
   `{ id, type: "handoff", text?, assignTo? }` — `assignTo` is an attendant user id; omit it so the
   conversation lands in the open queue.
-- `end` — terminal; closes the conversation. `{ id, type: "end", text? }`.
+- `end` — terminal; closes the conversation. `{ id, type: "end", text?, cta?: { label, url }, doneNote?, redirectUrl? }`
+  — `cta` button + `doneNote` (✓ line) at the end; `redirectUrl` navigates after `text`. URLs
+  `http(s)` only, never personal data in them.
+
+Texts accept `{{first_name}}`, `{{name}}`, `{{email}}`, `{{phone}}`, `{{score}}`, `{{grade}}`,
+`{{answer.<stepId>}}`; an empty variable is removed.
+
+Flow-level `restartOnReturn?` (default `true`): a returning visitor answers the flow again instead
+of seeing the old conversation; never while a human attendant is in it.
+
+Flow-level `scoring?: { field?, grades?: [{ label, min }] }` (≤10 grades): grade = highest `min`
+reached by the score; `field` (native key or `cf.<uuid>`) receives the grade (or score) when the
+flow ends.
 
 ## Canonical flow (sales qualification)
 
@@ -92,3 +112,11 @@ field is what makes the update reject; use these shapes verbatim.
 Checklist before sending: every `next` points to an existing `id`, `"handoff"` or `"end"`; no path
 falls off the end of the array without a terminal; `capture` comes before the questions; each
 clickable `question` has ≥1 option.
+
+## Diagnostic format (appearance, only when asked)
+
+`mode: "fullscreen"` + `inlineAnswers: { enabled: true }` (answer right below the last question).
+Optional: `logoUrl`, `fontFamily` (`inter` | `system` | `serif`), `backgroundColor`/`headerColor`
+(`#rrggbb`), `consent.mode: "notice"` (text only, no checkbox), `offerBanner: { enabled, title?,
+highlight?, subtitle?, priceFrom?, priceTo?, note?, countdown?: { enabled, weekday 0–6, time "HH:MM" } }`
+(countdown in Brasília time, renews weekly).

@@ -89,4 +89,4 @@ Scope boundary — pick the right skill first:
 
 ---
 
-Clickmax skill revision: `428a2050c458`
+Clickmax skill revision: `b24d530a4e69`

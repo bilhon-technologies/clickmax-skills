@@ -26,7 +26,7 @@ Not this skill:
 ## Thought process
 
 1. New agent or existing one? Existing → `ai_agents_list` (`search`) → `ai_agents_get` before editing.
-2. Missing essentials for create: key + model, name, persona (what it sells, tone, what to qualify, when to hand off). Ask for business facts; never invent prices, policies or guarantees.
+2. Missing essentials for create: key + model, name, persona (what it sells, tone, what to qualify, when to hand off). Ask for business facts; never invent prices, policies or guarantees. Persona ≤100,000 chars, but keep it under ~30,000: it goes in full into every reply (cost, worse rule-following). Long reference material (catalog, FAQ, policy, PDF) → knowledge, not persona.
 3. Placement: which connections, which pipeline/stage receives the opportunities, hand-off team, business hours. Ask only what the user cares about; defaults are safe.
 4. Going live is the user's decision: publish and activate each need explicit consent, and the user must know the agent will then answer contacts by itself.
 
@@ -62,4 +62,4 @@ Not this skill:
 
 ---
 
-Clickmax skill revision: `428a2050c458`
+Clickmax skill revision: `b24d530a4e69`

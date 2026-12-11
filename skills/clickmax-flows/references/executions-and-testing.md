@@ -48,7 +48,7 @@ Production runs have no per-step trace, only step order and the failing step's e
 
 ## Validation issues
 
-`flows_validate` → `issues[]` (code, severity, `stepId`, `detail`). `valid` = no error; warnings never flip it. Activation itself blocks only a missing entry trigger and incomplete channel steps, so the other errors still need fixing before activating.
+`flows_validate` → `issues[]` (code, severity, `stepId`, `detail`). `valid` = no error; warnings never flip it. Activation itself refuses only: a missing entry trigger, incomplete channel/list steps, and WhatsApp sending problems (`senderNumberUnavailable`, `whatsappTemplateNotApproved`, `whatsappFreeTextOutsideWindow` as error, a deleted template/number/launch, and a disconnected WhatsApp Web number, which validate only warns about). The other errors still need fixing before activating.
 
 |Severity|Codes|
 |-|-|

@@ -39,9 +39,9 @@ or a constraint `field` name (`offerId`, `projectId`, `tagId`, …); those are i
   `valueString` / `valueNumber` / `valueBoolean` / `valueDate` / `valueUuid`. For `IN`/`NOT_IN` (and list matches) use `valueJson` with an array. `NOT_IN` (STRING/UUID only) matches when the event value is none of the list (array payload: no overlap); a missing field never matches.
 - `caseSensitive` (text ops only): omitted = case-insensitive.
 - Field → `valueType`: any `*Id` field is `UUID` (except `productIds` on Hubla/Hotmart events, which is `STRING` — the platform's own external id, not a Clickmax UUID); `channel`/`status` are `STRING`; `offset` (inactivity-window minutes) is `NUMBER`.
-- `ownerId` is NEVER a settable scope/constraint field on any event — it is injected by the matcher outside the catalog (`packages/flows-elements/src/triggers/catalog.ts` comment: "ownerId é injetado pelo matcher, fora do catálogo"). Do not offer it as something the user can narrow by.
+- `ownerId` is NEVER a settable scope/constraint field on any event — the matcher injects it outside the catalog. Do not offer it as something the user can narrow by.
 - Common case = a single `EQ` + `UUID` constraint scoping to one entity (a tag, an offer, a portal). Resolve the real id first (never invent it); leave `constraints: []` to match the event for any entity.
-- This table is generated from `packages/flows-elements/src/triggers/catalog.ts` (`TRIGGER_CATALOG`, the actual single source of truth — re-derive this table from there, not from memory, if it's ever suspected stale). `flows_triggers_catalog` returns the same data live.
+- This table can go stale; `flows_triggers_catalog` is the source of truth (`required`, `dependsOn`, `picker` per scope).
 
 ## Catalog — exact `eventName` → scopes (constraint fields the event can be narrowed by)
 
@@ -121,7 +121,7 @@ or a constraint `field` name (`offerId`, `projectId`, `tagId`, …); those are i
 - `members.module.completed.v1` — module completed · `[portalId, contentId]`
 - `members.course.completed.v1` — course completed · `[portalId, contentId]`
 
-### WhatsApp (scope = `gupshupAppId` unless noted)
+### WhatsApp — official API (group `whatsapp`; scope = `gupshupAppId` unless noted)
 
 - `crm.whatsapp.window.opened.v1` — 24h WhatsApp service window opens
 - `crm.whatsapp.window.expiring.v1` — window about to expire · `[gupshupAppId, offset]`
@@ -130,6 +130,15 @@ or a constraint `field` name (`offerId`, `projectId`, `tagId`, …); those are i
 - `hermes.gupshup.interaction.message.received.v1` — WhatsApp message received from a contact
 - `crm.whatsapp.contact.silent.v1` — contact silent for a set time · `[gupshupAppId, offset]`
 - `hermes.gupshup.interaction.template.button.v1` — contact taps a WhatsApp template button · `[gupshupAppId, buttonId]`
+
+### WhatsApp Web (group `whatsappWeb`; `channelInstanceId` REQUIRED on all — the QR-connected number, `channel_instances_list` `channel: 'whatsapp_unofficial'`)
+
+Only these give a Web step its number under `numberStrategy: 'context'`; only the two group events give it the trigger group. Steps → [WhatsApp Web](whatsapp-web.md).
+
+- `hermes.whatsapp.web.message.received.v1` — contact sends a 1:1 message to the number · `[channelInstanceId]`
+- `hermes.whatsapp.group.message.received.v1` — a participant posts in a group of the number; messages sent from the number itself never match · `[channelInstanceId, groupJid (STRING, from whatsapp_web_groups_list; omitted = any allowed group), launchId (any group of a launch, group_launches_list)]`
+- `hermes.whatsapp.group.participant.updated.v1` — a participant joins or leaves a group; only participants with a visible phone fire it · `[channelInstanceId, groupJid, launchId, action (joined/left), reason (`moderation` = removed by the group's moderation; omitted = any exit)]`
+- `hermes.whatsapp.poll.voted.v1` — contact votes on a poll the number sent (group or 1:1); changing the vote fires again, removing it fires with no option · `[channelInstanceId, sourceId (the poll), selectedOptions (option text)]`
 
 ### Instagram (scope = `businessId` for message/comment events, `channelInstanceId` for window/silent events)
 

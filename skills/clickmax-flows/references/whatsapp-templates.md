@@ -1,10 +1,28 @@
-# WhatsApp templates
+# WhatsApp templates (API oficial)
+
+Applies to the official WhatsApp API number only (`flows_send_whatsapp`, step `input.type: 'gupshup'`). A WhatsApp Web number never uses templates → [WhatsApp Web](whatsapp-web.md). Which of the two to use → the WhatsApp routing rule in the skill's Execute guide.
 
 ## Why templates, not free-form text
 
-WhatsApp only lets a business send free-form text inside the **24h customer-care window** — the 24 hours after the contact's own last inbound message. Outside it, only an approved template is delivered.
+WhatsApp only lets a business send free-form text inside the **24h customer-care window** — the 24 hours after the contact's own last inbound message. Outside it, only an approved template is delivered; official free text sent with the window closed is held (`suppressed`) and the execution still ends `finished`.
 
-A flow started by a funnel, tag, schedule, or checkout has no open window, so `flows_send_whatsapp` **rejects `format: 'text'` unless `numberStrategy: 'context'`** (the only strategy that means "the contact started this by messaging us"). This is a deliverability rule, not a cost one: Meta bills per conversation window either way, so never call free-form text the "free" option.
+`flows_send_whatsapp` accepts `format: 'text'` anywhere, but it only delivers where the window is plausibly open:
+
+- `numberStrategy: 'context'` — the flow was started by the contact's own WhatsApp message;
+- the step comes after a capture (the contact replied in this flow);
+- `numberStrategy: 'attendant'` — the contact is sent from their attendant's number.
+
+Anything else (funnel, tag, schedule, checkout trigger) needs a template (the tool does not block free text there; `flows_validate` and activation do). This is a deliverability rule, not a cost one: Meta bills per conversation window either way, so never call free-form text the "free" option. `flows_validate` still warns `whatsappFreeTextOutsideWindow` on any free-text step a contact can reach without having replied.
+
+## Number strategy
+
+|`numberStrategy`|Sends from|Use when|
+|-|-|-|
+|`context`|the number the trigger came in on|the trigger IS an official WhatsApp event|
+|`fixed`|`gupshupAppId` (required; `channel_instances_list`, `channel: 'gupshup'`, `status: 'live'`)|any other trigger — the common case|
+|`attendant`|the number linked to the responsible attendant of the contact's opportunity, resolved per contact at send time|each seller talks from their own number; `fallbackGupshupAppId` = number used when that chain does not resolve (absent → only those contacts fail)|
+
+Under `attendant` the template is referenced by name (`content` = `elementName`) and must exist, approved, on each attendant's number. The tool returns the `appId` the step ended up with.
 
 ## Choosing a template, cheapest path first
 
@@ -12,7 +30,17 @@ A flow started by a funnel, tag, schedule, or checkout has no open window, so `f
 2. `gupshup_templates_library_list` + `gupshup_templates_library_create` — Meta's own pre-vetted library (`UTILITY`/`AUTHENTICATION` only), for generic use cases: OTP, order update, appointment reminder. Near-instant approval. `libraryTemplateName` must come from the list call, never invented; this tool submits to Meta immediately.
 3. `gupshup_templates_create` — author one. Saves a local draft and validates it against Meta's rules first. Then show the exact copy to the user, get their confirmation, and `gupshup_templates_submit`.
 
-Wire the step with `format: 'template'`, `gupshupTemplateId`, and a `paramMapping` whose LENGTH matches the template's `positionParams`. `content` in this mode is the template's `elementName`, not prose.
+Wire the step with `format: 'template'` + `gupshupTemplateId`. `content` in this mode is the template's `elementName`, not prose. Template variables are filled by lead/flow tokens (`{{name}}`, `{{email}}`, `{{custom.<key>}}`), resolved per contact:
+
+- `paramMapping` = body variables, positional (`{{1}}`, `{{2}}`… in order). Nothing checks the count when saving — read the template's `positionParams` and send one token per variable, or Meta drops the message (#131008).
+- `headerParamMapping` = the ONE variable of a text header (a single token, not an array).
+- `buttonParamMapping` = button variables (coupon of a copy-code button, URL suffix), keyed by the button's `order` as a string.
+
+## Free-text options (`format: 'text'` only)
+
+- `buttons` = up to 3 reply buttons, label 1..20 chars; each button becomes an output handle (plus `default` = any other reply).
+- `header` (text or media) / `footer` (≤ 60 chars): a text header and the footer only exist WITH buttons; without buttons a media header turns the message into image/video/document with the text as caption.
+- `callback: true` = wait for the reply/button tap; `noReplyAfter` (hours) adds the `noReply` output; `linkClickWait` branches by link click instead (its own deadline wins over `noReplyAfter`).
 
 ## Authoring rules (validated at create — the error lists everything to fix)
 
@@ -28,4 +56,4 @@ Wire the step with `format: 'template'`, `gupshupTemplateId`, and a `paramMappin
 
 ## Approval timing
 
-Submitting is external and practically irreversible: review takes hours to days, and a rejected or low-quality submission hurts the number's quality rating. A `pending` template can already be wired into the flow step — build the whole automation, then tell the user WhatsApp starts sending once Meta approves, and that the rest of the flow runs immediately.
+Submitting is external and practically irreversible: review takes hours to days, and a rejected or low-quality submission hurts the number's quality rating. A `pending` template can be wired into the step and the whole automation built, but the flow cannot be activated until Meta approves: activation is refused while a template is not `approved` (`whatsappTemplateNotApproved` in `flows_validate`), and a send to a non-approved template fails for good (412). Tell the user the automation stays a draft until approval, then activate.

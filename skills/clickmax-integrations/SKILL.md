@@ -24,7 +24,7 @@ Not this skill:
 - E-mail has two different things: **sending** (domain + confirmed sender for broadcasts/automations) = `mcp__plugin_clickmax_clickmax__email_sender_signatures_list`, `confirmed: true` + `revokedAt: null` = can send (`revokedAt` set = provider stopped accepting a sender that used to send) | **mailbox** (support e-mails into live chat) = `channel: email` row. Domain DNS = `mcp__plugin_clickmax_clickmax__email_domains_list` (`postmarkVerified`, `emailPausedAt`) → `mcp__plugin_clickmax_clickmax__email_domains_dns_get` for which record (DKIM TXT | Return-Path CNAME) is missing + the value to create. Read-only: re-verifying is the user's click on `connections-email`.
 - Prerequisites, in plain words:
   - WhatsApp API oficial: Facebook account that administers the Business Manager + verified business with a WhatsApp number + access to the number to receive the verification code. Needed for Meta templates, broadcast outside the 24h window, verified badge.
-  - WhatsApp Web: just the phone with WhatsApp to read the QR. No Meta approval, no templates; campaigns use message sets with variants (`clickmax-broadcasts`). Not endorsed by WhatsApp → excessive sending/spam can get the number banned, and a banned number does not come back.
+  - WhatsApp Web: just the phone with WhatsApp, to read the QR code or, when the screen offers it, type the code it shows ("Código no celular": Aparelhos conectados > Conectar um aparelho > Conectar com número de telefone) or use a passkey. No Meta approval, no templates; campaigns use message sets with variants (`clickmax-broadcasts`). Not endorsed by WhatsApp → excessive sending/spam can get the number banned, and a banned number does not come back.
   - Instagram: **professional** account (Business or Creator, personal is refused) + login to authorize with Meta + permission to manage the account's Directs.
   - Telegram: a bot created in **@BotFather** (`/newbot`) and its access token.
   - E-mail sending: own domain already connected to the workspace + access to its DNS panel. Mailbox: IMAP/SMTP enabled + 2-step verification + an **app password** (the normal password does not work).
@@ -36,7 +36,7 @@ Not this skill:
 
 1. Which channel / which job? WhatsApp connect without a choice → ask official vs Web in ONE question with the trade-off (Meta templates + approval, more stable vs QR now + free text with variants + ban risk; both send campaigns).
 2. Read the real status before saying anything about it.
-3. Already `live` → say so with the identity (number, @username, address) and offer the next step; never send the user to reconnect a working account.
+3. Already `live` (WhatsApp Web: also a connected session, see above) → say so with the identity (number, @username, address) and offer the next step; never send the user to reconnect a working account.
 4. Missing / broken → prerequisites (only those of the chosen option) → open the screen.
 5. Templates: resolve the official number → read → write only after the user confirms the exact content.
 
@@ -46,7 +46,7 @@ Connect / check (target: 1 read + 1 screen lookup, no long codemode):
 
 - WhatsApp / Instagram / Telegram / mailbox: `mcp__plugin_clickmax_clickmax__channel_instances_list` → filter by `channel`. E-mail sending: `mcp__plugin_clickmax_clickmax__email_sender_signatures_list`; sender not usable → `mcp__plugin_clickmax_clickmax__email_domains_list` + `mcp__plugin_clickmax_clickmax__email_domains_dns_get` for the cause.
 - Open the screen with a screen-lookup tool when available (Max: `find_screen`), never a hardcoded route. Ids: `connections-whatsapp` (both WhatsApp options, the wizard asks "Como você quer conectar o WhatsApp?") | `connections-instagram` | `connections-telegram` | `connections-email` (sending domain + senders) | `email-inbox` (mailbox) | `domains` (domain not connected to the workspace yet).
-- User says they finished → read the status again; `live` → confirm + next step (an automation that uses the channel → `clickmax-flows`; Instagram comment/DM automation; first WhatsApp template below).
+- User says they finished → read the status again; `live` (+ connected session for WhatsApp Web) → confirm + next step (an automation that uses the channel → `clickmax-flows`; Instagram comment/DM automation; first WhatsApp template below).
 
 Templates (API oficial only):
 
@@ -86,4 +86,4 @@ Templates (API oficial only):
 
 ---
 
-Clickmax skill revision: `3b54f86764a5`
+Clickmax skill revision: `5e2eeddc3b78`

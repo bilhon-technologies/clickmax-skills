@@ -24,7 +24,7 @@ Not this skill:
 - E-mail has two different things: **sending** (domain + confirmed sender for broadcasts/automations) = `mcp__plugin_clickmax_clickmax__email_sender_signatures_list`, `confirmed: true` + `revokedAt: null` = can send (`revokedAt` set = provider stopped accepting a sender that used to send) | **mailbox** (support e-mails into live chat) = `channel: email` row. Domain DNS = `mcp__plugin_clickmax_clickmax__email_domains_list` (`postmarkVerified`, `emailPausedAt`) → `mcp__plugin_clickmax_clickmax__email_domains_dns_get` for which record (DKIM TXT | Return-Path CNAME) is missing + the value to create. Read-only: re-verifying is the user's click on `connections-email`.
 - Prerequisites, in plain words:
   - WhatsApp API oficial: Facebook account that administers the Business Manager + verified business with a WhatsApp number + access to the number to receive the verification code. Needed for Meta templates, broadcast outside the 24h window, verified badge.
-  - WhatsApp Web: just the phone with WhatsApp to read the QR. No Meta approval, no templates. Not endorsed by WhatsApp → excessive sending/spam can get the number banned, and a banned number does not come back.
+  - WhatsApp Web: just the phone with WhatsApp to read the QR. No Meta approval, no templates; campaigns use message sets with variants (`clickmax-broadcasts`). Not endorsed by WhatsApp → excessive sending/spam can get the number banned, and a banned number does not come back.
   - Instagram: **professional** account (Business or Creator, personal is refused) + login to authorize with Meta + permission to manage the account's Directs.
   - Telegram: a bot created in **@BotFather** (`/newbot`) and its access token.
   - E-mail sending: own domain already connected to the workspace + access to its DNS panel. Mailbox: IMAP/SMTP enabled + 2-step verification + an **app password** (the normal password does not work).
@@ -34,7 +34,7 @@ Not this skill:
 
 ## Thought process
 
-1. Which channel / which job? WhatsApp connect without a choice → ask official vs Web in ONE question with the trade-off (templates + broadcast + Meta approval vs QR now + ban risk).
+1. Which channel / which job? WhatsApp connect without a choice → ask official vs Web in ONE question with the trade-off (Meta templates + approval, more stable vs QR now + free text with variants + ban risk; both send campaigns).
 2. Read the real status before saying anything about it.
 3. Already `live` → say so with the identity (number, @username, address) and offer the next step; never send the user to reconnect a working account.
 4. Missing / broken → prerequisites (only those of the chosen option) → open the screen.
@@ -86,4 +86,4 @@ Templates (API oficial only):
 
 ---
 
-Clickmax skill revision: `51d920852117`
+Clickmax skill revision: `1ee113e66433`

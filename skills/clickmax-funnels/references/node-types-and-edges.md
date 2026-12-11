@@ -13,6 +13,7 @@
   - update all variants with `funnels_abtest_variants_update`
   - connecting a variant = filling `connectedTo`
   - ending, winning criterion and autopilot with `funnels_abtest_settings_update`; current state = `abTest` in `funnels_structure_get` / `funnels_nodes_get`
+  - round closed without a winner → repeat it with the same versions via `funnels_abtest_round_restart`
 
 - `traffic_source`
   - one output path

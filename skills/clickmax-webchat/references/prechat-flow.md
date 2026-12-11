@@ -28,11 +28,11 @@ field is what makes the update reject; use these shapes verbatim.
   `(XX) XXXXX-XXXX` (`X`/`9`/`#` digit, `A` letter, `*` either). `field` = lead field to fill (native
   key or `cf.<customFieldId>`). `requireFullName` (name) demands first + last name. Put it BEFORE
   the qualifying questions; one field per step = diagnostic format.
-- `question` (clickable options, default) — `{ id, type: "question", text, options: [{ id, label, next?, points? }], answerField?, display?, inputLabel?, placeholder? }`
+- `question` (clickable options, default) — `{ id, type: "question", text, options: [{ id, label, next?, points? }], answerField?, display?, placeholder? }`
   — 1 to 40 options, `label` ≤120 chars. `display`: `"buttons"` | `"select"` (modal list, search
   from 13; the editor's default for new questions); `"buttons"` or absent = buttons stacked in the chat. `points` (integer) add to the visitor score. Each option branches by its own `next`; an option
   without `next` falls through to the next step in the array. No `next` on the step itself.
-- `question` (free text) — `{ id, type: "question", text, answerMode: "text", options: [], next?, answerField?, inputLabel?, placeholder?, validation? }`
+- `question` (free text) — `{ id, type: "question", text, answerMode: "text", options: [], next?, answerField?, placeholder?, validation? }`
   — the visitor types; single exit through `next`. `validation`: `"none"` | `"full_name"` |
   `"phone"` | `"email"`.
 - `answerField` (either question mode) maps the answer to a lead field: a native key (`name`,

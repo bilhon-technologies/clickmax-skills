@@ -31,6 +31,7 @@ Contract:
 - at least one field marked `data-cx-field="email"` or `data-cx-field="telephone"` (or `name="email"` / `name="telephone"`)
 - other supported keys: `data-cx-field="name"` and `data-cx-field="lgpdApproved"`; any other key becomes a CRM custom field
 - **one form per page** — two forms record the lead twice and make the funnel's form trigger ambiguous
+- the runtime owns the submit: never send the lead from page JavaScript (`fetch`, submit handler, `preventDefault`, `cxs('lead', …)`). Only a submit of the marked form redirects to the funnel's next step; a lead sent from code is recorded and the visitor stays on the page
 
 A plain `<form>` without the marker is rejected. Fix the markup; do not reach for a different tool.
 
@@ -65,49 +66,26 @@ Pass `offerId` on the same import. The server replaces the marker with the real 
 
 Native, keyboard-accessible, survives import. Style `summary` with a visible focus state and a rotation marker driven by `details[open]`.
 
-## Modal capture — `:target`, never JavaScript
+## Capture form in a pop-up
 
 Use only when there is a value exchange **before** the signup — the person wrote an idea, took a diagnostic, made a choice — so the micro-commitment is already made. For an ordinary lead magnet, the inline form converts better.
 
 ```html
-<a class="cx-cta" data-cx-cta href="#capture">I want in</a>
+<button type="button" class="cm-button-open-popup" id="open-capture">I want in</button>
 
-<div class="cx-modal" id="capture">
-  <a class="cx-modal__backdrop" href="#" aria-label="Close"></a>
-  <div class="cx-modal__card" role="dialog" aria-modal="true" aria-labelledby="capture-title">
-    <h2 id="capture-title">One step left</h2>
-    <!-- the single capture form goes here -->
+<div class="cm-popup not-visible">
+  <div class="cm-popup-overlay"></div>
+  <div class="cm-popup-modal">
+    <div class="cm-popup-close-button">✕</div>
+    <h2>One step left</h2>
+    <form data-cx-ingest-form id="lead-form"><!-- capture form contract above --></form>
   </div>
 </div>
 ```
 
-```css
-.cx-modal {
-  display: none;
-}
-.cx-modal:target {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  position: fixed;
-  inset: 0;
-  z-index: 50;
-}
-.cx-modal__backdrop {
-  position: absolute;
-  inset: 0;
-  background: rgba(0, 0, 0, 0.6);
-}
-.cx-modal__card {
-  position: relative;
-  width: min(92vw, 420px);
-  border-radius: 14px;
-  padding: 28px;
-  background-color: var(--cx-color-surfaceElevated, #fff);
-}
-```
-
-The form stays in the DOM from load, so capture and the funnel's form trigger work normally. Still one form per page, modal included.
+- The only modal/pop-up pattern: the [popup](#popup) contract and its rules apply (one `.cm-popup` per page, never style the root). Never a hand-made modal (`:target`, `href="#id"` + hidden `div`, `.modal` classes): the page editor cannot open or edit it, nor swap its form for the editor's lead form.
+- Opener = `.cm-button-open-popup`, no `href` (`#id` jumps the page) and no `data-cx-cta` (the funnel exit is the form submit).
+- The form stays in the DOM from load, so capture, the funnel's form trigger and its redirect work normally. Still one form per page, pop-up included.
 
 ## Section header
 
@@ -196,6 +174,7 @@ Toggled purely by class; header and content must share the same parent. No compa
 - backdrop: optional `.cm-popup-overlay` before the modal, semi-transparent by default; if restyled, keep an `rgba` background
 - keep `not-visible` on the root or it opens on load (skip only when `on-load="show"` is set on `.cm-popup-modal` on purpose)
 - close: `.cm-popup-close-button` inside the modal
+- capture form inside it → [capture form in a pop-up](#capture-form-in-a-pop-up)
 - optional attributes on `.cm-popup-modal`: `on-load="show"`, `on-see="#targetId"`, `when-click="#targetId"`, `close-page="show"`
 
 ### WhatsApp button

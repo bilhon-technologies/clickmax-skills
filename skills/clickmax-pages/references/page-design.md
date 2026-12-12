@@ -57,7 +57,7 @@ Generated-page tells (legitimate only when the brief asks for them):
 
 ## Build rules (draft HTML that survives approval)
 
-- One full document per direction: `<html lang>` matching the copy, `<head>` with `<meta name="viewport" content="width=device-width, initial-scale=1">`, one `<style>`, `<body>`. No `<script>`, no `on*` attributes (stripped on import): interactions = CSS (`<details>`, `:target`) or the [native components](components.md#interactive-components).
+- One full document per direction: `<html lang>` matching the copy, `<head>` with `<meta name="viewport" content="width=device-width, initial-scale=1">`, one `<style>`, `<body>`. No `<script>`, no `on*` attributes (stripped on import): interactions = CSS (`<details>`) or the [native components](components.md#interactive-components); modal/pop-up = native popup only ([capture form in a pop-up](components.md#capture-form-in-a-pop-up)).
 - Brand variables in `:root`, used everywhere by `var()` (no repeated hex literals); these are what the user tweaks without touching code:
 
 ```css
@@ -89,7 +89,7 @@ Same names as the page tokens ([visual system](visual-system.md#step-2--resolve-
 |Marker in the draft|Meaning|
 |-|-|
 |`id="<kebab>"` + `data-cx-section="<recipe id>"` on every top-level section|Stable section identity: recipe validation, patch selectors, editor layers. Use the recipe's ids (`hero`, `benefits`, `lead-form`, `offer`, `cta`, `faq`…); keep them across directions and edits|
-|`data-cx-cta="<intent>"` + stable `id` on every action link/button|Funnel exit. Intent: `checkout` (go pay) · `next-step` (next funnel page) · `whatsapp` · `form` (opens/scrolls to the capture form). `href` = in-page anchor or `#` while the destination is unknown. In-page navigation links get no marker|
+|`data-cx-cta="<intent>"` + stable `id` on every action link/button|Funnel exit. Intent: `checkout` (go pay) · `next-step` (next funnel page) · `whatsapp` · `form` (scrolls to the inline capture form; a form in a pop-up is opened by the popup's `.cm-button-open-popup`, without this marker). `href` = in-page anchor or `#` while the destination is unknown. In-page navigation links get no marker|
 |`<form data-cx-ingest-form id="capture-form">` with fields `data-cx-field="name"` · `"email"` · `"telephone"`|The single capture form, already in the import [form contract](components.md#capture-form) (labels, types, one submit). Never `data-cx-form` (that attribute embeds a Form Builder form by slug)|
 |`<div data-cx-video="vsl" data-cx-video-hint="VSL 16:9">mock poster</div>`|Where a video goes; mock content inside (poster, play icon) only for the draft. Draft-only marker|
 |`<div data-cx-checkout>mock summary</div>`|Where checkout goes. The import replaces the whole element with the real block, so the mock inside is never published. One per page|
@@ -105,7 +105,7 @@ Known facts go in as real text; a marker on a fact the user gave is a defect.
 |`data-cx-cta="checkout"`|CTA `[data-cx-cta]` with id (trigger `button_click`/`link_click`), `href` → this page's checkout section or the checkout page|Which offer/checkout page|
 |`data-cx-cta="next-step"`|Same CTA; the funnel step is chosen in the funnel, on the trigger bound to its id|Funnel step|
 |`data-cx-cta="whatsapp"`|Same CTA with the real `https://wa.me/...` link|The number/link|
-|`data-cx-cta="form"`|Same CTA, `href="#<id of the form section>"`|—|
+|`data-cx-cta="form"`|Same CTA, `href="#<id of the form section>"` (inline form only)|—|
 |`form[data-cx-ingest-form]`|Lead form, triggers `form_submit` / `contact_captured`|List/funnel that receives the lead (funnel side)|
 |`data-cx-video`|Vturb → `<div data-cx-vturb="<videoId>" data-cx-vturb-script="<player.js>">`; YouTube/Vimeo → `<iframe>` with `title` ([video](components.md#video))|Embed code / video URL; none → remove the block and report the gap|
 |`data-cx-checkout`|Native: same marker + `offerId` on import → checkout iframe; external: same marker + `externalCheckout` ([external checkout](external-checkout.md))|Offer or external product/plan|

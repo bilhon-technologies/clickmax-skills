@@ -118,6 +118,7 @@ Common flows:
 
 - For reads: `name | id | projectId | status | publishedAt | node count | key problems`
 - For create/build: return funnel id, discovery mode, assumptions, visual direction, created page/node labels, validation summary, factual gaps, and next action
+- Build or change leaving the funnel `draft`/`unpublished_changes` with a capture → next page edge on builder or external pages: state that the redirect after capture only works once the funnel is published (testing before that records the lead and stays on the page), and offer to publish; publish only on the user's yes
 - For publish: report whether the funnel went live, how many nodes were published, and any remaining manual element wiring
 - For deactivate: explain that the funnel is offline, not deleted
 - For analytics: summarize the main period metrics instead of dumping raw payloads
@@ -135,6 +136,7 @@ Common flows:
 - `funnels_validate.nodesWithUnusedPage` = node carrying a page its type never serves (legacy link); the visitor never reaches that page
 - `funnels_validate` sales-route warnings (never flip `valid`): `checkoutsMissingOffer` = checkout page without offer → charges nothing (`clickmax-offers` / page editor) | `externalCheckoutIssues` = unknown provider or provider block missing on the page (fix in the page editor) | `stepsWithoutNextStep` = sales CTA / purchase / upsell-downsell accept-decline leading nowhere → ask before connecting, a last step may end on purpose
 - External page node (`externalUrl`) only advances once its head script fires → `pages_tracking_status` (`lastPageViewAt: null` = never seen) → `clickmax-external-pages`
+- "Captures but doesn't redirect" → first check the funnel status: `draft` = no edge is live; `unpublished_changes` = edges added/changed since the last publish are not live → offer `mcp__plugin_clickmax_clickmax__funnels_publish`; then check the page sends the lead through its marked form, not page JavaScript ([pages and checkout](references/pages-and-checkout.md#linking-and-routing))
 - "Lead doesn't reach the next page" / next step on an unexpected address → compare `pages_get.domainName` of each funnel page with the funnel domain before touching triggers; fix = align the domain (`pages_update` `domainId` or `funnels_update` `domainId` for the funnel) + republish, only with user approval
 - For a `workflow` node, link its flow (`funnels_workflow_flow_set`, resolving `flowId` via `flows_list`/`flows_create`) — its goal ("Objetivo", the conversion that can end the lead's stay) is configured by the user on the node or in the flow editor, not by a tool; a workflow without a linked flow does not fire automation and is flagged by `funnels_validate.workflowsMissingFlow`
 - For a `workflow` node, configure entry/exit from the funnel side; flow-level start events are for standalone automations, not funnel-embedded flows
@@ -160,4 +162,4 @@ Common flows:
 
 ---
 
-Clickmax skill revision: `37e7838b8469`
+Clickmax skill revision: `9dcfc53f337e`

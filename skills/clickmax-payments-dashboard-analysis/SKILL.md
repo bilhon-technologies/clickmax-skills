@@ -16,6 +16,7 @@ Not this skill:
 ## Key assumptions
 
 - `dashboard_my_sales` splits into rows and KPIs: `dashboard_my_sales_aggregations` returns the KPI object alone, and `dashboard_my_sales` with `includeAggregations: false` returns the rows alone. Asking for both when you need one costs ~15 full scans for nothing.
+- money fields of the KPI object and of recovery are integer cents: divide by 100 before writing R$.
 - external sales are a separate surface and should not be merged blindly into native sales conclusions
 - `recovery_recoverable_revenue` is the cheap aggregate for "how much can I recover" — it returns deduplicated buckets (failed, canceled, refunded, pixPending, boletoPending, cartAbandonment) plus reason/stage breakdowns, without paginating rows; prefer it over paging `dashboard_my_sales` just to re-sum recoverable money
 - the my-sales aggregations (`totalNumberOfSalesPaid/Failed/Canceled/Refunded`) count only the workspace's own sales as seller, matching what the sales screen shows; sales where the workspace is affiliate or coproducer are not in these totals.
@@ -23,7 +24,7 @@ Not this skill:
 
 ## Thought process
 
-0. ANY sales value/count question ("quantas vendas hoje", "quanto vendi", "quanto faturei", "como estão minhas vendas", "e agora?" refresh) → MANDATORY sales-overview bundle (defined in `clickmax-analytics`): in the SAME script also call `mcp__plugin_clickmax_clickmax__recovery_recoverable_revenue` (or reuse `aggregations.recovery` when `dashboard_my_sales_aggregations` already ran) + `mcp__plugin_clickmax_clickmax__transactions_failure_breakdown`, same window. Skip only when the user explicitly limits the answer ("só o número", "só vendas pagas").
+0. ANY sales value/count question ("quantas vendas hoje", "quanto vendi", "quanto faturei", "como estão minhas vendas", "e agora?" refresh) → MANDATORY sales-overview bundle (defined in `clickmax-analytics`): in the SAME script also call `mcp__plugin_clickmax_clickmax__recovery_recoverable_revenue` (or reuse `aggregations.recovery` when `dashboard_my_sales_aggregations` already ran) + `mcp__plugin_clickmax_clickmax__transactions_failure_breakdown`, same window. Skip only when the user explicitly limits the answer ("só o número", "só vendas pagas"). Exception: "como estão minhas vendas" / "me mostra minhas vendas" in a client that renders interactive panels with `mcp__plugin_clickmax_clickmax__dashboard_sales_show` available → that panel first, per `clickmax-analytics` `## Sales panel first`.
 1. Identify whether the user needs KPIs, sales rows, or the recoverable-revenue total.
 2. Prefer the narrowest dashboard surface that answers the question.
 3. For "how much is there to recover", size it with the recoverable-revenue aggregate first, then drill into a specific cohort only if the user asks.
@@ -66,4 +67,4 @@ Not this skill:
 
 ---
 
-Clickmax skill revision: `61620ddbdc4f`
+Clickmax skill revision: `e296b03a0bd2`

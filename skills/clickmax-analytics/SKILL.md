@@ -22,12 +22,16 @@ Use this skill for business/KPI questions answered by specific analytics cuts ov
 - date filters are instants: cut days at the seller's local midnight with the offset written out (Brazil: `startDate = 2026-11-13T00:00:00-03:00`, `endDate = 2026-11-27T23:59:59.999-03:00`), the same window in every tool of the answer (`transactionPeriod` / `from` / `to` included). A bare date or `Z` midnight ends the last day at 21:00 Brasília and drops its evening sales.
 - comparison tools (`analytics_sales_metrics`, `analytics_leads_metrics`, `analytics_messages_metrics`) take a current window plus a `previousStartDate` / `previousEndDate` window; set both windows explicitly for honest growth reads.
 - `projectSlugs`, `funnelIds`, `pageIds` are optional array filters; empty means whole workspace.
-- percentage fields are 0..1 fractions (multiply by 100 for display); money fields are already amounts, not cents-strings.
+- percentage fields are 0..1 fractions (multiply by 100 for display); sales money fields (revenue, totals, ticket, recoverable value) are integer cents: divide by 100 before writing R$ (`2900` = R$ 29,00).
 - revenue splits: `analytics_total_sales` returns `totalInSales` (internal/native), `totalExternalSales` (imported platforms, with `externalBreakdown` per platform), and `totalRevenue` (sum). State which one you mean.
 - there is no direct "lost/refused revenue" cut in this skill; `previousPeriodGrowth` (in `analytics_sales_metrics`) can be negative but means decline vs the prior window, not lost money.
 - `analytics_top_products` `limit` defaults 5 (max 100); `analytics_sales_pages` `limit` defaults 5 (max 20).
 - `analytics_sales_metrics` `totalAmount` / per-product `totalSales` = paid sales at the my-sales value (installment interest excluded); `totalProductsSold` = paid orders.
 - `analytics_top_products` = Overview-card ranking, NOT a sales ledger: paid only, but `totalSales` = offer list price (coupon not deducted), `totalNumberSales` / `totalProductsSold` count each order-bump item as a sale, `yearSales` = Jan 1 → window end (never the period). Missing `startDate`/`endDate` → silently 2 years. Its numbers never answer "quanto vendi" and do not reconcile with Minhas Vendas.
+
+## Sales panel first
+
+Client renders interactive panels in the chat AND `mcp__plugin_clickmax_clickmax__dashboard_sales_show` is available AND the user asks how sales are going or to see/show their sales ("como estão minhas vendas", "me mostra minhas vendas", painel/dashboard de vendas) → call `mcp__plugin_clickmax_clickmax__dashboard_sales_show` once, first, with the window, and write only the takeaway (the panel already shows revenue, sales, ticket, deltas, chart and top offers). No `analytics_*` / `dashboard_my_sales_*` calls to restate those numbers; recovery and failure reasons become one opt-in next step. Single-number question ("só o faturamento", "quantas vendas hoje"), client without panels, or the operation not enabled for the workspace → bundle below.
 
 ## Sales overview bundle (MANDATORY)
 
@@ -50,7 +54,7 @@ Run in the SAME Code Mode script, same window + filters:
 
 ## Thought process
 
-1. Sales-overview question → run the bundle above. Otherwise map the question to the narrowest tool:
+1. Sales-overview question → sales panel when `## Sales panel first` applies, else the bundle above. Otherwise map the question to the narrowest tool:
    - revenue-only cut ("só o faturamento") -> `analytics_total_sales` for the range (headline revenue: internal + external + total), or `analytics_sales_metrics` when they also want conversion, top product, or growth vs a prior period.
    - "quantos leads" / lead conversion / lead price -> `analytics_leads_metrics`; lead-engagement overview across lists -> `analytics_leads_overview`.
    - "quanto vendi" scoped by product ("sem o produto X", "só do produto Y", "por produto") -> total from `mcp__plugin_clickmax_clickmax__dashboard_my_sales_aggregations` + per-product split from `mcp__plugin_clickmax_clickmax__insights_top_offers` with `groupBy = product` and a `limit` that covers every product, same window for both; excluding = total − the excluded products' `revenue` / `quantity`. Both are paid-only and match Minhas Vendas.
@@ -124,4 +128,4 @@ Run in the SAME Code Mode script, same window + filters:
 
 ---
 
-Clickmax skill revision: `61620ddbdc4f`
+Clickmax skill revision: `e296b03a0bd2`

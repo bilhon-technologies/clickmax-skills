@@ -45,6 +45,7 @@ Not this skill:
 
 ## Execute guide
 
+- Client renders interactive panels in the chat AND `mcp__plugin_clickmax_clickmax__pipelines_funnel_show` is available → for "show me my pipeline / sales funnel / opportunities per stage", call it once (with the pipeline id when the user named one; without it the panel opens the active pipeline with the most open opportunities and lets the user switch). One panel = open opportunities and value per stage, stage-to-stage conversion, the bottleneck, the weighted forecast and the win rate. Write only the takeaway (bottleneck, where the value sits); the panel already shows the numbers. Not enabled for the workspace or not available → `pipelines_list`, `stages_list` and `pipelines_forecast` below.
 - Resolve the board before writes: use `mcp__plugin_clickmax_clickmax__pipelines_list` to find the pipeline, `mcp__plugin_clickmax_clickmax__stages_list` with `id` (the pipeline id, not `pipelineId`) to map stage ids, and `mcp__plugin_clickmax_clickmax__cards_list` with `pipelineId`, `stageId`, pagination, and optional filters such as `search` or `tagIds` when the target card still needs disambiguation.
 
 - Creating a NEW pipeline with its stages already defined (the common "create a pipeline with stages X, Y, Z" ask): pass the stages inline in `mcp__plugin_clickmax_clickmax__pipelines_create`'s optional `stages` array (`{name, color?, metaPixelEvent?}` per stage; there is no stage type — win/loss is the card status) instead of one pipeline call plus N separate `stages_create` calls. One call creates the whole board.
@@ -103,4 +104,4 @@ Not this skill:
 
 ---
 
-Clickmax skill revision: `07312fcdd8f3`
+Clickmax skill revision: `73b68d8117ea`

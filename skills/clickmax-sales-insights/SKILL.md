@@ -29,6 +29,7 @@ Not this skill:
 
 ## Execute guide
 
+- Client renders interactive panels in the chat AND `mcp__plugin_clickmax_clickmax__dashboard_sales_show` is available → for "how are my sales / show me my sales", call it once with the window: one panel = revenue, sales count, average ticket (each with delta vs previous window), the trend chart and the top offers. Write only the takeaway; the panel already shows the numbers. Not enabled for the workspace or not available → use the insight operations below.
 - For "what sold most / best offers / best products", use `mcp__plugin_clickmax_clickmax__insights_top_offers` with an optional `transactionPeriod` and product/offer/project scope. Set the grouping to product when the user asks about products; otherwise keep the default offer grouping. Limit the ranking to the top few unless the user wants more.
 - For "what is the attach rate of my order bumps", use `mcp__plugin_clickmax_clickmax__insights_order_bump_attach` with an optional period and scope. Present the rate per order bump against its main offer; make explicit that the denominator is the main offer's paid orders.
 - For "did sales grow / how do the last N days compare", use `mcp__plugin_clickmax_clickmax__insights_trend` with the target window. Report revenue, average ticket, and sales count, each with the delta versus the previous window. If the user asks about conversion, state that it is not available from sales data here.
@@ -61,4 +62,4 @@ Not this skill:
 
 ---
 
-Clickmax skill revision: `9dcfc53f337e`
+Clickmax skill revision: `4c161e3d267e`

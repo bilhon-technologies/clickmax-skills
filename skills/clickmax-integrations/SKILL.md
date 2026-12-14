@@ -57,6 +57,7 @@ Templates (API oficial only):
   2. generic UTILITY/AUTHENTICATION use (order update, reminder, OTP) → `mcp__plugin_clickmax_clickmax__gupshup_templates_library_list` → `mcp__plugin_clickmax_clickmax__gupshup_templates_library_create` (submits to Meta immediately → confirm first; `libraryTemplateName` only from the list);
   3. otherwise draft the copy from the user's text (welcome = usually `MARKETING`; `UTILITY` only for transactional) → `mcp__plugin_clickmax_clickmax__gupshup_templates_create` → check `created` (`false` = existing template returned, read its status) → show the exact final copy (name, category, body, sample, buttons) → explicit yes → `mcp__plugin_clickmax_clickmax__gupshup_templates_submit`.
   - Max: the copy goes in ONE `cx-message channel="whatsapp" template="<elementName>"` card (+ `header`/`footer`/`buttons`); category and sample stay in prose. Attribute values come from the user or the tools → escape `&` `"` `<` `>` as `&amp;` `&quot;` `&lt;` `&gt;`; `|` only separates buttons, so a label containing `|` gets `/` instead. User comments arrive as `<conversation_selection_context>` → `mcp__plugin_clickmax_clickmax__gupshup_templates_update` the draft (still `draft`/`failed`) → show the revised card → ask again before submitting.
+- Client renders interactive panels in the chat AND `mcp__plugin_clickmax_clickmax__whatsapp_preview_show` is available → show copy as a phone instead of plain text: drafted copy before creating it (`messages`, one per version when offering options) or an existing template (`templateId`, + example `variables`). Nothing is saved or submitted by it; not enabled for the workspace → show the copy as text.
 - EVERY templates reply (list, status, create, submit) ends with the templates screen of that number: `connections-whatsapp` lookup → the `whatsappConnections` entry of the chosen number → its `templatesPath`.
 
 ## Report
@@ -86,4 +87,4 @@ Templates (API oficial only):
 
 ---
 
-Clickmax skill revision: `e296b03a0bd2`
+Clickmax skill revision: `07312fcdd8f3`

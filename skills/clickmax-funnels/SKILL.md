@@ -70,6 +70,8 @@ For AI-authored pages, read [AI funnel creation](references/ai-funnel-creation.m
 
 Use the tools in dependency order when later ids come from earlier results.
 
+- Client renders interactive panels in the chat AND `mcp__plugin_clickmax_clickmax__funnels_map_show` is available → for "show me my funnel / mapa do funil / how is this funnel performing", call it once with the `funnelId` (unknown or several funnels → `mcp__plugin_clickmax_clickmax__funnels_list` first; ask only when the name is ambiguous). One panel = every step linked by the visitor's paths (purchase, accept, decline), visitors, conversion, sales and revenue per step and the steps with a problem. Write only the takeaway (the main problem or the weakest step); the panel already shows the numbers, revenue in cents of `currency`. Not enabled for the workspace or not available → `mcp__plugin_clickmax_clickmax__funnels_structure_get` + `mcp__plugin_clickmax_clickmax__funnels_analytics`.
+
 - Resolve the target project with `mcp__plugin_clickmax_clickmax__projects_filters` or list funnels with `mcp__plugin_clickmax_clickmax__funnels_list` when the project or funnel is not yet known. Pages already exist (page design → `page_design_check` `pages` first) → their project, no question. No project named and no existing pages → follow `clickmax-projects` (ask when the workspace has projects; "Sem projeto" = omit `projectId`); never create a project just for the funnel.
 - Read one funnel with `mcp__plugin_clickmax_clickmax__funnels_get`, passing the `funnelId`.
 - Use `mcp__plugin_clickmax_clickmax__funnels_structure_get`, passing the `funnelId`, as the canonical graph view before wiring, publishing, deleting, or diagnosing.
@@ -162,4 +164,4 @@ Common flows:
 
 ---
 
-Clickmax skill revision: `73b68d8117ea`
+Clickmax skill revision: `80a73a5b9265`

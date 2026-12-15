@@ -79,6 +79,7 @@ A dashboard is a saved artifact. If the user just wants a number once, answer wi
 
 ## Execute guide
 
+- Client renders interactive panels in the chat AND `mcp__plugin_clickmax_clickmax__analytics_dashboards_show` is available → for "show me / open my dashboard", call it once with the `dashboardId` from `mcp__plugin_clickmax_clickmax__analytics_dashboards_list` (ask when several names match; no id = the workspace default board), plus `periodPreset` when the user named a period. One panel = section titles, KPIs, charts and rankings in the board order; tables and goal pace show as not available. Write only the takeaway; the panel already shows the numbers. Not enabled for the workspace or not available → `mcp__plugin_clickmax_clickmax__analytics_dashboards_run` below.
 - **Always start with** connector operation `mcp__plugin_clickmax_clickmax__analytics_dashboards_catalog`. It returns the valid widget presets (each with a stable id, group, label and the metric selection behind it), the dashboard templates, and the current limits. Everything below depends on ids that come from here.
 
 - **Broad ask -> template.** Use `mcp__plugin_clickmax_clickmax__analytics_dashboards_create_from_template` with the `templateId` from the catalog, optionally `name` and `pipelineId` (the pipeline for the template's stage metrics, STAMPED into each widget; absent = the most recent pipeline, stamped the same way — so the board never switches pipeline on its own later). One call produces a coherent board with its widgets already configured — prefer it over assembling widget by widget, which costs many calls and usually lands on a worse selection.
@@ -140,4 +141,4 @@ A dashboard is a saved artifact. If the user just wants a number once, answer wi
 
 ---
 
-Clickmax skill revision: `f4474852198d`
+Clickmax skill revision: `a2023ed368bf`

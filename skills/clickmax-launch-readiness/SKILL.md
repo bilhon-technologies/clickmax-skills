@@ -36,6 +36,8 @@ Not this skill:
 
 ## Execute guide
 
+- Client renders interactive panels in the chat AND `mcp__plugin_clickmax_clickmax__funnels_readiness_show` is available → call it once instead of the waves below: `funnelId` for one funnel (resolve it with `mcp__plugin_clickmax_clickmax__funnels_list` when unknown; ask when ambiguous), none for the account. One panel = every area below with its status, cause and fix screen, under the verdict. Write only the verdict + the first thing to fix, ask the questions it raises (deliberate last step, external page never opened), and offer the fix. `unchecked: no_permission` = the seat cannot see that area, never "ok". Not enabled for the workspace or not available → the waves below.
+
 Wave 1 (account, parallel):
 
 - `mcp__plugin_clickmax_clickmax__sellers_status` · `mcp__plugin_clickmax_clickmax__channel_instances_list` · `mcp__plugin_clickmax_clickmax__channel_instances_alerts_list` · `mcp__plugin_clickmax_clickmax__email_sender_signatures_list` (`perPage: 200`) · `mcp__plugin_clickmax_clickmax__email_domains_list` (`perPage: 200`) · `mcp__plugin_clickmax_clickmax__broadcasts_list` (`perPage: 20`) · `mcp__plugin_clickmax_clickmax__flows_list` (`modes: ["active", "scheduled"]`, plus `funnelId` in funnel scope) · `mcp__plugin_clickmax_clickmax__funnels_list` (account scope or to resolve the funnel).
@@ -49,7 +51,7 @@ Wave 2 (per funnel in scope, parallel):
 Wave 3 (drill-down, parallel, only where wave 1–2 point):
 
 - `mcp__plugin_clickmax_clickmax__pages_tracking_status` with every `pageId` of the funnel nodes (max 50 per call) → keep `editorVersion: external`.
-- Checkout nodes (`pageType: checkout`) → `mcp__plugin_clickmax_clickmax__checkouts_get` → offer → `mcp__plugin_clickmax_clickmax__offers_get` (`status`); not `active` → `mcp__plugin_clickmax_clickmax__offers_get_incomplete_reason`.
+- Selling nodes (`funnels_get` node `pageOfferId`) → `mcp__plugin_clickmax_clickmax__offers_get` (`status`); not `approved` → `mcp__plugin_clickmax_clickmax__offers_get_incomplete_reason`.
 - `external_checkout` nodes → `mcp__plugin_clickmax_clickmax__external_checkout_accounts_list` (`setup` not null = integration incomplete).
 - Each active/scheduled automation of the funnel (`funnels_automations_list` + `flows_list`; cap 15, say how many were left out) → `mcp__plugin_clickmax_clickmax__flows_validate`; the ones with executions → `mcp__plugin_clickmax_clickmax__flows_executions_list` (`perPage: 1`, read `counts.failed` + `topErrors`).
 - Unverified/paused domain that hosts a used sender → `mcp__plugin_clickmax_clickmax__email_domains_dns_get` (which record is missing + value).
@@ -62,7 +64,7 @@ Checklist (signal → finding):
 |-|-|-|
 |Receiving|`sellerStatus` ≠ `enabled` (`reason`)|blocker|
 |Receiving|`bankAccountStatus` ≠ `approved`|warning: sells, cannot withdraw|
-|Offer|checkout offer `status` ≠ `active` (`pending_approval` = under review; `draft` + incomplete reasons)|blocker|
+|Offer|offer of a selling step (`funnels_get` node `pageOfferId`) `status` ≠ `approved` (`pending` = under review; `incomplete`/`ready_to_submit`/`pending_corrections` + incomplete reasons)|blocker|
 |Checkout|`checkoutsMissingOffer`|blocker: charges nothing|
 |Checkout|`externalCheckoutIssues` or external checkout `setup` not null|blocker|
 |Funnel|`nodesMissingPage`, `danglingTriggers`, `workflowsMissingFlow` in a published funnel|blocker|
@@ -101,7 +103,7 @@ User-fixable vs platform bug:
 - One line "Conferido e OK: …" naming the areas with no finding, so silence is not ambiguous.
 - "Não deu para verificar": what was skipped or capped (automations beyond 15, funnels not chosen, checks that failed) and why.
 - Close with ONE offer: fix what can be fixed here (bind an offer, connect a step, send the offer to approval after the offer skill's questions, hand over the script) or escalate a probable bug. Actions only after the user accepts.
-- Never show ids, field names or raw statuses; translate (`pending_approval` → "oferta em análise").
+- Never show ids, field names or raw statuses; translate (`pending` → "oferta em análise").
 
 ## Warnings
 
@@ -121,4 +123,4 @@ User-fixable vs platform bug:
 
 ---
 
-Clickmax skill revision: `f4474852198d`
+Clickmax skill revision: `a2023ed368bf`

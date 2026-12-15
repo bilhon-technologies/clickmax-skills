@@ -37,6 +37,7 @@ Not this skill:
 
 ## Execute guide
 
+- Client renders interactive panels in the chat AND `mcp__plugin_clickmax_clickmax__leads_xray_show` is available → for "show me this contact / their card / Raio-X / who is this lead", resolve the contact id first (`mcp__plugin_clickmax_clickmax__leads_search` by name, e-mail or phone; ask when several match) and call it once with that `leadId`. One panel = masked channels, tags, Temperature and Score, purchase intent, open opportunities, purchases and a timeline of recent actions and site visits. Write only the takeaway (how warm the contact is, the next step); the panel already shows the data. Not enabled for the workspace or not available → `mcp__plugin_clickmax_clickmax__leads_xray` + `mcp__plugin_clickmax_clickmax__leads_get` below.
 - For cohort discovery, follow the `mcp__plugin_clickmax_clickmax__leads_search` input contract; do not translate fields from the legacy filter-schema operation.
 - Search cohorts with `mcp__plugin_clickmax_clickmax__leads_search`, passing the required `filters` array (`[]` when unfiltered) plus optional paging and sort fields. Use this for discovery, comparison, and broad CRM filtering.
 - Inspect one known lead with `mcp__plugin_clickmax_clickmax__leads_get`, passing the lead id. Treat this as the main enriched lead view.
@@ -80,4 +81,4 @@ Not this skill:
 
 ---
 
-Clickmax skill revision: `f4feac0bcf2a`
+Clickmax skill revision: `f4474852198d`

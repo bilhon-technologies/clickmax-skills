@@ -100,4 +100,4 @@ The Clickmax Vturb block supports **"Revelação progressiva"**: reveal or hide 
 
 ---
 
-Clickmax skill revision: `1c4448738a25`
+Clickmax skill revision: `f4feac0bcf2a`

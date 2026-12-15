@@ -45,6 +45,7 @@ Not this skill:
 - WhatsApp (official API): `mcp__plugin_clickmax_clickmax__gupshup_templates_list` `{status:'approved'}` → `mcp__plugin_clickmax_clickmax__broadcasts_create_draft` `{name, whatsapp:{templateId, paramMapping}, audience}`.
 - WhatsApp Web: `mcp__plugin_clickmax_clickmax__channel_instances_list` (connected `whatsapp_unofficial` number) → `mcp__plugin_clickmax_clickmax__message_sets_list` (reuse a set the user names) or `mcp__plugin_clickmax_clickmax__message_sets_create` with variants written from the user's message → `mcp__plugin_clickmax_clickmax__broadcasts_create_draft` `{name, whatsappWeb:{channelInstanceId, messageSetId, rhythm:{preset, businessHours, dailyCap}}, audience}`. Never pass `throttle` here. Short set → `mcp__plugin_clickmax_clickmax__message_sets_variants_add`.
 - Client renders interactive panels in the chat AND `mcp__plugin_clickmax_clickmax__whatsapp_preview_show` is available → before creating a WhatsApp draft, show the chosen template (`templateId`) or the message-set variants you wrote (`messages`, one per version) as phones so the user approves the look. Not enabled for the workspace → show the text.
+- Client renders interactive panels in the chat AND `mcp__plugin_clickmax_clickmax__email_preview_show` is available → before creating an email draft, show the email as it lands in the inbox so the user approves it: the versions you wrote (`emails`, one per version, `subject` + `preheader` + `html`), a template (`templateId`) or a saved campaign (`broadcastId`). Nothing is saved or sent by it; not enabled for the workspace → show subject and text.
 - Reuse/resend a past campaign: `mcp__plugin_clickmax_clickmax__broadcasts_duplicate` → `mcp__plugin_clickmax_clickmax__broadcasts_update` (new audience/name) → schedule/send.
 - Unschedule: `mcp__plugin_clickmax_clickmax__broadcasts_update` (any field or none) returns it to draft.
 - Edit content: `email.html` replaces only the HTML body (attachments and text part stay); a new `whatsapp` template keeps the saved media — if the new template needs other media, the user changes it in the app.
@@ -73,4 +74,4 @@ Not this skill:
 
 ---
 
-Clickmax skill revision: `1c4448738a25`
+Clickmax skill revision: `f4feac0bcf2a`

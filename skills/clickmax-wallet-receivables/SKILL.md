@@ -29,6 +29,7 @@ Not this skill:
 
 ## Execute guide
 
+- Client renders interactive panels in the chat AND `mcp__plugin_clickmax_clickmax__wallet_overview_show` is available → for "show me my wallet / balance / a receber / withdrawals", call it once (no input = the active wallet). One read-only panel = available, "a receber", "em revisão" and anticipatable balances, next release dates and latest withdrawals. Write only the takeaway; the panel already shows the numbers and never offers a withdrawal. Not enabled for the workspace or not available → `mcp__plugin_clickmax_clickmax__wallet_statement` + `mcp__plugin_clickmax_clickmax__wallet_withdraws` below.
 - For "am I ready to sell/receive" or "are my bank details approved", use `mcp__plugin_clickmax_clickmax__sellers_status` and interpret:
   - `sellerStatus: enabled` -> ready to sell; + `bankAccountStatus: approved` -> also ready to withdraw
   - `pending` / `pending_correction` -> still under review; explain the `reason` and point to completing or correcting data in the wallet ("Carteira")
@@ -55,4 +56,4 @@ Not this skill:
 
 ---
 
-Clickmax skill revision: `6ff5cc43a421`
+Clickmax skill revision: `18054bbbe15c`

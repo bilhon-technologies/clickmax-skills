@@ -35,6 +35,7 @@ Not this skill:
 
 ## Execute guide
 
+- Client renders interactive panels in the chat AND `mcp__plugin_clickmax_clickmax__ads_campaigns_show` is available → for "how are my ads / show my campaigns, spend, CPL, ROAS", call it once (`period` 7d/30d/90d, default 30d; optional `provider`, `currency`). One panel = spend, leads, sales, revenue and ROAS of the period and the campaigns with the most spend with CTR, CPC, CPL, CPA and ROAS, in one currency. Write only the takeaway; the panel already shows the numbers. Not enabled or not available → `mcp__plugin_clickmax_clickmax__ads_overview` + `mcp__plugin_clickmax_clickmax__ads_campaigns_list` below.
 - Accounts: `mcp__plugin_clickmax_clickmax__ads_accounts_list` (`q` searches name or platform id; page with `page`/`limit`).
 - Overview: `mcp__plugin_clickmax_clickmax__ads_overview` with `period`, optional `provider`, `projectId`, `currency`. `funnels` = results per destination funnel; `filterOptions` gives the ids for the campaign filters.
 - Campaigns: `mcp__plugin_clickmax_clickmax__ads_campaigns_list`. Default order = spend, descending. Top by results -> `sortBy` (`roas`, `cpl`, `cpa`, `sales`, `revenue`…) + `sortDirection`. Find by name -> `search` (also matches ad sets and ads inside). `total` counts campaigns: page through every page before saying one does not exist. Ad sets and ads come in the same list, linked by `parentId`.
@@ -78,4 +79,4 @@ research/answer → proposal + preview in the chat → connection, Page, payment
 
 ---
 
-Clickmax skill revision: `6ff5cc43a421`
+Clickmax skill revision: `18054bbbe15c`

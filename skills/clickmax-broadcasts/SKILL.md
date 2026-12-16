@@ -40,6 +40,7 @@ Not this skill:
 
 ## Execute guide
 
+- Client renders interactive panels in the chat AND `mcp__plugin_clickmax_clickmax__broadcasts_result_show` is available → for "how did campaign X go / show the result of the send", resolve the `broadcastId` with `mcp__plugin_clickmax_clickmax__broadcasts_list` (`name`; ask when several match) and call it once. One panel = sent, delivered, opened, clicked, bounced, failed, the rates next to the account average for the channel, opens by hour and the most-clicked links. Write only the takeaway; the panel already shows the numbers. Not enabled or not available → `mcp__plugin_clickmax_clickmax__broadcasts_get` + `mcp__plugin_clickmax_clickmax__broadcasts_insights`.
 - New email campaign: `mcp__plugin_clickmax_clickmax__email_sender_signatures_list` → `mcp__plugin_clickmax_clickmax__broadcasts_create_draft` `{name, email:{subject, html, senderSignatureId}, audience:{listIds}}`.
 - From a template: `mcp__plugin_clickmax_clickmax__email_templates_list` (`search`/`category`) → `mcp__plugin_clickmax_clickmax__email_templates_get` → its `html` into `email.html`.
 - WhatsApp (official API): `mcp__plugin_clickmax_clickmax__gupshup_templates_list` `{status:'approved'}` → `mcp__plugin_clickmax_clickmax__broadcasts_create_draft` `{name, whatsapp:{templateId, paramMapping}, audience}`.
@@ -74,4 +75,4 @@ Not this skill:
 
 ---
 
-Clickmax skill revision: `6ff5cc43a421`
+Clickmax skill revision: `18054bbbe15c`

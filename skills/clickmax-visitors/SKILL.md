@@ -33,6 +33,7 @@ Not this skill:
 
 ## Execute guide
 
+- Client renders interactive panels in the chat AND `mcp__plugin_clickmax_clickmax__visitors_sources_show` is available → for "where do my visitors / leads come from, which channel or campaign brings the most", call it once (default last 30 days; `startDate`/`endDate`, `projectId`). One panel = visitors, new visitors, sessions and contacts, sessions per channel (each visit counts toward its channel), the top channel + campaign pairs and the visitor funnel. Write only the takeaway; the panel already shows the numbers. Not enabled or not available → the analytics, attribution and funnel tools below.
 - Use `mcp__plugin_clickmax_clickmax__visitors_analytics` for totals, daily series and breakdowns by channel, UTM, referrer, landing page, project, pages/funnels/forms, geography and device. Pass `timeZone` when the user asks about hours or weekdays.
 - Use `mcp__plugin_clickmax_clickmax__visitors_attribution` for "which campaign/channel brought the most leads"; read `hasMoreCampaigns` before saying the list is complete.
 - Use `mcp__plugin_clickmax_clickmax__visitors_conversion_funnel` for drop-off between page view, form view, form submit, checkout start and approved purchase; pass `channel` to compare channels.
@@ -62,4 +63,4 @@ Not this skill:
 
 ---
 
-Clickmax skill revision: `6ff5cc43a421`
+Clickmax skill revision: `18054bbbe15c`

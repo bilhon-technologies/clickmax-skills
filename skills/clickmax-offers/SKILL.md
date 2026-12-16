@@ -40,6 +40,7 @@ Not this skill:
 
 ## Execute guide
 
+- Client renders interactive panels in the chat AND `mcp__plugin_clickmax_clickmax__offers_checkout_show` is available → for "show me my checkout / the offer / what is missing for approval", call it once with the checkout `pageId` (shows its order bumps) or the `offerId`. One display-only panel = checkout preview (price, discount, installments, payment methods, recurrence, order bumps) and the list of what keeps the offer from selling. Write only the takeaway and the next step. Not enabled or not available → `mcp__plugin_clickmax_clickmax__offers_get` + `mcp__plugin_clickmax_clickmax__offers_get_incomplete_reason` below.
 - Use `mcp__plugin_clickmax_clickmax__offers_get` to inspect one offer by id.
 - Use `mcp__plugin_clickmax_clickmax__offers_get_incomplete_reason` before approval to identify every blocking item for that offer id.
 - Use `mcp__plugin_clickmax_clickmax__offers_create` to create a secondary offer under the same product, passing the product id, offer name, price fields in cents, currency, and the intended `paymentConfig`.
@@ -94,4 +95,4 @@ Not this skill:
 
 ---
 
-Clickmax skill revision: `6ff5cc43a421`
+Clickmax skill revision: `18054bbbe15c`

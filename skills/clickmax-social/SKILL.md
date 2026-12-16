@@ -37,6 +37,7 @@ Not this skill:
 
 ## Execute guide
 
+- Client renders interactive panels in the chat AND `mcp__plugin_clickmax_clickmax__social_posts_show` is available → for "show me the post / how did this post do", find the post `id` with `mcp__plugin_clickmax_clickmax__social_posts_list` and call it once. One display-only panel = the post as it looks on the network, its status and time per destination and the latest metrics. It never approves, schedules or publishes; those stay with the tools below. Write only the takeaway. Not enabled or not available → `mcp__plugin_clickmax_clickmax__social_posts_get`.
 - Connect / reconnect an account: tell the person to open Traffic -> Connections in Clickmax; then `mcp__plugin_clickmax_clickmax__social_accounts_list` again.
 - Pinterest target: board from `mcp__plugin_clickmax_clickmax__social_accounts_boards_list`.
 - Approval flow: `mcp__plugin_clickmax_clickmax__social_posts_request_approval` (`approverId` from `mcp__plugin_clickmax_clickmax__social_posts_approvers_list`, optional `scheduledAt`) -> approver: `mcp__plugin_clickmax_clickmax__social_posts_approve` after confirmation, or `mcp__plugin_clickmax_clickmax__social_posts_request_changes` with a `comment`. Team-only remarks: `mcp__plugin_clickmax_clickmax__social_posts_notes_*`.
@@ -78,4 +79,4 @@ Not this skill:
 
 ---
 
-Clickmax skill revision: `6ff5cc43a421`
+Clickmax skill revision: `18054bbbe15c`

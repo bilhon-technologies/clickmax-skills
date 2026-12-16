@@ -26,6 +26,7 @@ Not this skill:
 
 ## Execute guide
 
+- Client renders interactive panels in the chat AND `mcp__plugin_clickmax_clickmax__subscriptions_dashboard_show` is available → for "how are my subscriptions / show my recurring revenue, churn", call it once (default last 6 months; `from`/`to`). One panel = active, trial and cancelled subscriptions, recurring revenue, cancellation rate, defaulters, and new subscriptions vs renewals and revenue per month. Cancellations per month are not in it. Write only the takeaway; the panel already shows the numbers. Not enabled or not available → `mcp__plugin_clickmax_clickmax__subscriptions_chart` below.
 - Use `mcp__plugin_clickmax_clickmax__subscriptions_get` with `id = subscription id` to inspect one subscription.
 - Use `mcp__plugin_clickmax_clickmax__subscriptions_list` with `page`, `perPage`, and the needed filters such as `searchText`, `subscriptionStatus`, `productIds`, `column`, and `order` to find one customer or a cohort.
 - Use `mcp__plugin_clickmax_clickmax__subscriptions_chart` with `transactionStatus` and `membershipPeriod.from/to` for counts and trend views inside a billing or membership window.
@@ -57,4 +58,4 @@ Not this skill:
 
 ---
 
-Clickmax skill revision: `6ff5cc43a421`
+Clickmax skill revision: `18054bbbe15c`

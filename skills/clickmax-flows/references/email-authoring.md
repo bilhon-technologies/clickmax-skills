@@ -17,7 +17,7 @@ Write real transactional-email-safe HTML, not web-page HTML:
 - Table-based layout (`<table role="presentation">`), not flexbox/grid — major email clients strip or ignore those, and this is NOT auto-fixed (see below).
 - Every style INLINE (`style="..."` on each element) — no `<style>` block, no external stylesheet; both get stripped by Outlook/Gmail. A leftover `<style>` block or `var(--...)` from a `page_designs_list` design (webpage CSS, not email-safe) IS auto-inlined server-side before sending — but treat that as a safety net for what a hand transcription misses, not a reason to paste page CSS verbatim.
 - One clear CTA link per email.
-- Same personalization tokens as `content`/the slot fields: `{name}`, `{email}`, `{telephone}`, `{checkout}` / `{checkout:offerId}` — see [step types](step-types.md).
+- Same personalization tokens as `content`/the slot fields: `{{name}}`, `{{email}}`, `{{telephone}}`, `{checkout}` / `{checkout:offerId}` — see [step types](step-types.md).
 - Keep it light: one focused design reproducing the chosen catalog style, not a multi-section production.
 
 ## Changing an email you already created

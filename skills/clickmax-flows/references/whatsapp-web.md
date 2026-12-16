@@ -23,7 +23,7 @@ Usable number = `channel_instances_list` row with `status: 'live'` AND a connect
 
 Content, one of:
 
-- an existing message set from `message_sets_list` (`messageSetId`; the tool has no free-text field, so a new set is created on the Clickmax screen) or a poll. A message set holds up to 200 variants (each ≤ 1024 chars); each send draws one, which spreads the same message across different wordings. Variables: `{{name}}`, `{{name|fallback}}` (not the official `{name}` tokens).
+- an existing message set from `message_sets_list` (`messageSetId`; the tool has no free-text field: a new text set → `message_sets_create`; media variants, incl. audio sent as a voice note, are added on the Clickmax screen) or a poll. A message set holds up to 200 variants (each ≤ 1024 chars); each send draws one, which spreads the same message across different wordings. Variables: `{{name}}`, `{{name|fallback}}`.
 - a native poll: question (≤ 255), 2–12 options (≤ 100 each), `selectableCount` (1 = single choice). No variants, no variables.
 
 Destination:

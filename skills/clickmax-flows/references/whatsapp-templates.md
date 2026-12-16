@@ -4,7 +4,7 @@ Applies to the official WhatsApp API number only (`flows_send_whatsapp`, step `i
 
 ## Why templates, not free-form text
 
-WhatsApp only lets a business send free-form text inside the **24h customer-care window** — the 24 hours after the contact's own last inbound message. Outside it, only an approved template is delivered; official free text sent with the window closed is held (`suppressed`) and the execution still ends `finished`.
+WhatsApp only lets a business send free-form messages (text or media) inside the **24h customer-care window** — the 24 hours after the contact's own last inbound message. Outside it, only an approved template is delivered; official free text sent with the window closed is held (`suppressed`) and the execution still ends `finished`.
 
 `flows_send_whatsapp` accepts `format: 'text'` anywhere, but it only delivers where the window is plausibly open:
 

@@ -27,6 +27,11 @@ Not this skill:
 - Two ways an automation relates to a funnel. (1) EMBEDDED — the funnel's `workflow` node owns it: link/create it from the funnel side with `funnels_workflow_flow_set`, which syncs the funnel's triggers onto the flow and makes it show in the funnel canvas. This is what "an automation linked to the funnel" means — build it from the funnels skill (create the funnel workflow node BEFORE the flow, then link). (2) STANDALONE SCOPED — an ordinary flow whose trigger is narrowed by a `funnelId`/`pageId` constraint; it reacts to that funnel's events but is NOT part of the funnel graph. Never hand-set a flow's `funnelId` or hand-craft funnel triggers — the funnel workflow node's link tool does that; setting `funnelId` alone leaves an orphan (list badge shows, funnel canvas empty)
 - Step ids are server-generated; always read real ids from create output or `flows_structure_get`
 - When the user is inside the flow builder, the currently-open flow (its `flowId` + every step with full content + the edges between them) is published to screen context under `flows3.builder`; read it before asking which flow/step the user means, and target edits at that `flowId`. If `selectedStepId` is set, that is the node the user has focused on the canvas — prefer it when they say "this step/node" or open the assistant from a node without naming one. The `labels` map resolves the entity UUIDs inside step inputs (tags, lists, products) to human names — read names from there so you never echo a raw UUID back to the user
+- `flows3.builder` = the CANVAS, local state that can be ahead of the saved flow: a draft saves itself within seconds, a paused/scheduled flow only on the editor's Save button (which aborts while the canvas has errors). `editor.unsaved` = canvas edits not saved yet; `editor.issues` = the editor's own check of the canvas (`blocksSave: true` = Save aborts on it; `stepId` = canvas step). `editor.unsaved: true` OR step ids/counts ≠ `flows_structure_get` → server tools (`flows_validate`, `flows_structure_get`, `flows_graph_apply`, `flows_steps_*`) see a DIFFERENT graph than the user:
+  - "why can't I save / o que está pendente" → answer from `editor.issues`, naming each step from `flows3.builder.steps`; never report "no issues" from `flows_validate`. Issues empty but Save fails → ask the user to click Save once (it runs a few extra checks) and read screen context again
+  - never write to that flow (`flows_graph_apply`/`flows_steps_*`) nor validate the server graph as if it were the canvas: a write reloads the editor with the server graph and the unsaved canvas edits are gone. Fix = user fixes the listed issues and clicks Save; rebuild the canvas graph on the server yourself only if the user cannot save and agrees after hearing the editor will reload with your result (then reproduce EVERY canvas step and edge)
+  - NEVER tell the user to reload/refresh the page or leave the editor while `editor.unsaved` is true: it discards the unsaved edits
+  - edits already lost (canvas had steps the server lacks, then a reload/exit) → say so plainly, list what was lost from the earlier screen context, offer to rebuild it; never claim nothing was lost
 - Destructive deletes require explicit confirmation unless the user already made deletion explicit
 
 - Read [lifecycle and safety](references/lifecycle-and-safety.md) when deciding between draft edits, activation, closure, archive, or destructive delete.
@@ -44,7 +49,7 @@ Not this skill:
 2. Resolve `flowId` first. If `flows3.builder` screen context is present, use its `flowId` (the user is editing that flow); otherwise find an existing flow by name, or create one in `draft`.
 3. Check whether the flow is editable before planning step writes.
 4. Plan the whole change set (trigger → steps → wiring) and send it as ONE `flows_graph_apply` call; the next call only fixes what its result reports.
-5. Prefer `flows_structure_get` (or `flows3.builder`) as the canonical graph view before editing, deleting, or diagnosing.
+5. Prefer `flows_structure_get` (or `flows3.builder` when it matches the server — see the canvas rule above) as the canonical graph view before editing, deleting, or diagnosing.
 6. Activate only after validation passes and the user explicitly wants the flow running on real contacts.
 7. To prove a draft works, run it once for the user's own contact (`flows_test_runs_start`) instead of activating: a test is a REAL run for one contact, activation opens the flow to everyone.
 8. To investigate what happened, go list (`flows_executions_list`) → one run (`flows_executions_get`) → fix the cause → only then retry.
@@ -52,7 +57,7 @@ Not this skill:
 
 ## Execute guide
 
-- Build AND every adjustment = `mcp__plugin_clickmax_clickmax__flows_graph_apply`: one call per change set, applied atomically with the canvas's own wiring rules. Read `mcp__plugin_clickmax_clickmax__flows_structure_get` (or `flows3.builder`) first and use each step's real `outputs[].handle`. Ops run in order:
+- Build AND every adjustment = `mcp__plugin_clickmax_clickmax__flows_graph_apply`: one call per change set, applied atomically with the canvas's own wiring rules. Read `mcp__plugin_clickmax_clickmax__flows_structure_get` first (never apply while `flows3.builder` has `editor.unsaved: true`) and use each step's real `outputs[].handle`. Ops run in order:
   - `add` — new step with a `$ref` (e.g. `$welcome`) usable by later ops in the SAME call; `after: {step, handle}` inserts it on that output and the output's previous destination becomes the new step's main output (insert in the middle = one op, nothing drops); `capture: {timeoutMinutes?}` on a WhatsApp/Telegram/Instagram message makes it wait for the reply
   - `update` (input/action) | `connect` (`from` + `handle` → `to`) | `disconnect` | `remove` (`bridge` default true = predecessor reconnects to successor) | `move` | `setTriggers` (standalone flows only; same replace semantics as `flows_steps_triggers_set`)
   - `layout`: default places new steps next to their predecessor; `'organize'` re-lays out the whole flow; `'none'` keeps positions
@@ -147,4 +152,4 @@ Not this skill:
 
 ---
 
-Clickmax skill revision: `62681bdc4986`
+Clickmax skill revision: `e48e780fbee6`

@@ -79,4 +79,4 @@ research/answer → proposal + preview in the chat → connection, Page, payment
 
 ---
 
-Clickmax skill revision: `f18e7e29df09`
+Clickmax skill revision: `151e91a37662`

@@ -65,7 +65,9 @@ Reading the signals:
 - DNS instructions: `mcp__plugin_clickmax_clickmax__domains_get` → render `type | name (relativeHost) | value`. Then provider steps from [DNS providers](references/dns-providers.md). Root domain (`mystore.com`) without `www`: read the help page with `mcp__plugin_clickmax_clickmax__docs_pages_get` path `/features/domains/root-domain` ("Como fazer meu domínio abrir sem o www?") and quote its steps. Other provider UI specifics or the v3 manual record → `mcp__plugin_clickmax_clickmax__docs_search` (e.g. "conectar domínio", provider name).
 - Recheck: `mcp__plugin_clickmax_clickmax__domains_sync` after the user confirms the record exists. `checked: true` = fresh v4 state | `queued: true` = v2/v3 check queued, confirm with `domains_get` on the user's next message | `THROTTLED` = checked moments ago, wait ~1 min; `SYNC_FAILED` = retry later. `securing` with `cnamePointsToTarget: true` = wait minutes, do not ask the user to change DNS.
 - Home path `/`, pick ONE with the user:
-  - existing standalone page → `mcp__plugin_clickmax_clickmax__pages_update` `data: { domainId, path: '/' }` → `mcp__plugin_clickmax_clickmax__pages_publish` if it was never published (published pages move by themselves).
+  - existing standalone page (the domain "home page" = page with the empty URL on that domain) → `mcp__plugin_clickmax_clickmax__pages_update` `data: { domainId, path: '/' }` → `mcp__plugin_clickmax_clickmax__pages_publish` if it was never published (published pages move by themselves).
+  - home page already taken (one per domain): find it with `mcp__plugin_clickmax_clickmax__pages_list` `domainId` + `search: "https://<hostname>/"`. Swap = move the current one first to a new path built from its name (`Sobre nós` → `/sobre-nos`; add `-2`, `-3` when `pages_list` search shows it taken on the domain), THEN set the new page to `/`; the other order fails (both on `/`). Remove = only the move.
+  - Before any of these, tell the user and get a yes: the incoming page's current published address (e.g. `www.loja.com/oferta`) stops opening and links already shared with it break (no redirect is created), and the new address the outgoing home page gets.
   - funnel → new: `mcp__plugin_clickmax_clickmax__funnels_create` with `domainId` | existing: `mcp__plugin_clickmax_clickmax__funnels_update` with `domainId` (`null` = back to the project's public domain; check the current one in `mcp__plugin_clickmax_clickmax__funnels_get` `settings.domain`). Its entry page gets `path: '/'` via `pages_update`. Go live with `mcp__plugin_clickmax_clickmax__funnels_publish`: a live funnel keeps serving on the old domain (`unpublished_changes`) until republished, and its pages with their own `domainId` must match (see `clickmax-funnels`).
   - redirect → `mcp__plugin_clickmax_clickmax__domains_root_redirect_update` with `rootRedirectUrl` (`https://…`). Clear it (`null`) before putting a page on `/`.
   - Check first: `domains_get.hasRootContent` (`true` = something already answers; `rootRedirectUrl` set = it is the redirect) and, to name the page, `mcp__plugin_clickmax_clickmax__domains_usages_get` page items with `path: '/'`. After the change, `domains_get` again → `hasRootContent: true`.
@@ -99,4 +101,4 @@ Reading the signals:
 
 ---
 
-Clickmax skill revision: `f18e7e29df09`
+Clickmax skill revision: `151e91a37662`

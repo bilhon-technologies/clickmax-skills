@@ -282,7 +282,7 @@ An `<iframe>` from YouTube or Vimeo is the only plain embed that survives import
 
 ### Watch-gate (optional)
 
-Reveal or hide other elements once a timer elapses. Works on a plain YouTube/Panda/Bunny Stream iframe or on a VTurb marker:
+Reveal or hide other elements once a timer elapses. Works on a plain YouTube/Panda/Bunny Stream/Clickmax iframe or on a VTurb marker:
 
 ```html
 <iframe data-provider="youtube" id="unique-id" data-video-id="..." data-timer="00:05:00" data-cx-show="ctaId"></iframe>
@@ -290,7 +290,8 @@ Reveal or hide other elements once a timer elapses. Works on a plain YouTube/Pan
 ```
 
 - `data-cx-show` / `data-cx-hide`: comma-separated element ids to reveal/hide once the timer elapses
-- the iframe path additionally needs `data-provider="youtube|panda|bunny"` + `id` + `data-video-id` + `data-timer="HH:MM:SS"` (Bunny: `src` = `https://player.mediadelivery.net/embed/{libraryId}/{videoId}`, `data-video-id` = videoId)
+- the iframe path additionally needs `data-provider="youtube|panda|bunny|clickmax"` + `id` + `data-video-id` + `data-timer="HH:MM:SS"` (Bunny: `src` = `https://player.mediadelivery.net/embed/{libraryId}/{videoId}`, `data-video-id` = videoId)
+- Clickmax (workspace video library): `src` = `https://video.clickmax.io/{videoId}`, `data-video-id` = videoId; the published page swaps it for a signed player, plays only on the workspace's own domains; when it can't play it shows "unavailable" and releases its gated elements at once
 - the VTurb path additionally needs `data-vturb-timer="<seconds>"` on the same marker (plain seconds, e.g. `300` = 5 min); the marker stays as the player wrapper, so every attribute on it (id, class, gate) survives
 - prefer `data-cx-show`/`data-cx-hide`; the legacy `component-to-show`/`component-to-hide` still work but are kept only for pages built by hand in the editor
 

@@ -150,10 +150,17 @@ No open opportunity → the step is skipped (logged, visible in the execution tr
   - `input = { flowId, origin, data? }`
   - field is `flowId`, not `flow`
 
+- `instagram_comment_reply` (own step type, not `send_message` nor an action)
+  - `input = { replyType, publicMessages?, privateMessages? }` | `replyType`: `public` (reply under the comment) | `private` (DM to the author) | `both`
+  - `publicMessages` with `public`/`both`, `privateMessages` with `private`/`both`: optional in the schema, missing → every send fails | each = array (≥ 1) of non-empty strings, one picked at random per send, `{{...}}` tokens allowed
+  - EVERY start trigger must be an Instagram comment (`hermes.instagram.comment.received.v1` | `hermes.instagram.live.comment.received.v1`), else the save is rejected (`ig-comment`)
+  - main output only
+
 ## Connection model
 
 - No standalone edge object: connecting = setting a step output's `target`
-- `connect {from, handle, to}` replaces that output's current destination; `handle` omitted/null = main output
+- `connect {from, handle, to}` replaces that output's current destination
+- Main output = `handle` omitted or `null` (also in `after`/`disconnect`); never `""` nor `"(main)"`, which name no output
 - Read real ids and each step's `outputs[]` from `flows_structure_get`
 
 ## Output handles
@@ -162,7 +169,7 @@ Unknown handle → rejected with the step's valid outputs; `flows_structure_get`
 
 |Step|handles|
 |-|-|
-|simple (`action`, `invoke`, SMS/email/Telegram, Instagram replies, `trigger`)|main only|
+|simple (`action`, `invoke`, SMS/email/Telegram, Instagram replies incl. `instagram_comment_reply`, `trigger`)|main only|
 |`conditional`|`true`, `false`|
 |randomizer|each `input.branches[].key`|
 |switch|each branch key, `else`|

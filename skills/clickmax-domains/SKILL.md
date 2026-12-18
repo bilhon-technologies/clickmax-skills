@@ -101,4 +101,4 @@ Reading the signals:
 
 ---
 
-Clickmax skill revision: `8d82c1189546`
+Clickmax skill revision: `9afce80c0b0d`

@@ -40,7 +40,7 @@ Wire the step with `format: 'template'` + `gupshupTemplateId`. `content` in this
 
 - `buttons` = up to 3 reply buttons, label 1..20 chars; each button becomes an output handle (plus `default` = any other reply).
 - `header` (text or media) / `footer` (≤ 60 chars): a text header and the footer only exist WITH buttons; without buttons a media header turns the message into image/video/document with the text as caption.
-- `callback: true` = wait for the reply/button tap; `noReplyAfter` (hours) adds the `noReply` output; `linkClickWait` branches by link click instead (its own deadline wins over `noReplyAfter`).
+- `callback: true` = wait for the reply/button tap; `noReplyAfter` (hours) adds the `noReply` output, only with `buttons` (refused without them: the official node has no `noReply` output then); `linkClickWait` branches by link click instead (its own deadline wins over `noReplyAfter`).
 
 ## Authoring rules (validated at create — the error lists everything to fix)
 

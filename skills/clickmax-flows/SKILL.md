@@ -89,6 +89,8 @@ Not this skill:
 - Never stall the build waiting for Meta, but never activate before approval. A `pending` template can be wired into the step and the rest of the automation built; activation is refused while any template is not `approved` (`whatsappTemplateNotApproved`), and a send to it fails for good (412). Tell the user plainly: the automation stays a draft until Meta approves (hours to days), then it can be activated.
 - WhatsApp Web = `mcp__plugin_clickmax_clickmax__flows_send_whatsapp_web` (a message set or a poll, to the contact, a group or a group launch, polls, reply buttons) + the group action, number check and group-member condition. Ids: `mcp__plugin_clickmax_clickmax__message_sets_list`, `mcp__plugin_clickmax_clickmax__whatsapp_web_groups_list`, `mcp__plugin_clickmax_clickmax__group_launches_list`. Read [WhatsApp Web](references/whatsapp-web.md) first.
 - Instagram DM with buttons = `mcp__plugin_clickmax_clickmax__flows_send_instagram` with `buttons` (≤ 3, label ≤ 20 chars, text ≤ 640 chars): `type: 'reply'` = the node waits for the tap and each button becomes an output (button id; `default` = no tap) | `type: 'url'` + https `url` = opens the link, no output (branch on the click with `linkClickWait`). Read the button ids back with `mcp__plugin_clickmax_clickmax__flows_structure_get` and connect each with `mcp__plugin_clickmax_clickmax__flows_graph_apply`.
+- "Follow up who did not open/click the email" = `mcp__plugin_clickmax_clickmax__flows_send_email` `engagementWaitAfter` (hours) → outputs `engaged` / `notEngaged`, never a delay + condition. "Different path per link clicked" = `linkClickWait` on email/SMS/Telegram/WhatsApp/Instagram → `link:<id>` per link + `linkNotClicked`. `target` lands on `engaged` / `linkNotClicked`; wire the other outputs by handle with `mcp__plugin_clickmax_clickmax__flows_steps_connect`. Shapes → [step types](references/step-types.md).
+- Personalized voice call = `mcp__plugin_clickmax_clickmax__flows_send_voice` `speech` (text with tokens + voice from `mcp__plugin_clickmax_clickmax__speech_voices_list`): audio generated per contact, AI credits on every send — say so before using it; same audio for everyone = `content` URL.
 
 - Minimal build pattern: [create -> trigger -> action](references/examples.md#create-trigger-action)
 - Linear automation pattern: [trigger -> delay -> send_message](references/examples.md#trigger-delay-message)
@@ -153,4 +155,4 @@ Not this skill:
 
 ---
 
-Clickmax skill revision: `a876bbce50dd`
+Clickmax skill revision: `8d82c1189546`

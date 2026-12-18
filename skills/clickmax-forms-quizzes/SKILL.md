@@ -103,4 +103,4 @@ If a `mcp__plugin_clickmax_clickmax__forms_steps_upsert` is rejected, fix that o
 
 ---
 
-Clickmax skill revision: `b8553b155cd6`
+Clickmax skill revision: `1c4c2f3a0dbe`

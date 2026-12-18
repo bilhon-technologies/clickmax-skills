@@ -95,6 +95,7 @@ Optional, only when the user asked:
 |`theme`: `light` or `dark`|`country` (BR, PT, US, ES, MX, AR, CO, CL, PE, FR, IT, DE, GB) — language, currency, payment methods|`optionalItems`: order bumps `[{ id, label, price, currency, interval }]`, max 10, same currency and recurrence as the main price|
 |`locale`: `pt`, `en`, `es`, `fr`, `de`, `it`, …|`hideBillet`/`hidePix`/`hidePayPal`/`hideCoupon`: `true` hides it|`promotionCodes: true` — coupon field|
 ||`split`: max card installments, 1–12|`collectPhone: true` — asks the phone|
+|||`trialDays`: free trial days, 1–730, subscription price only; card still required|
 
 The `checkout` recipe accepts an external checkout as its checkout. An inactive account, one from another workspace, or a Stripe integration missing keys is rejected on import (a Pagar.me one missing keys, or a PagBank/InfinitePay/Appmax one missing its token/API Key, is accepted with a warning but does not sell) — go back to Step 0 instead of retrying.
 

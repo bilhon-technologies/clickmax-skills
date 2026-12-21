@@ -14,6 +14,7 @@ Not this skill:
 - quiz as a funnel step -> `clickmax-funnels` (quiz node with `quizFormId`; `funnels_nodes_connect_quiz` links/swaps it and sets its exit)
 
 - Read [quiz build](references/quiz-build.md) when creating a quiz from scratch or wiring branching/scoring/checkout — it has the exact step/block/condition shapes so you never guess the schema.
+- Read [triage quiz](references/triage-quiz.md) for a lead triage/qualification quiz with grades (A to E, "nota", "faixa"): grade tags, `scoring`, `qualification` per band, result per band and the automation that puts the lead in the pipeline.
 
 ## Key assumptions
 
@@ -103,4 +104,4 @@ If a `mcp__plugin_clickmax_clickmax__forms_steps_upsert` is rejected, fix that o
 
 ---
 
-Clickmax skill revision: `dc47511fb297`
+Clickmax skill revision: `8fda8b250afb`

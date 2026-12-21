@@ -11,7 +11,7 @@ Not this skill:
 
 - the brand voice itself (tone, words, samples) -> `brand_get` / `brand_save_draft`
 - a social post that is not born from a script -> `clickmax-social`
-- one video, image or carousel made now, outside the pauta -> the editor in the panel (Execute guide, "Video now" / "Image or carousel now")
+- one video, image or carousel made now, outside the pauta -> the editor in the panel (Execute guide, "Video now" / "Image or carousel now"); always standalone, never through a line
 
 ## Key assumptions
 
@@ -32,20 +32,26 @@ Not this skill:
 
 ## Thought process
 
-1. Read before writing: `mcp__plugin_clickmax_clickmax__studio_lines_list` for line ids (and the brand of each). No line yet -> create one with the user (brand, name, deliverable).
+1. Pauta/Produção only (never for "Video now"): read before writing: `mcp__plugin_clickmax_clickmax__studio_lines_list` for line ids (and the brand of each). No line yet -> create one with the user (brand, name, deliverable).
 2. Plan proposes, the person picks: `mcp__plugin_clickmax_clickmax__studio_scripts_plan` saves nothing; show the ideas, then create only the chosen ones.
 3. Approvals are the person's call: never approve copy or video on your own judgment; ask, and only then transition/approve.
 4. Prefer reversible: discard (`studio_scripts_transition` to `discarded`, `studio_ideas_update` `status: discarded`) or archive a line over deleting.
 
 ## Execute guide
 
-- Video now (no line, no script): Max: `panel_open` kind `video`, `params.pedido` = the brief (subject, format, duration, narration, captions, music, CTA; ≤ 2000 chars) -> the editor opens next to the chat and the Studio agent produces it on the person's connected instance (computer or cloud machine); no instance = the panel asks to connect. Change it: `panel_open` with `video` (from `screen`) + `pedido` = the instruction. Never say the video is done: render and export are in the editor. No `panel_open` (MCP clients) -> say the person creates it in Cx Studio.
+- Video now = every "cria/faz um vídeo" (2D, avatar, from a Raio-X, with her voice), standalone. NEVER ask for, create or use a line, script or post (`studio_lines_*`, `studio_scripts_*`, `studio_production_*`, `studio_method_narration_create`, `studio_method_avatar_render`): those are only for a planned calendar the user explicitly asks for. No `panel_open` (MCP clients) -> say the person creates it in Cx Studio.
+- Video now, prerequisites: check, and open a screen only for what is missing, one step at a time; wait for its `<studio_screen_event>`:
+  - her own voice → `mcp__plugin_clickmax_clickmax__speech_voices_list`; no cloned voice → `voices` `abrir=clonar` → `voice.created` (voiceId)
+  - Raio-X of a reference video → `xray` `drive=<Drive fileId>` or `ref=<referenceId>` → `xray.created` (referenceId)
+  - avatar → `mcp__plugin_clickmax_clickmax__studio_method_heygen_account_get`; not connected → `studioconnectors` `abrir=heygen` → `connector.connected`; then `mcp__plugin_clickmax_clickmax__studio_method_avatars_list`; none `ready` → `avatars` `abrir=treinar` → `avatar.created`
+- Video now, create: `panel_open` kind `video`:
+  - exact narration → `texto` = the text (you write it or extract it; ≤ 2000 chars) | `fala` = referenceId whose transcript is the text (long speech); + `voz` = voiceId (omit = workspace default) | `avatar` = avatarId | `raiox` = referenceId (shapes only the scenes) | `marca` = brand id. The formula collection opens and the user picks the formula and 2D template.
+  - free brief → `pedido` = subject, format, duration, narration, captions, music, CTA (≤ 2000 chars) (+ `voz`/`avatar`/`marca`).
+  - then: change it (editing style, Raio-X style, join avatar + 2D) → `panel_open` `video` with `video=<id>` (from `screen` or `video.created`) + `pedido` = the instruction to the Studio agent.
+  - The editor opens next to the chat and the Studio agent produces on the person's instance (computer or cloud machine; none = the panel asks to connect). Never say the video is done: render and export are in the editor (`video.rendered`).
 - Image or carousel now ("cria um carrossel", "criativos de Natal", a post/story, no line asked for): same `panel_open` kind `video`; `params.pedido` names the piece ("Carrossel de 6 slides 4:5", "Post", "Story") + the text of each slide + the CTA, never duration or video words, not even negated ("sem vídeo, sem narração", "no video"): they make it a video; `params.marca` = the brand id. The Studio agent makes the pages with AI images in the editor. Never answer with only a line, ideas or a script: the pauta is for a planned calendar the user asked for.
 
 - Studio screens next to the chat (Max only; `panel_open`, view kinds take `params`): `voices` `abrir=clonar|desenhar` (clone / design voice modal) | `avatars` `abrir=treinar|heygen` (train, or import from HeyGen; no HeyGen account → connectors open) | `xray` `ref=<referenceId>` opens one, `drive=<Drive fileId>` makes a Raio-X of that video (mp4/mov/webm ≤ 300 MB, 3 s–5 min) and opens it, `abrir=upload` | `studioconnectors` `abrir=heygen|elevenlabs` | `script` id = `scriptId` | `production` `linhas`, `post`. The modal opens once per `panel_open`; the user does the consent/recording, never claim it is done. What the user creates there comes back as a `<studio_screen_event>` message with the id (voiceId, avatarId, referenceId, provider, videoId, render file): use it, do not ask for it. `studio_method_*` = Cx Studio method tools (Raio-X references, narration, avatars, recordings, edit templates, scenes, pronunciation, learnings).
-- Live flow, 2D with the user's voice: `voices` `abrir=clonar` → `voice.created` (voiceId) → video in the Drive (research/download is another feature) → `xray` `drive=<fileId>` → `xray.created` (referenceId) → script from it: `studio_scripts_from_reference` {referenceId, lineId?, title?} when available, else `mcp__plugin_clickmax_clickmax__studio_method_references_list` sentences + `mcp__plugin_clickmax_clickmax__studio_scripts_create` → line voice: `mcp__plugin_clickmax_clickmax__studio_lines_update` `defaults.voice` = {source `clickmax`, voiceId} (whole `defaults`) → `mcp__plugin_clickmax_clickmax__studio_method_narration_create` → `panel_open` `video` with `roteiro=<scriptId>` (when the param exists): the user picks the 2D formula/template there.
-- Live flow, avatar: HeyGen first: `studioconnectors` `abrir=heygen` (OAuth; check with `studio_method_heygen_account_get` when available) → `avatars` `abrir=treinar` → `avatar.created` → narration → `mcp__plugin_clickmax_clickmax__studio_method_avatar_render` → `mcp__plugin_clickmax_clickmax__studio_method_avatar_get` until ready. "Avatar falando o vídeo do Thiago" = script from his Raio-X → narration → avatar.
-- Live flow, edit: `studio_method_recordings_from_avatar` (when available) → `mcp__plugin_clickmax_clickmax__studio_method_edit_templates_list` + `mcp__plugin_clickmax_clickmax__studio_method_recordings_direct` with `direction.modelo`, or `mcp__plugin_clickmax_clickmax__studio_method_recordings_copy_reference` (Raio-X rhythm); keep a style with `studio_method_edit_templates_save` (when available); final avatar + 2D = `panel_open` `video` with `avatar=<avatarId>` and `raiox=<referenceId>` (when the params exist).
 
 - Monthly pauta: `mcp__plugin_clickmax_clickmax__studio_scripts_plan` (`studioProjectId`, `count`, `mix` of kinds, `from`/`to`, `notes`, `usePerformance`) -> show title, kind, date and `why` -> `mcp__plugin_clickmax_clickmax__studio_scripts_create_bulk` with the picked ones, each with its `idea`.
 - Capture an idea: `mcp__plugin_clickmax_clickmax__studio_ideas_create`. Triage the inbox: `mcp__plugin_clickmax_clickmax__studio_ideas_suggest` -> read `suggestedProjectId` / `suggestedDiscard` -> confirm -> `mcp__plugin_clickmax_clickmax__studio_ideas_promote` (line, date, kind per idea) or discard.
@@ -79,4 +85,4 @@ Not this skill:
 
 ---
 
-Clickmax skill revision: `0e2f972f7807`
+Clickmax skill revision: `395bd2949edf`

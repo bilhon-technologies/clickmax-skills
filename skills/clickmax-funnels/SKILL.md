@@ -164,4 +164,4 @@ Common flows:
 
 ---
 
-Clickmax skill revision: `730a572a7f95`
+Clickmax skill revision: `6d82dbd9353d`

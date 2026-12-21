@@ -128,4 +128,4 @@ Run in the SAME Code Mode script, same window + filters:
 
 ---
 
-Clickmax skill revision: `395bd2949edf`
+Clickmax skill revision: `098837299833`

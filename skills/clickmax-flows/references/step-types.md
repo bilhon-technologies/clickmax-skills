@@ -79,6 +79,7 @@
 
   Team:
   - `emailTeammate` -> `{ userId, subject, body }` — SYSTEM e-mail (Clickmax layout and sender) to a workspace member, not to the lead: no credits, no unsubscribe check, nothing in the contact's conversation. `userId` = `id` from `workspace_members_list`; not an active member → no-op. `subject` 1..200, `body` 1..5000, PLAIN text (no HTML; line breaks kept), both with variables; resolving empty → no-op.
+  - `sendAppPush` -> `{ appId, title, body, path? }` — push from a Max Maker mobile app (Carteirinha) to the contact's phone. `appId` = a mobile app of the workspace; reaches only devices where a buyer linked to the contact logged in to that app; none, or the app off/suspended → no-op. Title goes out as "<app name>: <title>". `title` 1..80, `body` 1..500, both with variables; `path` = app page opened on tap (`/agenda`).
 
 ### Which opportunity an opportunity action uses
 

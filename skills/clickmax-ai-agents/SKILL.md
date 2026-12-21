@@ -39,6 +39,7 @@ Not this skill:
 - Edit persona: `mcp__plugin_clickmax_clickmax__ai_agents_get` → change the text the user asked → `mcp__plugin_clickmax_clickmax__ai_agents_update({ persona })`. Escalation is replaced whole: send every rule to keep (reuse existing `id`s).
 - Audience/abilities/follow-up/hours: `mcp__plugin_clickmax_clickmax__ai_agents_deployments_update`; `null` clears pipeline, stage, calendar, team or follow-up.
 - Stop now: `mcp__plugin_clickmax_clickmax__ai_agents_pause` (everywhere) or `mcp__plugin_clickmax_clickmax__ai_agents_deployments_pause` (one deployment). No confirmation needed.
+- Delete = `mcp__plugin_clickmax_clickmax__ai_agents_delete` | irreversible: stops every deployment + removes its knowledge from the provider | name the agent and get approval first; just stopping it → pause instead.
 - Routine task ("todo dia às 9h, veja quem sumiu e retome"): `mcp__plugin_clickmax_clickmax__ai_agents_deployments_list` → `mcp__plugin_clickmax_clickmax__ai_agents_routine_tasks_create({ deploymentId, title, instruction, scope, action, weekdays, minute, maxContacts })`. Pick `act` only when the user asks the agent to message contacts; listing/summarizing = `notify`; unsure = `suggest`. Check with `mcp__plugin_clickmax_clickmax__ai_agents_routine_tasks_list`; `mcp__plugin_clickmax_clickmax__ai_agents_routine_tasks_run` runs it now (once a day).
 
 ## Report
@@ -63,4 +64,4 @@ Not this skill:
 
 ---
 
-Clickmax skill revision: `b2f04a024aed`
+Clickmax skill revision: `0e2f972f7807`

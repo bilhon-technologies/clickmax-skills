@@ -42,7 +42,7 @@ Not this skill:
 - Video now = every "cria/faz um vídeo" (2D, avatar, from a Raio-X, with her voice), standalone. NEVER ask for, create or use a line, script or post (`studio_lines_*`, `studio_scripts_*`, `studio_production_*`, `studio_method_narration_create`, `studio_method_avatar_render`): those are only for a planned calendar the user explicitly asks for. No `panel_open` (MCP clients) -> say the person creates it in Cx Studio.
 - Video now, prerequisites: check, and open a screen only for what is missing, one step at a time; wait for its `<studio_screen_event>`:
   - her own voice → `mcp__plugin_clickmax_clickmax__speech_voices_list`; no cloned voice → `voices` `abrir=clonar` → `voice.created` (voiceId)
-  - Raio-X of a reference video → `xray` `drive=<Drive fileId>` or `ref=<referenceId>` → `xray.created` (referenceId). Instagram post/reel not in the Drive: get it yourself, never ask how or for the file: its `video_url` (stored result, else external tools post fetch) → `mcp__plugin_clickmax_clickmax__drive_videos_import` `{ url, name: "reel-<post code>" }` → `fileId`; other sites: the user uploads it
+  - Raio-X of a reference video → `xray` `drive=<Drive fileId>` or `ref=<referenceId>` → `xray.created` (referenceId). Instagram post/reel not in the Drive: get it yourself, never ask how or for the file: not read yet → `external.fetchVideo` with `raioX: true` (post + download, one approval) → `video.fileId`; already in a stored result → its `video_url` → `mcp__plugin_clickmax_clickmax__drive_videos_import` `{ url, name: "reel-<post code>" }` → `fileId`; other sites: the user uploads it
   - avatar → `mcp__plugin_clickmax_clickmax__studio_method_heygen_account_get`; not connected → `studioconnectors` `abrir=heygen` → `connector.connected`; then `mcp__plugin_clickmax_clickmax__studio_method_avatars_list`; none `ready` → `avatars` `abrir=treinar` → `avatar.created`
 - Video now, create: `panel_open` kind `video`:
   - exact narration → `texto` = the text (you write it or extract it; ≤ 2000 chars) | `fala` = referenceId whose transcript is the text (long speech); + `voz` = voiceId (omit = workspace default) | `avatar` = avatarId | `raiox` = referenceId (shapes only the scenes) | `marca` = brand id. The formula collection opens and the user picks the formula and 2D template.
@@ -86,4 +86,4 @@ Not this skill:
 
 ---
 
-Clickmax skill revision: `544904ff18a9`
+Clickmax skill revision: `42a3fe63acf3`

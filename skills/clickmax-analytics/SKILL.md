@@ -19,7 +19,7 @@ Use this skill for business/KPI questions answered by specific analytics cuts ov
 
 - these are workspace-scoped read-only cuts; do not ask for workspace/owner ids.
 - date filters are `startDate` / `endDate` (ISO date strings); backend clamps start to two-years-ago and end to today/tomorrow, so out-of-range dates are silently trimmed.
-- date filters are instants: cut days at the seller's local midnight with the offset written out (Brazil: `startDate = 2026-11-13T00:00:00-03:00`, `endDate = 2026-11-27T23:59:59.999-03:00`), the same window in every tool of the answer (`transactionPeriod` / `from` / `to` included). A bare date or `Z` midnight ends the last day at 21:00 Brasília and drops its evening sales.
+- date filters are instants: cut days at the seller's local midnight with the offset written out (Brazil: `startDate = 2026-11-13T00:00:00-03:00`, `endDate = 2026-11-27T23:59:59.999-03:00`), the same window in every tool of the answer (field names differ per tool → `## Sales overview bundle`). A bare date or `Z` midnight ends the last day at 21:00 Brasília and drops its evening sales.
 - comparison tools (`analytics_sales_metrics`, `analytics_leads_metrics`, `analytics_messages_metrics`) take a current window plus a `previousStartDate` / `previousEndDate` window; set both windows explicitly for honest growth reads.
 - `projectSlugs`, `funnelIds`, `pageIds` are optional array filters; empty means whole workspace.
 - percentage fields are 0..1 fractions (multiply by 100 for display); sales money fields (revenue, totals, ticket, recoverable value) are integer cents: divide by 100 before writing R$ (`2900` = R$ 29,00).
@@ -45,7 +45,7 @@ Run in the SAME Code Mode script, same window + filters:
 |`mcp__plugin_clickmax_clickmax__recovery_recoverable_revenue`|total a recuperar (deduplicated buckets: failed, canceled, refunded, pixPending, boletoPending, cartAbandonment)|
 |`mcp__plugin_clickmax_clickmax__transactions_failure_breakdown`|failures by stable `code` + value|
 
-- Map `from`/`to` (failure breakdown) and `transactionPeriod` (recovery) to the same `startDate`/`endDate` window.
+- Same window, different fields: `analytics_*` = `startDate`/`endDate` | failure breakdown = `from`/`to` | recovery, `dashboard_my_sales*`, `insights_*` = `transactionPeriod: { from, to }`. A field from another tool is refused.
 - Translate failure `code` → label + next action via the `clickmax-failure-diagnosis` map (`activate_skill` it); never print raw gateway reasons or raw `code`.
 - Headline "a recuperar" = recovery total (deduplicated). Failure-breakdown `count`/`value` are per ATTEMPT (same buyer retrying counts N times) → label them "tentativas", never "pessoas", never sum them into the recoverable headline.
 - NEVER page `dashboard_my_sales` rows to hand-count failures or buyers for this answer.
@@ -128,4 +128,4 @@ Run in the SAME Code Mode script, same window + filters:
 
 ---
 
-Clickmax skill revision: `8d101e9d020d`
+Clickmax skill revision: `669c52c34973`

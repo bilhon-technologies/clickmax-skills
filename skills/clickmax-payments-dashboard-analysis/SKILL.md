@@ -33,9 +33,9 @@ Not this skill:
 
 - For "how many sales did I make" / seller-scoped counts (matches the visual dashboard), use `mcp__plugin_clickmax_clickmax__dashboard_my_sales_aggregations` (`totalNumberOfSalesPaid/Failed/Canceled/Refunded`, `totalSales`). It takes the same filter body minus pagination and sorting.
 - For wallet balance (available, pending), use `mcp__plugin_clickmax_clickmax__wallet_statement`; sales KPIs do not carry balance.
-- Keep filter shape explicit: date ranges, status/project/product/client filters, pagination (`page` / `perPage`), and sorting (`column` / `order`) materially change dashboard rows.
+- Keep filter shape explicit, every filter at the root (no `filters` wrapper) and the period as `transactionPeriod: { from, to }` (omitted = the whole history): date ranges, status/project/product/client filters, pagination (`page` / `perPage`), and sorting (`column` / `order`) materially change dashboard rows.
 - For sales rows, use `mcp__plugin_clickmax_clickmax__dashboard_my_sales`, especially when the question depends on `productIds`, `transactionStatus`, or an explicit `transactionPeriod` window. When you are scanning rows (cohorts, per-buyer joins, exports), pass `includeAggregations: false`.
-- For "how much do I have to recover" (aggregated recoverable revenue across every loss/pending cohort), use `mcp__plugin_clickmax_clickmax__recovery_recoverable_revenue` with an optional period and product/offer/project scope. It reconciles with the recovery totals shown on the my-sales screen. Do not page `mcp__plugin_clickmax_clickmax__dashboard_my_sales` with non-paid statuses just to re-sum what this aggregate already returns.
+- For "how much do I have to recover" (aggregated recoverable revenue across every loss/pending cohort), use `mcp__plugin_clickmax_clickmax__recovery_recoverable_revenue` with an optional `transactionPeriod: { from, to }` (omitted = last 30 days) and product/offer/project scope. It reconciles with the recovery totals shown on the my-sales screen. Do not page `mcp__plugin_clickmax_clickmax__dashboard_my_sales` with non-paid statuses just to re-sum what this aggregate already returns.
 - For listing recent abandoned carts (the concrete people, offer, and stage `personal_data`/`payment_data`), use `mcp__plugin_clickmax_clickmax__lead_activities_list` filtered to the `cart.abandonment.v1` event. Take the cart value from the offer's current price.
 - For external-sales trend reading, use `mcp__plugin_clickmax_clickmax__dashboard_external_sales_chart` with explicit `from`, `to`, and period granularity such as `daily`.
 - For external-sales row analysis, use `mcp__plugin_clickmax_clickmax__dashboard_external_sales`; keep those conclusions separate from native dashboard KPIs unless the user explicitly wants a combined comparison.
@@ -67,4 +67,4 @@ Not this skill:
 
 ---
 
-Clickmax skill revision: `8d101e9d020d`
+Clickmax skill revision: `669c52c34973`

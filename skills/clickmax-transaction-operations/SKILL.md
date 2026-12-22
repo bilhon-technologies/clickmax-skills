@@ -30,7 +30,7 @@ Not this skill:
 
 ## Execute guide
 
-- Use `mcp__plugin_clickmax_clickmax__transactions_list` to list transactions by cohort. Pass pagination plus the exact filters the user asked for, such as `transactionStatus`, `productIds`, and `transactionPeriod.from/to`.
+- `mcp__plugin_clickmax_clickmax__transactions_list` takes no input and returns every transaction. To list by cohort, use `mcp__plugin_clickmax_clickmax__dashboard_my_sales` with pagination, `includeAggregations: false` and the exact filters the user asked for, such as `transactionStatus`, `productIds`, and `transactionPeriod: { from, to }`.
 - For a paid-sales slice, prefer `transactionStatus = ['paid']` and restrict the date window explicitly.
 - Use `mcp__plugin_clickmax_clickmax__transactions_get` when the user starts from a transaction id and needs the transaction record itself.
 - Inspect one sale with `mcp__plugin_clickmax_clickmax__sales_get_details`, then add `mcp__plugin_clickmax_clickmax__sales_get_buyer` for buyer identity/context and `mcp__plugin_clickmax_clickmax__sales_get_utms` for attribution context.
@@ -57,4 +57,4 @@ Not this skill:
 
 ---
 
-Clickmax skill revision: `8d101e9d020d`
+Clickmax skill revision: `669c52c34973`

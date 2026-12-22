@@ -19,7 +19,7 @@ Not this skill:
 - `assignedAttendantId` accepts an attendant id or the sentinel `unassigned`; in `support_tickets_set_assignee`, `attendantId: null` unassigns.
 - Metrics durations are in SECONDS; stage and SLA policy targets are in MINUTES. `null` average/median/p90 means no sample, never 0.
 - `support_tickets_set_tags` replaces the whole tag set.
-- Conversation threads show only as ids on the ticket; there is no tool to read their messages.
+- Conversation threads show only as ids on the ticket; read their messages with `clickmax-conversations`.
 
 ## Thought process
 
@@ -53,4 +53,4 @@ Not this skill:
 
 ---
 
-Clickmax skill revision: `669c52c34973`
+Clickmax skill revision: `544904ff18a9`

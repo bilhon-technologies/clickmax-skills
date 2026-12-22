@@ -81,4 +81,4 @@ Rule of thumb for "object or field?": object when the thing has its OWN identity
 
 ---
 
-Clickmax skill revision: `179bff71916c`
+Clickmax skill revision: `8d101e9d020d`

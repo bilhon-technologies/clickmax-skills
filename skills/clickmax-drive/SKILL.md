@@ -51,8 +51,9 @@ Not this skill:
 - Organize: `mcp__plugin_clickmax_clickmax__drive_files_update` / `mcp__plugin_clickmax_clickmax__drive_folders_update` with `name` and/or `folderId` / `parentId` (`null` = root, omitted = unchanged).
 - Share one item: resolve `userId` -> `mcp__plugin_clickmax_clickmax__drive_shares_create` with exactly one of `folderId` / `fileId` and the role. Check the result with `mcp__plugin_clickmax_clickmax__drive_items_access`. Revoke with `mcp__plugin_clickmax_clickmax__drive_shares_revoke` (`shareId`; only entries with `inherited = false`). Inherited access is changed in the space (`mcp__plugin_clickmax_clickmax__drive_spaces_members_update` / `mcp__plugin_clickmax_clickmax__drive_spaces_members_remove`) or in the parent share.
 - Give a person a whole space: `mcp__plugin_clickmax_clickmax__drive_spaces_members_add` (space owner only). Re-adding updates the role.
+- Trash: Max: `drive_trash_bulk_move` with every item in one call (1 to 50, one approval); report `failed`. MCP clients: `mcp__plugin_clickmax_clickmax__drive_trash_move`, one item per call. Max: trash, purge and empty pause on a card with the items, the consequence and `approvalReason` -> that card is the confirmation. Rejected -> stop, do not insist.
 - Restore: `mcp__plugin_clickmax_clickmax__drive_trash_list` -> `mcp__plugin_clickmax_clickmax__drive_trash_restore` with `kind` + `id` of the ROOT row. If `restoredToRoot` is true, tell the user the original folder was gone. Something deleted inside a folder is restored by restoring the folder.
-- Free space: `mcp__plugin_clickmax_clickmax__drive_storage_usage` -> `mcp__plugin_clickmax_clickmax__drive_trash_list` -> show what goes (name, size, deleted by/when) -> confirmation -> `mcp__plugin_clickmax_clickmax__drive_trash_purge` per item, or `mcp__plugin_clickmax_clickmax__drive_trash_empty` only when the user wants everything they can delete gone. Trashing alone frees nothing.
+- Free space: `mcp__plugin_clickmax_clickmax__drive_storage_usage` -> `mcp__plugin_clickmax_clickmax__drive_trash_list` -> show what goes (name, size, deleted by/when) -> confirmation (Max: the card) -> `mcp__plugin_clickmax_clickmax__drive_trash_purge` per item, or `mcp__plugin_clickmax_clickmax__drive_trash_empty` only when the user wants everything they can delete gone. Trashing alone frees nothing.
 - Link for the user to open a file: `mcp__plugin_clickmax_clickmax__drive_files_download_url` (300 s, credential-like: hand it only to the requester, never store it). It is not a way to share with others.
 - Google Drive: `mcp__plugin_clickmax_clickmax__drive_spaces_google_capabilities` (own connection) or `mcp__plugin_clickmax_clickmax__drive_spaces_google_connections` (all) -> only a `canWrite` connection and only an EMPTY team space (even trashed items count) -> `mcp__plugin_clickmax_clickmax__drive_spaces_connect_google`. One-way; connecting/reconnecting the Google account itself happens in the web app.
 - "What does Ana have in the Drive?": resolve her `userId` -> `mcp__plugin_clickmax_clickmax__drive_people_get` (role, totals, team spaces in common, 4 newest files); for the full list, `mcp__plugin_clickmax_clickmax__drive_search` with `ownerId`.
@@ -71,7 +72,7 @@ Not this skill:
 ## Warnings
 
 - Sharing exposes data to another person: confirm item + person + role first.
-- Purge / empty trash / delete space / connect Google are irreversible; never chain them onto a search result without an explicit user confirmation naming the items.
+- Purge / empty trash / delete space / connect Google are irreversible; never chain them onto a search result without an explicit user confirmation naming the items (Max: the approval card).
 - Seat cap: a role granted to a viewer/guest/finance_only/attendant seat still behaves as reader; do not promise write access.
 - 404 on an item can mean "no access", not only "does not exist".
 - Upload = `drive_files_upload_begin` -> `PUT` bytes to the signed URL (same `Content-Type`, no auth header; `multipart` mode: `drive_files_upload_sign_part` per part) -> `drive_files_upload_complete`; abandoned uploads -> `drive_files_upload_cancel`. Bytes never pass through the tools.
@@ -88,4 +89,4 @@ Not this skill:
 
 ---
 
-Clickmax skill revision: `179bff71916c`
+Clickmax skill revision: `8d101e9d020d`

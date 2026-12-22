@@ -20,7 +20,7 @@ Not this skill:
 
 ## Key assumptions
 
-- note = Drive file. Same `fileId`, same folders, same access, same trash as any file. Only text operations are `drive_notes_*`; move/rename = `mcp__plugin_clickmax_clickmax__drive_files_update`, delete = `mcp__plugin_clickmax_clickmax__drive_trash_move` (restorable for 30 days with `mcp__plugin_clickmax_clickmax__drive_trash_restore`), share with one person = `mcp__plugin_clickmax_clickmax__drive_shares_create`, comment = `mcp__plugin_clickmax_clickmax__drive_comments_add`
+- note = Drive file. Same `fileId`, same folders, same access, same trash as any file. Only text operations are `drive_notes_*`; move/rename = `mcp__plugin_clickmax_clickmax__drive_files_update`, delete = `mcp__plugin_clickmax_clickmax__drive_trash_move` (Max: `drive_trash_bulk_move`; restorable for 30 days with `mcp__plugin_clickmax_clickmax__drive_trash_restore`), share with one person = `mcp__plugin_clickmax_clickmax__drive_shares_create`, comment = `mcp__plugin_clickmax_clickmax__drive_comments_add`
 - access = role in the Drive SPACE where the note lives (reader reads; editor/owner write) or a direct share of the file/folder. No access -> the note is absent from lists and searches
 - space = area + audience (Comercial, Pós-venda, Marketing…). Choosing the space IS choosing who can read the note
 - `path` = folders from the root of the space + file name ending in `.md`; case-insensitive, max 8 levels, no `..`, no part starting with `.`. Missing folders are created with the note
@@ -125,4 +125,4 @@ Decision note template:
 
 ---
 
-Clickmax skill revision: `179bff71916c`
+Clickmax skill revision: `8d101e9d020d`

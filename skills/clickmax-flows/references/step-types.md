@@ -42,6 +42,15 @@
   - `debug` -> `{}`
   - `findOpportunity` -> `{ pipelineId }` — **LEGACY: never create it** (absent from `flows_actions_catalog`). Old steps still run and pin the contact's open card of that pipeline; new flows do not need it, opportunity actions resolve the card on their own (next section).
 
+  Support ticket actions (account with the support tickets feature). All but create pick the ticket created/used earlier in the run, else the contact's newest unresolved one (`reopenSupportTicket`: newest resolved); none → step skipped with a reason, execution continues. Stage ids: `support_tickets_stages_list`.
+  - `createSupportTicket` -> `{ subject, description, intent: 'question' | 'suggestion', priority: 'none' | 'urgent' | 'high' | 'medium' | 'low', supportStageId?, attendantId?, tagIds?, reuseOpen? }` | requester = the execution's contact | `subject`/`description` accept variables | no `supportStageId` = the stage the workspace entry rules pick | `reuseOpen` default `true` (uses the contact's open ticket). Output: `ticketNumber`, `ticketUrl`, `ticketSubject`.
+  - `moveSupportTicket` -> `{ supportStageId }` — same rules as a team escalation, including the stage owner's acceptance.
+  - `assignSupportTicket` -> `{ target: 'attendant' | 'queue', attendantId? }`.
+  - `classifySupportTicket` -> `{ intent?, priority? }` — at least one.
+  - `tagSupportTicket` -> `{ addTagIds?, removeTagIds? }` (≤ 20 each); other tags stay.
+  - `resolveSupportTicket` -> `{ closeReason? }` — some stages require it.
+  - `reopenSupportTicket` -> `{}`
+
   Opportunity actions — all resolve the card as in [which opportunity](#which-opportunity-an-opportunity-action-uses); no open opportunity → step skipped, execution continues. Ids: pipelines `pipelines_list`, stages `stages_list`, attendants `attendants_list`.
   - `setOpportunityField` -> `{ customFieldId, value, writeMode? }` | `customFieldId` = an OPPORTUNITY custom field (`custom_fields_list` with `entityType: 'opportunities'`; a contact field is a no-op) | `value` 1..2000, text with variables/data expressions | `writeMode`: `always` (default) | `ifEmpty`. Coerced to the field type like `updateContactField` (what does not fit is discarded); a value that resolves empty clears nothing.
   - `setOpportunityResponsible` -> `{ attendantId }` — changes the card's responsible WITHOUT moving it. The attendant must belong to the workspace AND to the card's pipeline, else no-op.
@@ -112,7 +121,8 @@ No open opportunity → the step is skipped (logged, visible in the execution tr
 - `conditional`
   - `input = { mode: 'AND'|'OR', statements: [...] }`
   - branch by `handle: 'true' | 'false'`
-  - Each statement is `{ type: <kind>, ...that kind's own fields }`. **Call `flows_conditionals_catalog` first** — it is the only place each `type` and its field list is documented, and an invented `type` cannot be evaluated by the engine. The kinds: `tagApplied`, `belongsToList`, `businessHours`, `contactId`, `email`, `httpStatus`, `leadFilter`, `matchLeadAttribute`, `matchReply`, `matchStateVariable`, `messageText`, `name`, `pageVisited`, `phone`, `whatsappWindow` (official WhatsApp only), `instagramWindow`, `instagramFollows`, `whatsappWebGroupMember`, `linkClicked`, `dataExpression`.
+  - Each statement is `{ type: <kind>, ...that kind's own fields }`. **Call `flows_conditionals_catalog` first** — it is the only place each `type` and its field list is documented, and an invented `type` cannot be evaluated by the engine. The kinds: `tagApplied`, `belongsToList`, `businessHours`, `contactId`, `email`, `httpStatus`, `leadFilter`, `matchLeadAttribute`, `matchReply`, `matchStateVariable`, `messageText`, `name`, `pageVisited`, `phone`, `whatsappWindow` (official WhatsApp only), `instagramWindow`, `instagramFollows`, `whatsappWebGroupMember`, `linkClicked`, `dataExpression`, `supportTicket`.
+  - `supportTicket` -> `{ field, operator, status?, priority?, intent?, supportStageId?, attendantId?, tagId? }` | `field`: `open` (has an unresolved ticket) | `status` | `stage` | `priority` | `intent` | `assignee` (no `attendantId` = in the queue) | `tag`; send only the value key of that field | `operator`: `is` | `is-not`.
   - `whatsappWebGroupMember` -> `{ operator, group, numberStrategy?, channelInstanceId? }` | `operator`: `member` | `notMember` (is the contact in the group NOW) | `group`: `{ source: 'trigger' }` (the group that started the flow; needs a group trigger) | `{ groupJid }` (a group from `whatsapp_web_groups_list`) | `{ source: 'launch', launchId }` (any group of a launch, `group_launches_list`; number ignored) | `numberStrategy`: `context` (default, number from the WhatsApp Web trigger) | `fixed` (`channelInstanceId` REQUIRED).
   - `dataExpression` -> `{ left, operator, right? }` | `left`/`right` = text with data expressions (below) | operators `equals`|`notEquals`|`contains`|`notContains`|`startsWith`|`endsWith` (case-insensitive text; numbers compare as numbers) · `gt`|`gte`|`lt`|`lte` (numeric; non-number → false) · `isEmpty`|`isNotEmpty` (no `right`). No regex operator.
   - Example: `{ type: 'tagApplied', tagId: '<uuid>', operator: 'is' }` (`is` | `is-not`).

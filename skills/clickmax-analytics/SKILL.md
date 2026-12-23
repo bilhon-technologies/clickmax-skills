@@ -112,7 +112,8 @@ Run in the SAME Code Mode script, same window + filters:
 - Do not present `previousPeriodGrowth` or a negative trend as "money lost"; it is a period-over-period delta.
 - Do not merge `totalExternalSales` into native-sales conclusions without labeling it; external is imported-platform revenue.
 - Comparison tools need both windows; a missing previous window makes growth meaningless.
-- Do not invent refund, chargeback, or abandoned-cart totals — take them only from `recovery_recoverable_revenue`.
+- Refund / cancellation totals ("quanto saiu em reembolso", "quantas canceladas") = `mcp__plugin_clickmax_clickmax__dashboard_my_sales_aggregations` (`totalSalesRefunded` + `totalNumberOfSalesRefunded`, `totalValueCanceled` + `totalNumberOfSalesCanceled`); chargebacks = `mcp__plugin_clickmax_clickmax__dashboard_my_sales` with `transactionStatus: ["chargedBack", "dispute"]`, every page, the ones in `dispute` (still open) told apart. The period cuts by the date of the SALE, not of the refund: say so.
+- NEVER answer those from `recovery_recoverable_revenue`, not even when it already ran: its `refunded` / `canceled` buckets leave out suspected fraud, buyers who paid later and repeated attempts, and it has no chargeback. `0` there = nothing to win back, not "no refunds". Abandoned-cart totals come only from it.
 - Backend clamps dates to the last two years; flag it if the user asked for older data.
 - Do not explain a number mismatch by claiming a sales tool mixes statuses (pending, refused, abandoned): every sales tool here is paid-only. Mismatches come from the window (timezone cut of the last day), coupon discount, or order-bump items counted as sales; re-read with the my-sales tools instead of guessing.
 - Never compare a campaign open rate (`broadcasts_list`, over sent) with a `messages_metrics` open rate (over reached, campaigns + automations) as if they were the same number: different denominators and scopes.
@@ -128,4 +129,4 @@ Run in the SAME Code Mode script, same window + filters:
 
 ---
 
-Clickmax skill revision: `dec1846c5070`
+Clickmax skill revision: `1f29f54de016`

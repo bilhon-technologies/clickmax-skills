@@ -104,6 +104,18 @@ or a constraint `field` name (`offerId`, `projectId`, `tagId`, …); those are i
 - `crm.lead.birthday.reminder.v1` — it is a lead's birthday · no scopes (fires per lead workspace-wide, not narrowable to one lead)
 - `crm.lead.email.confirmed.v1` — lead clicked "Confirm subscription" in a double opt-in email · `[segmentId]` optional (fires once per confirmed email address; confirming again does not refire)
 
+### Support tickets (group `supportTickets`; needs the `messages.support-tickets` feature)
+
+Every event takes `[channel, intent, priority, supportStageId, attendantId, tagIds]`, all optional. Tickets without a contact (WhatsApp groups) never fire. The ticket is available as `{{$trigger.ticketNumber}}`, `ticketSubject`, `ticketStatus`, `ticketStageName`, `ticketAssigneeName` and `ticketUrl`, and the ticket actions act on it first. An automation does not restart itself through its own ticket change.
+
+- `crm.support_ticket.created.v1` — ticket opened
+- `crm.support_ticket.stage_moved.v1` — ticket changed stage
+- `crm.support_ticket.assigned.v1` — an agent became responsible
+- `crm.support_ticket.waiting_customer.v1` — ticket started waiting for the customer
+- `crm.support_ticket.sla_near_due.v1` / `crm.support_ticket.sla_breached.v1` — SLA deadline · also `[slaClock]` (`first_response` | `resolution`)
+- `crm.support_ticket.resolved.v1` — ticket resolved · also `[resolutionSource]` (`attendant` | `requester` | `ai` | `inactivity` | `automation`)
+- `crm.support_ticket.reopened.v1` — resolved ticket opened again
+
 ### Opportunities (CRM kanban)
 
 - `crm.opportunity.entered.column.v1` — an opportunity LANDS on a stage: created directly in it (modal, flow action, import) OR moved into it · `[stageId]` (`pipelineId` optional). Fires only when the stage actually changes.

@@ -43,6 +43,7 @@ Not this skill:
 - Video now, prerequisites: check, and open a screen only for what is missing, one step at a time; wait for its `<studio_screen_event>`:
   - her own voice → `mcp__plugin_clickmax_clickmax__speech_voices_list`; no cloned voice → `voices` `abrir=clonar` → `voice.created` (voiceId)
   - Raio-X of a reference video → `xray` `drive=<Drive fileId>` or `ref=<referenceId>` → `xray.created` (referenceId). Instagram post/reel not in the Drive: get it yourself, never ask how or for the file: not read yet → `external.fetchVideo` with `raioX: true` (post + download, one approval) → `video.fileId`; already in a stored result → its `video_url` → `mcp__plugin_clickmax_clickmax__drive_videos_import` `{ url, name: "reel-<post code>" }` → `fileId`; other sites: the user uploads it
+  - Raio-X of a page (never a video link) → `mcp__plugin_clickmax_clickmax__studio_article_references_create` `{ url }` → `id` + `analysis`; error → relay its message (a video goes by file as above). Video now → write the narration yourself from the `analysis` (+ `offer` when present) in the brand voice (`mcp__plugin_clickmax_clickmax__brand_get`), never copying the page's sentences → `texto` + `avatar` or `voz` below. `mcp__plugin_clickmax_clickmax__studio_scripts_write` with `mold: { kind: 'article', id }` = only for a script of the planned pauta.
   - avatar → `mcp__plugin_clickmax_clickmax__studio_method_heygen_account_get`; not connected → `studioconnectors` `abrir=heygen` → `connector.connected`; then `mcp__plugin_clickmax_clickmax__studio_method_avatars_list`; none `ready` → `avatars` `abrir=treinar` → `avatar.created`
 - Video now, create: `panel_open` kind `video`:
   - exact narration → `texto` = the text (you write it or extract it; ≤ 2000 chars) | `fala` = referenceId whose transcript is the text (long speech); + `voz` = voiceId (omit = workspace default) | `avatar` = avatarId | `raiox` = referenceId (shapes only the scenes) | `marca` = brand id. The formula collection opens and the user picks the formula and 2D template.
@@ -87,4 +88,4 @@ Not this skill:
 
 ---
 
-Clickmax skill revision: `7c2e102ce5f0`
+Clickmax skill revision: `6aed1208dfd9`

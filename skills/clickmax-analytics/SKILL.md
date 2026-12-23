@@ -22,7 +22,7 @@ Use this skill for business/KPI questions answered by specific analytics cuts ov
 - date filters are instants: cut days at the seller's local midnight with the offset written out (Brazil: `startDate = 2026-11-13T00:00:00-03:00`, `endDate = 2026-11-27T23:59:59.999-03:00`), the same window in every tool of the answer (field names differ per tool → `## Sales overview bundle`). A bare date or `Z` midnight ends the last day at 21:00 Brasília and drops its evening sales.
 - comparison tools (`analytics_sales_metrics`, `analytics_leads_metrics`, `analytics_messages_metrics`) take a current window plus a `previousStartDate` / `previousEndDate` window; set both windows explicitly for honest growth reads.
 - `projectSlugs`, `funnelIds`, `pageIds` are optional array filters; empty means whole workspace.
-- percentage fields are 0..1 fractions (multiply by 100 for display); sales money fields (revenue, totals, ticket, recoverable value) are integer cents: divide by 100 before writing R$ (`2900` = R$ 29,00).
+- percentage fields are 0..1 fractions (multiply by 100 for display); sales money fields (revenue, totals, ticket, recoverable value) are integer cents: divide by 100 before writing R$ in text (`2900` = R$ 29,00).
 - revenue splits: `analytics_total_sales` returns `totalInSales` (internal/native), `totalExternalSales` (imported platforms, with `externalBreakdown` per platform), and `totalRevenue` (sum). State which one you mean.
 - there is no direct "lost/refused revenue" cut in this skill; `previousPeriodGrowth` (in `analytics_sales_metrics`) can be negative but means decline vs the prior window, not lost money.
 - `analytics_top_products` `limit` defaults 5 (max 100); `analytics_sales_pages` `limit` defaults 5 (max 20).
@@ -128,4 +128,4 @@ Run in the SAME Code Mode script, same window + filters:
 
 ---
 
-Clickmax skill revision: `42a3fe63acf3`
+Clickmax skill revision: `24445cab046b`

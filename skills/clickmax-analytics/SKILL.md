@@ -112,7 +112,7 @@ Run in the SAME Code Mode script, same window + filters:
 - Do not present `previousPeriodGrowth` or a negative trend as "money lost"; it is a period-over-period delta.
 - Do not merge `totalExternalSales` into native-sales conclusions without labeling it; external is imported-platform revenue.
 - Comparison tools need both windows; a missing previous window makes growth meaningless.
-- Refund, cancellation and chargeback totals ("quanto saiu em reembolso", "quantas canceladas", "quanto perdi com chargeback") → follow the description of `mcp__plugin_clickmax_clickmax__dashboard_my_sales_aggregations` (which field or rows, open disputes apart, month and year).
+- Refund, cancellation and chargeback totals ("quanto saiu em reembolso", "quantas canceladas", "quanto perdi com chargeback") → call `mcp__plugin_clickmax_clickmax__dashboard_sales_losses` and send its `reply` as the whole answer, copied exactly, no figure of your own; only when you do not have that tool, follow the description of `mcp__plugin_clickmax_clickmax__dashboard_my_sales_aggregations`.
 - NEVER answer those from `recovery_recoverable_revenue`, not even when it already ran: its `refunded` / `canceled` buckets leave out suspected fraud, buyers who paid later and repeated attempts, and it has no chargeback. `0` there = nothing to win back, not "no refunds". Abandoned-cart totals come only from it.
 - Backend clamps dates to the last two years; flag it if the user asked for older data.
 - Do not explain a number mismatch by claiming a sales tool mixes statuses (pending, refused, abandoned): every sales tool here is paid-only. Mismatches come from the window (timezone cut of the last day), coupon discount, or order-bump items counted as sales; re-read with the my-sales tools instead of guessing.
@@ -129,4 +129,4 @@ Run in the SAME Code Mode script, same window + filters:
 
 ---
 
-Clickmax skill revision: `7bd89cb51c62`
+Clickmax skill revision: `3e18b294d47d`

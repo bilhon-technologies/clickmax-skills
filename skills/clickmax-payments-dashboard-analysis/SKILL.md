@@ -32,7 +32,7 @@ Not this skill:
 ## Execute guide
 
 - For "how many sales did I make" / seller-scoped counts (matches the visual dashboard), use `mcp__plugin_clickmax_clickmax__dashboard_my_sales_aggregations` (`totalNumberOfSalesPaid/Failed/Canceled/Refunded`, `totalSales`). It takes the same filter body minus pagination and sorting.
-- For refund, cancellation and chargeback totals ("quanto saiu em reembolso", "quantas canceladas", "quanto perdi com chargeback"), follow the description of `mcp__plugin_clickmax_clickmax__dashboard_my_sales_aggregations` (which field or rows, open disputes apart, month and year); never the `mcp__plugin_clickmax_clickmax__recovery_recoverable_revenue` buckets, which leave part of them out.
+- For refund, cancellation and chargeback totals ("quanto saiu em reembolso", "quantas canceladas", "quanto perdi com chargeback"), call `mcp__plugin_clickmax_clickmax__dashboard_sales_losses` and send its `reply` as the whole answer, copied exactly, no figure of your own; only when you do not have that tool, follow the description of `mcp__plugin_clickmax_clickmax__dashboard_my_sales_aggregations`; never the `mcp__plugin_clickmax_clickmax__recovery_recoverable_revenue` buckets, which leave part of them out.
 - For wallet balance (available, pending), use `mcp__plugin_clickmax_clickmax__wallet_statement`; sales KPIs do not carry balance.
 - Keep filter shape explicit, every filter at the root (no `filters` wrapper) and the period as `transactionPeriod: { from, to }` (omitted = the whole history): date ranges, status/project/product/client filters, pagination (`page` / `perPage`), and sorting (`column` / `order`) materially change dashboard rows.
 - For sales rows, use `mcp__plugin_clickmax_clickmax__dashboard_my_sales`, especially when the question depends on `productIds`, `transactionStatus`, or an explicit `transactionPeriod` window. When you are scanning rows (cohorts, per-buyer joins, exports), pass `includeAggregations: false`.
@@ -68,4 +68,4 @@ Not this skill:
 
 ---
 
-Clickmax skill revision: `7bd89cb51c62`
+Clickmax skill revision: `3e18b294d47d`

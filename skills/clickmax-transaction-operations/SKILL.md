@@ -9,6 +9,7 @@ Use this skill for seller-side transaction and sale operations: inspect a transa
 
 Not this skill:
 
+- how much was refunded, canceled or charged back in a period -> `clickmax-payments-dashboard-analysis`
 - recurring subscriptions -> `clickmax-seller-subscriptions`
 - SaaS workspace billing/plans/cards -> payment billing skills
 
@@ -57,4 +58,4 @@ Not this skill:
 
 ---
 
-Clickmax skill revision: `83026dc9a41a`
+Clickmax skill revision: `b3e1865188bf`

@@ -142,4 +142,4 @@ A dashboard is a saved artifact. If the user just wants a number once, answer wi
 
 ---
 
-Clickmax skill revision: `83026dc9a41a`
+Clickmax skill revision: `b3e1865188bf`

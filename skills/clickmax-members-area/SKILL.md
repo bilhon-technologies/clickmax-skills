@@ -44,7 +44,7 @@ Steps (do the whole chain in one continuous flow; ids come from earlier results)
 4. **Module (módulo)** → `modules_create` with `contentId` = the course id.
 5. **Lesson (aula)** → `lessons_create` with `moduleId` = the module id. For a YouTube/video lesson set `type: "video"` and `url` = the video URL (`^https?://.+$`).
 6. **Student (aluno)** → `member_users_create` (one, by email+name) or `member_users_bulk_create` (many). Assign portal/classroom inline when the body supports it, or enroll in step 7.
-7. **Enroll + login link** → `portal_members_add` (`memberUserId` in body, `portalId` in path) to put the student in the portal, then `member_users_send_access_link` (`memberUserId` + `portalId`) to email the login URL.
+7. **Enroll + login link** → `portal_members_add` (`memberUserId` in body, `portalId` in path) to put the student in the portal, then `member_users_send_access_link` (`memberUserId` + `portalId`) to email the login URL. Skip both when `member_users_create` took the portal in `portals`: it enrolls and e-mails the link itself.
 8. **Sell it as delivery (turma como entrega)** → for each product that should grant this classroom, resolve the product's main `offerId` (via `clickmax-products`/`clickmax-offers`) and call `offers_add_membership_delivery` (`offerId` + `portalId` + `classroomId`). Buyers of that offer then get classroom access. Runs any time after the portal + classroom exist.
 
 ## Key assumptions
@@ -75,7 +75,7 @@ Use the tools in dependency order — later ids come from earlier results.
 - **Login link**: `mcp__plugin_clickmax_clickmax__member_users_send_access_link` with `memberUserId` + `portalId` to email the portal login URL. Do this after enrollment so the link lands on a portal the student can actually enter.
 - **Verify**: read back with `mcp__plugin_clickmax_clickmax__content_get` / `mcp__plugin_clickmax_clickmax__lessons_list` (`moduleId`) / `mcp__plugin_clickmax_clickmax__portals_get` to confirm the tree before reporting done.
 
-Common flow (super-prompt "portal completo"): `portals_check_subdomain` → `portals_create` → `content_create` → `modules_create` → `lessons_create` (video, with `url`) → `classrooms_create` (with the new `contentsIds`) → `member_users_create` → `portal_members_add` → `member_users_send_access_link`.
+Common flow (super-prompt "portal completo"): `portals_check_subdomain` → `portals_create` → `content_create` → `modules_create` → `lessons_create` (video, with `url`) → `classrooms_create` (with the new `contentsIds`) → `member_users_create` (with `portals`: enrolls and e-mails the login link).
 
 ## Report
 
@@ -108,4 +108,4 @@ Common flow (super-prompt "portal completo"): `portals_check_subdomain` → `por
 
 ---
 
-Clickmax skill revision: `24445cab046b`
+Clickmax skill revision: `dec1846c5070`

@@ -28,8 +28,8 @@ Not this skill:
 ## Execute guide
 
 - When the user starts from a CRM lead, resolve the member first with `mcp__plugin_clickmax_clickmax__member_users_get_by_lead`, passing the lead id. Then inspect progress with `mcp__plugin_clickmax_clickmax__member_users_get_progress`, passing the member-user id. If the request is about release windows or expiration, inspect access times with `mcp__plugin_clickmax_clickmax__member_users_get_access_times`, scoped to the relevant classroom ids.
-- Create a new member with `mcp__plugin_clickmax_clickmax__member_users_create`, passing identity fields plus the initial classrooms and portals when the enrollment should exist immediately. After creation, send the access link with `mcp__plugin_clickmax_clickmax__member_users_send_access_link`, using the new member-user id and the target portal id.
-- After creating or reassigning a member, offer the access-link email path when the user wants the student invited immediately.
+- Create a new member with `mcp__plugin_clickmax_clickmax__member_users_create`, passing identity fields plus the initial classrooms and portals when the enrollment should exist immediately. Creating with `portals` already e-mails the access link, so do not send it again; `sendAccessEmail: false` creates without the e-mail. Several members → one `mcp__plugin_clickmax_clickmax__member_users_bulk_create`. `mcp__plugin_clickmax_clickmax__member_users_send_access_link` (many → `_bulk_send_access_link`) is for resending.
+- After adding an existing member to a portal, offer the access-link email when the user wants them invited: that path sends none.
 - For bulk classroom changes, use `mcp__plugin_clickmax_clickmax__member_users_bulk_update_classrooms`, passing the member-user ids, the intended action, and the classroom ids. Use `mcp__plugin_clickmax_clickmax__member_users_bulk_update_portals` when the request is about portal access instead of classroom membership.
 - For one-off classroom membership changes, prefer `mcp__plugin_clickmax_clickmax__member_users_add_to_classroom` or `mcp__plugin_clickmax_clickmax__member_users_remove_from_classroom` instead of a bulk tool.
 - Adjust access duration with `mcp__plugin_clickmax_clickmax__member_users_extend_access` only after confirming the exact `(classroom, content)` pair and the requested unit/window. Use `mcp__plugin_clickmax_clickmax__member_users_reset_access` when the user wants to restart access tracking for that scoped item instead of extending the current window.
@@ -58,4 +58,4 @@ Not this skill:
 
 ---
 
-Clickmax skill revision: `24445cab046b`
+Clickmax skill revision: `dec1846c5070`

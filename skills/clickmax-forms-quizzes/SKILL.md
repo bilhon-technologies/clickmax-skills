@@ -20,7 +20,7 @@ Not this skill:
 
 - Form/quiz content is persisted as one schema document; full replacement overwrites the current schema.
 - Step-level tools exist to avoid re-emitting the whole schema for small edits.
-- `expectedUpdatedAt` protects against silently overwriting concurrent edits; use it when replacing schema or editing a stale form.
+- `expectedUpdatedAt` protects against silently overwriting concurrent edits: always send it when replacing the schema, and when editing a stale form.
 - `theme` and `settings` are part of the working schema; preserve them unless the user asks to change them.
 - Quiz branching, score accumulation, and qualification outcomes must remain coherent after every edit.
 - Publish state is controlled by `active`; deleting is not the same as pausing collection.
@@ -38,7 +38,7 @@ Not this skill:
 - Use `mcp__plugin_clickmax_clickmax__forms_get` before edits; keep the returned step ids, schema shape, theme/settings, and update timestamp in mind.
 - Use `mcp__plugin_clickmax_clickmax__forms_steps_upsert` for a single new/changed step; this is the default safe path for incremental quiz editing.
 - Use `mcp__plugin_clickmax_clickmax__forms_steps_delete` only when removing that step is explicit, then check whether any branching target pointed to it.
-- Use `mcp__plugin_clickmax_clickmax__forms_replace_schema` only when the desired result is a complete replacement; send the full schema and protect stale writes with the known update timestamp when available.
+- Use `mcp__plugin_clickmax_clickmax__forms_replace_schema` only when the desired result is a complete replacement; send the full schema and, as `expectedUpdatedAt`, the `updatedAt` read with it. Conflict → read again and reapply only your change.
 - Use `mcp__plugin_clickmax_clickmax__forms_update` for metadata/status changes, including publishing or pausing through active state.
 - Use `mcp__plugin_clickmax_clickmax__forms_submissions_list` for response rows and `mcp__plugin_clickmax_clickmax__forms_analytics` for performance summaries.
 
@@ -104,4 +104,4 @@ If a `mcp__plugin_clickmax_clickmax__forms_steps_upsert` is rejected, fix that o
 
 ---
 
-Clickmax skill revision: `dda73887549a`
+Clickmax skill revision: `522f6c18a5d8`

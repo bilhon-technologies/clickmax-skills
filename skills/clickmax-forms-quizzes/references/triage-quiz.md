@@ -19,7 +19,7 @@ Draft first: per question, single-choice options with integer points; per grade 
 |one result per grade, created before the router|`text` (title + copy) + `button` `url` → booking `publicUrl`, or `offer` for the entry offer, or nothing|
 |router, `index` right after capture|5 `loading` blocks, each `displayRule.when` = `$score gte <min>` AND `$score lte <max>`, `goto` = that grade's result step|
 
-5. `mcp__plugin_clickmax_clickmax__forms_get` again, then `mcp__plugin_clickmax_clickmax__forms_replace_schema` with the whole document plus:
+5. `mcp__plugin_clickmax_clickmax__forms_get` again, then `mcp__plugin_clickmax_clickmax__forms_replace_schema` with its `updatedAt` as `expectedUpdatedAt` and the whole document plus:
    - `scoring`: `{ mode: 'points', grades: [{ label: 'A', min }, … { label: 'E', min }] }`; add `mapping` only when the grade should also land on a contact custom field.
    - `qualification`: per grade `{ when: [{ field: '$score', op: 'gte', value: min }, { field: '$score', op: 'lte', value: max }], applyTagIds: [<grade tag id>] }`.
    - consent asked → `settings.showLgpd: true`, `settings.lgpdRequired: true`, `settings.lgpdText`.

@@ -21,7 +21,7 @@ schema and re-try on rejection.
      list for that step, not the whole quiz). `name`/`next` optional.
    - the server merges into the freshest saved quiz, so untouched steps are never dropped.
    - pass `expectedUpdatedAt` (from step 2) for lost-update protection.
-4. Wholesale theme/settings/qualification edits → `mcp__plugin_clickmax_clickmax__forms_replace_schema` (entire document).
+4. Wholesale theme/settings/qualification edits → `mcp__plugin_clickmax_clickmax__forms_replace_schema` (entire document + `expectedUpdatedAt`).
    Prefer step-upsert for structure; use replace ONLY for global fields.
 5. Publish with `mcp__plugin_clickmax_clickmax__forms_update` `{ status: 'active' }`. `paused` takes it offline.
    `mcp__plugin_clickmax_clickmax__forms_update` CANNOT touch `schema`, so it can never clobber quiz content.

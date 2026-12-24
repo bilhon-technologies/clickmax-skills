@@ -30,7 +30,11 @@ Not this skill:
 - a `.md` file uploaded through the Drive screen is a plain file, not a note: no content search, `mcp__plugin_clickmax_clickmax__drive_notes_read` answers 404
 - every write keeps a version with its `reason` (recent ones only); saves by the same person from the screen within 10 min, without `reason`, merge into one
 - `drive://<fileId>` in a note = image (`![name](drive://…)`) or attachment (`[name](drive://…)`) the user put in, stored in the note's folder -> keep these links untouched when rewriting; read with `mcp__plugin_clickmax_clickmax__drive_files_get` / `mcp__plugin_clickmax_clickmax__drive_files_download_url`
-- `entities` links a note to what it is about: `type` = the resource key the audit log uses (`flows`, `funnels`, `pipelines`, `forms`, `playbooks`, `broadcasts`, `message-templates`, `pages`, `products`, `ai-agents`, `segments`, `tags`, `channels`, `integrations`...) or `projects`; `id` = the entity id returned by the tool that listed or changed it
+- cite a note or an entity INSIDE the text = markdown link `[<name as shown on screen>](clickmax://<type>/<id>)`; `<type>` = `note` (id = its `fileId`) | `project` | `funnel` | `page` | `form` | `quiz` | `flow` | `broadcast` | `message-template` | `pipeline` | `stage` | `opportunity` | `lead` | `company` | `segment` | `tag` | `playbook` | `ai-agent` | `product` | `offer` | `schedule` | `webchat` | `webinar` | `blog-post` | `custom-object` (format + type table: `libs/constants/src/note-refs.ts`)
+  - the server reads these links on every write and keeps the note's links in sync -> a cited entity needs NO entry in `entities`; removing the link from the text removes the link
+  - "which notes cite this note" = `mcp__plugin_clickmax_clickmax__drive_notes_search` with `entityType: 'notes'` + `entityId` = that note's `fileId`
+  - never `[[name]]` or a bare path for another note: it shows as raw text. Keep existing `clickmax://` links untouched when rewriting; a link inside a code span/block is an example, not a link
+- `entities` links a note to what it is about: `type` = the resource key the audit log uses (`flows`, `funnels`, `pipelines`, `forms`, `playbooks`, `broadcasts`, `message-templates`, `pages`, `products`, `ai-agents`, `segments`, `tags`, `channels`, `integrations`...), `projects` or `notes`; `id` = the entity id returned by the tool that listed or changed it. Use it only for what the text does not cite with a `clickmax://` link
 - search = words in title/body (any word, accent-insensitive, prefix match) and/or exact entity link. It does not understand meaning: try the entity link first, then 2-3 distinctive words. `mcp__plugin_clickmax_clickmax__drive_search` matches file names only
 - `hiddenMatches` > 0 (entity search) = a decision about that entity is recorded in a space the user cannot open
 - authorship (person + channel + time) is recorded automatically -> do not repeat it in the body
@@ -66,7 +70,7 @@ Decision note template:
 
 - Data: AAAA-MM-DD
 - Quem pediu: <nome>
-- Substitui: <caminho da nota anterior, se houver>
+- Substitui: <[título da nota anterior](clickmax://note/<fileId>), se houver>
 
 ## O que mudou
 
@@ -89,10 +93,10 @@ Decision note template:
 
 - Before a change: `mcp__plugin_clickmax_clickmax__drive_notes_search` with `entityId` (+ `entityType`) of the target. Nothing found and `hiddenMatches` = 0 -> one more search with the target's name in `q`. Read hits with `mcp__plugin_clickmax_clickmax__drive_notes_read`.
 - First note in a workspace: `mcp__plugin_clickmax_clickmax__drive_notes_list` for existing notes and `mcp__plugin_clickmax_clickmax__drive_spaces_list` for the spaces and the user's role (`myRole`) in each. Space with no notes yet -> create its `README.md` with the layout above before the first decision note, so the next writer follows it.
-- After a change: `mcp__plugin_clickmax_clickmax__drive_notes_create` with `spaceId`, `path`, `content` from the template, `entities` = every entity changed (+ its project as `projects` when it has one) and `reason`. 409 -> same decision already recorded? edit it; different decision on the same day? change the slug.
+- After a change: `mcp__plugin_clickmax_clickmax__drive_notes_create` with `spaceId`, `path`, `content` from the template with every entity changed cited as a `clickmax://` link, `entities` = what the text does not cite (its project as `projects` when it has one) and `reason`. 409 -> same decision already recorded? edit it; different decision on the same day? change the slug.
 - Add a line to an index or log note: `mcp__plugin_clickmax_clickmax__drive_notes_edit` without `oldText` (append). Fix a passage: same operation with a unique `oldText`.
 - Rewrite: read -> `mcp__plugin_clickmax_clickmax__drive_notes_replace` with `expectedVersion`. 409 -> read again, reapply on the new content.
-- "How this works" notes describe the current state and ARE edited in place when the thing changes; link the decision note that caused the edit.
+- "How this works" notes describe the current state and ARE edited in place when the thing changes; link the decision note that caused the edit (`clickmax://note/<fileId>`).
 - Wrong overwrite: `mcp__plugin_clickmax_clickmax__drive_notes_versions_list` -> `mcp__plugin_clickmax_clickmax__drive_notes_versions_get` -> `mcp__plugin_clickmax_clickmax__drive_notes_replace` with the old content and the CURRENT version.
 - Someone outside the space needs one note: `mcp__plugin_clickmax_clickmax__drive_shares_create` on its `fileId` (confirm person + role first).
 - "Document what changed" (backfill): `mcp__plugin_clickmax_clickmax__workspace_audit_list` filtered by period (and person/resources when given), with changes only -> page to the end -> group rows per entity -> for each, `mcp__plugin_clickmax_clickmax__drive_notes_search` by `entityId`; skip the ones already covered -> show the user the uncovered list and ask for the reasons -> one note per decision. The audit row gives who/when/what changed and the `resource` + `entityId` to link; it never gives the why. Needs permission to read the audit log (account owner and admins by default).
@@ -125,4 +129,4 @@ Decision note template:
 
 ---
 
-Clickmax skill revision: `3e18b294d47d`
+Clickmax skill revision: `36e937bad1f0`

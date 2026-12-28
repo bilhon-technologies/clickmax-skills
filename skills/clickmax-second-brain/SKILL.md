@@ -129,4 +129,4 @@ Decision note template:
 
 ---
 
-Clickmax skill revision: `d847fb69909e`
+Clickmax skill revision: `78544d93e9cb`

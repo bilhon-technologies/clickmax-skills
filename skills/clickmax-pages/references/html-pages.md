@@ -1,8 +1,8 @@
 # HTML pages (`editorVersion: html`)
 
-An HTML page is created from an approved page design artboard or by an HTML import, and stores one document (`html` body + `css` + `embeds` + `js` + `head`/`footer`) instead of editor blocks. `mcp__plugin_clickmax_clickmax__pages_get` → `editorVersion` says which kind the page is; decide the edit path from it, never from memory.
+Every new page is an HTML page: authored import, page design, template copy, clone or plain checkout. It stores one document (`html` body + `css` + `embeds` + `js` + `head`/`footer`) instead of the editor blocks of older `v3` pages. `mcp__plugin_clickmax_clickmax__pages_get` → `editorVersion` says which kind the page is; decide the edit path from it, never from memory.
 
-An HTML page is edited in the new page editor ("Edit" in Clickmax), in the design artboard it came from ("Edit in the design", then `mcp__plugin_clickmax_clickmax__pages_apply_design`), or with the tools below. A v3 page becomes html only when the user asks to move it to the new editor: `mcp__plugin_clickmax_clickmax__pages_convert_to_html` with `dryRun: true`, tell the `warnings`, then without `dryRun` after they confirm (same id, URL and funnel; the live page changes on the next publish). html never goes back to v3.
+An HTML page is edited in the new page editor ("Edit" in Clickmax), in the design artboard it came from ("Edit in the design", then `mcp__plugin_clickmax_clickmax__pages_apply_design`), or with the tools below. An existing v3 page becomes html only when the user asks to move it to the new editor: `mcp__plugin_clickmax_clickmax__pages_convert_to_html` with `dryRun: true`, tell the `warnings`, then without `dryRun` after they confirm (same id, URL and funnel; the live page changes on the next publish). html never goes back to v3.
 
 ## Which tool
 
@@ -16,7 +16,7 @@ An HTML page is edited in the new page editor ("Edit" in Clickmax), in the desig
 |Address the comments people pinned in the page editor|`mcp__plugin_clickmax_clickmax__pages_comments_list` → `mcp__plugin_clickmax_clickmax__pages_source_patch` per comment → `mcp__plugin_clickmax_clickmax__pages_comments_answer`|
 |New look from a design artboard on an existing html page|`mcp__plugin_clickmax_clickmax__pages_apply_design_check` → `mcp__plugin_clickmax_clickmax__pages_apply_design` → [page design](page-design.md)|
 
-New pages: with HTML pages on for the workspace, `mcp__plugin_clickmax_clickmax__pages_import_html_draft` with `placement` creates an `html` page by itself, and a blank `mcp__plugin_clickmax_clickmax__pages_create` (no `templateId`) does too, so a later import with its `pageId` stays `html`; the authoring pipeline does not change.
+Copying a v3 page or template (`mcp__plugin_clickmax_clickmax__pages_create` with `templateId`, `mcp__plugin_clickmax_clickmax__pages_clone`) converts the copy to html; the source stays v3. `PAGE_CONVERSION_BUSY` → retry once after a minute; `PAGE_CONVERSION_TIMEOUT` | `PAGE_CONVERSION_FAILED` | `PAGE_CONTENT_NOT_CONVERTIBLE` → never retry: another source, or author the page. Nothing was created.
 
 ## Edit loop
 

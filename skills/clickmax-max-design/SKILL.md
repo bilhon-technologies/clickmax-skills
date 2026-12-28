@@ -11,7 +11,7 @@ Not this skill:
 
 - a page that already lives on another host → `clickmax-external-pages`
 - a Clickmax App served by the user's own server (own OAuth install, own bridge code) → `clickmax-apps-external`
-- a page in the classic Clickmax page builder → `clickmax-pages`
+- a page of the Clickmax page editor (one page, no code project) → `clickmax-pages`
 - reading or summing the data an app keeps (records, totals) → `clickmax-custom-objects`
 - linking the site's routes into a funnel → `clickmax-funnels`
 
@@ -89,4 +89,4 @@ Not this skill:
 
 ---
 
-Clickmax skill revision: `aff184becdc0`
+Clickmax skill revision: `bc7f6ee943db`

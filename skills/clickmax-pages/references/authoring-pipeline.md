@@ -1,5 +1,17 @@
 # Authoring pipeline
 
+## Which path for a new page
+
+|The user wants|Path|
+|-|-|
+|A page with content (sales, capture, thank-you, upsell…), checkout with its own design included|The pipeline below → `mcp__plugin_clickmax_clickmax__pages_import_html_draft` with `placement`|
+|Options to compare first|[Page design](page-design.md)|
+|A plain checkout|`mcp__plugin_clickmax_clickmax__pages_create` `type: "checkout"` + `offerId` ([checkout without a design](#templates-clones-and-the-plain-checkout))|
+|A Clickmax template, asked for by name or as "template/modelo pronto"|`mcp__plugin_clickmax_clickmax__pages_templates_list` → `mcp__plugin_clickmax_clickmax__pages_create` with `templateId`|
+|A copy of a page that exists|`mcp__plugin_clickmax_clickmax__pages_clone`|
+
+Every path ends in a page of the page editor (`editorVersion: html`).
+
 ## The only path that produces a page with real content
 
 `content discovery → recipe → HTML base / explicit design → manifest → context → adapt HTML → validate → draft import → visual review → (separate) publish`
@@ -64,10 +76,11 @@ Page types: `advertorial` · `capture` · `quiz` · `presell` · `sales` · `che
 
 The first eight are fixed by rewriting the HTML. The last two are fixed by changing the recipe or the target — rewriting the same HTML will fail again.
 
-## Templates and clones
+## Templates, clones and the plain checkout
 
-- `mcp__plugin_clickmax_clickmax__pages_templates_list` → a Clickmax-designed starting point. Filter by type; only use one whose `canUse` is true.
-- `mcp__plugin_clickmax_clickmax__pages_create` with `templateId` copies that template into a new page. With `type: "checkout"` + a checkout template + `offerId`, the offer is bound into the checkout block automatically — no manual editing.
+- Plain checkout: `mcp__plugin_clickmax_clickmax__pages_create` with `type: "checkout"` + `offerId`, no `templateId` → born with the checkout block bound to the offer. No `offerId` → the block is there and charges nothing until `mcp__plugin_clickmax_clickmax__checkouts_set`. Checkout with copy and design → the `checkout` recipe of this pipeline.
+- `mcp__plugin_clickmax_clickmax__pages_templates_list` → a Clickmax-designed starting point, when the user asks for one. Filter by type; only use one whose `canUse` is true.
+- `mcp__plugin_clickmax_clickmax__pages_create` with `templateId` copies that template into a new page; with `offerId`, the offer is bound into its checkout block automatically — no manual editing.
 - `mcp__plugin_clickmax_clickmax__pages_clone` duplicates an existing page, content included. Use it for A/B variants of a page that already works.
 - Duplicated variants that carry the same copy should be kept out of search indexing until they diverge — two URLs with identical text compete with each other.
 

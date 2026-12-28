@@ -6,7 +6,8 @@
   - use embedded triggers
   - create/edit triggers with `funnels_nodes_create` / `funnels_nodes_triggers_update`
   - connect with `funnels_triggers_connect`
-  - EXTERNAL page (hosted outside Clickmax): the node carries `config.externalUrl` (+ `pageId` of an editor3 external page); the deploy 302-redirects to that URL and the user must install the Browser SDK script. Build it by composing `pages_create_external` -> `funnels_nodes_create` (type `page`) -> `funnels_nodes_connect_page` (connecting an external page auto-sets `node.config.externalUrl`) -> `pages_get_external_script` (install snippets). Never use `pages_create` for an external URL (makes an empty internal page).
+  - starts with NO page: author it or create the plain checkout, then link with `funnels_nodes_connect_page` → [pages and checkout](pages-and-checkout.md#ways-to-fill-a-page-node)
+  - EXTERNAL page (hosted outside Clickmax): the node carries `config.externalUrl` (+ `pageId` of the registered external page); the deploy 302-redirects to that URL and the user must install the Browser SDK script. Build it by composing `pages_create_external` -> `funnels_nodes_create` (type `page`) -> `funnels_nodes_connect_page` (connecting an external page auto-sets `node.config.externalUrl`) -> `pages_get_external_script` (install snippets). Never use `pages_create` for an external URL (makes an empty internal page).
 
 - `ab_test`
   - routes by variants

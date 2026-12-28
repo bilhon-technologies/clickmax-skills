@@ -240,7 +240,7 @@ The `offer` block needs a REAL `checkoutUrl`/`offerId`. On a fresh account those
 Before wiring `offer`, one of:
 
 - **Create the target first**: use `clickmax-products` / `clickmax-offers` / `clickmax-funnels` to make
-  the product+offer and a checkout page (`pages_create`), then read that page's public URL and use it
+  the product+offer and a checkout page (`pages_create` with `type: "checkout"` + `offerId`, no template needed), then read that page's public URL and use it
   as `checkoutUrl`.
 - **Ask the user** which existing checkout/offer to point at (offer id or checkout URL).
 - **Or defer the CTA**: if the user only wants to QUALIFY (no checkout ready), build the quiz with a

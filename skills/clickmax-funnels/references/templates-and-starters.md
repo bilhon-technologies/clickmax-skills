@@ -38,5 +38,5 @@ Build manually when:
 
 These are different things:
 
-- `funnels_sequences_create` templates (above) scaffold the GRAPH — the nodes and their trigger connections. They do NOT create page content; the page nodes start empty.
-- Clickmax PAGE templates (`pages_templates_list`) are ready-made page designs (including checkout pages). Use them to give a node real content. To create a page with a checkout bound to an offer, see [pages and checkout](pages-and-checkout.md).
+- `funnels_sequences_create` templates (above) scaffold the GRAPH — the nodes and their trigger connections. They create NO page; the page nodes start empty and each one gets its page linked.
+- Clickmax PAGE templates (`pages_templates_list`) are ready-made page designs. Use one only when the user asks for a template; the copy opens in the page editor like any new page. Default content of a node = authored page, and a checkout needs no template: [pages and checkout](pages-and-checkout.md#ways-to-fill-a-page-node).

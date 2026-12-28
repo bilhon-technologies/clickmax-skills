@@ -84,7 +84,7 @@ If a `mcp__plugin_clickmax_clickmax__forms_steps_upsert` is rejected, fix that o
 ## Warnings
 
 - Do not reconstruct the whole quiz schema blind and retry on rejection. Build on the seed: `forms_create` (no schema) → `forms_get` → incremental `forms_steps_upsert`. Guessing the step/block shape is what makes the call reject and loop — read [quiz build](references/quiz-build.md) for the exact shapes and fix the single failing payload instead.
-- Do not reference a checkout/offer that does not exist. The `offer` block's `checkoutUrl`/`offerId` must be real: create the product+offer+checkout page first (`clickmax-products`/`clickmax-offers`/`clickmax-funnels` → `pages_create` → use the page URL) OR ask the user which checkout to use OR build the quiz with a results+capture step and leave the CTA pending. Always TERMINATE with a wired offer, a question, or a documented pending CTA — never loop trying to point at a nonexistent checkout.
+- Do not reference a checkout/offer that does not exist. The `offer` block's `checkoutUrl`/`offerId` must be real: create the product+offer+checkout page first (`clickmax-products`/`clickmax-offers` → `pages_create` `type: "checkout"` + `offerId`, no template needed → use the page URL) OR ask the user which checkout to use OR build the quiz with a results+capture step and leave the CTA pending. Always TERMINATE with a wired offer, a question, or a documented pending CTA — never loop trying to point at a nonexistent checkout.
 - Branching + per-answer checkout uses `option.score`/`option.goto` + `button goto` + `loading.displayRule` over `$score`, plus an `offer` block in the result step — there is no magic "checkout node".
 - Do not use full schema replacement for a small question edit unless the user explicitly wants a rebuild.
 - Do not drop existing theme/settings during schema replacement.
@@ -104,4 +104,4 @@ If a `mcp__plugin_clickmax_clickmax__forms_steps_upsert` is rejected, fix that o
 
 ---
 
-Clickmax skill revision: `aff184becdc0`
+Clickmax skill revision: `bc7f6ee943db`

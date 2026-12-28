@@ -5,11 +5,11 @@ description: Use when the user wants to connect an external page/site to Clickma
 
 ## When this applies
 
-Use this skill for external pages: a page hosted outside the Clickmax builder that needs Clickmax tracking, capture/forms, or script installation guidance.
+Use this skill for external pages: a page hosted outside Clickmax that needs Clickmax tracking, capture/forms, or script installation guidance.
 
 DOES NOT APPLY to the routes of a Max Maker site: publishing the site injects the Clickmax script and registers each route as a page AUTOMATICALLY, so never call `pages_create_external` for them; linking them to a funnel follows `clickmax-funnels`.
 
-CLASSIFICATION RULE (external vs builder): a page is EXTERNAL whenever it already lives at a URL on a domain the user has NOT connected in Clickmax (Framer, Webflow, their own site, any third-party host). Register it with `pages_create_external` (real URL) — NEVER `pages_create`. Creating a builder page for a URL you did not build yields an empty Clickmax-hosted page and breaks the capture-script setup (the app opens the visual editor instead of the script/redirect flow). If you have the live URL and still call `pages_create`, pass it as `sourceUrl`: the server rejects non-Clickmax hosts and tells you to switch to `pages_create_external`.
+CLASSIFICATION RULE (external vs hosted on Clickmax): a page is EXTERNAL whenever it already lives at a URL on a domain the user has NOT connected in Clickmax (Framer, Webflow, their own site, any third-party host). Register it with `pages_create_external` (real URL) — NEVER `pages_create`. Creating a Clickmax page for a URL you did not build yields a hosted page without its content and breaks the capture-script setup (the app opens the page editor instead of the script/redirect flow). If you have the live URL and still call `pages_create`, pass it as `sourceUrl`: the server rejects non-Clickmax hosts and tells you to switch to `pages_create_external`.
 
 An external page has THREE setup steps the user does in their own HTML. Only step 1 is tool-generated (it embeds a minified per-page loader); steps 2 and 3 are STATIC snippets kept in this skill's references. Page metadata (`projectSlug`, `path`, `externalUrl`) comes from `pages_get`.
 
@@ -23,13 +23,13 @@ Surface each in a copyable code block with its doc link. Steps 2 and 3 only work
 
 Not this skill:
 
-- designing/editing builder page content -> use the visual builder workflow
+- creating or editing a page hosted on Clickmax -> `clickmax-pages`
 - funnel graph routing -> `clickmax-funnels`
 - a booking agenda on the external site ("código da agenda", embed, booking link) -> `clickmax-scheduling`; it needs no page record
 
 ## Key assumptions
 
-- External pages are not builder pages; do not promise builder-only editing, publish, path, or domain controls.
+- External pages are not edited in Clickmax; do not promise page-editor editing, publish, path, or domain controls.
 - The external script goes in the external site's `<head>` so tracking/form bindings initialize reliably.
 - Clickmax can provide script/bootstrap guidance, but the external site's HTML/CMS must be edited outside Clickmax.
 - Redirect behavior and form attributes must be kept consistent with the user's external page flow.
@@ -58,14 +58,14 @@ Not this skill:
 
 ## Report
 
-- State that this is an external page setup, not a Clickmax builder page.
+- State that this is an external page setup, not a page hosted on Clickmax.
 - Return page URL/identity, script install location, and one concise form/tracking instruction.
 - If the user needs implementation help, provide the smallest HTML example that matches the returned script guidance.
 
 ## Warnings
 
 - Do not tell the user Clickmax can visually edit external site content.
-- Do not use builder-page publish/config language for external pages.
+- Do not use publish/config language of Clickmax-hosted pages for external pages.
 - Do not dump multiple script/form variants when one exact install path is enough.
 
 ## Anti-patterns
@@ -75,4 +75,4 @@ Not this skill:
 
 ---
 
-Clickmax skill revision: `aff184becdc0`
+Clickmax skill revision: `bc7f6ee943db`

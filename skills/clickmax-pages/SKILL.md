@@ -20,12 +20,12 @@ Scope boundary — pick the right skill first:
 
 ## Key assumptions
 
-- A page with real content is authored as **one full HTML document** and imported. `pages_create` alone produces a blank page or a template copy — no copy, no sections, no working form.
+- A page with real content is authored as **one full HTML document** and imported. `pages_create` writes no copy: it makes the plain checkout, a template copy, or a page the user will fill in. One path per new page → [which path](references/authoring-pipeline.md#which-path-for-a-new-page).
 - The authoring path is validated by machine, not by taste: recipe capabilities and every `requiredSections` id are checked before import. Guessing the shape wastes a round trip.
 - Draft before page: options/versions/directions to compare before the page exists (or a new look for an existing one) → [page design](references/page-design.md): N ≥ 2 complete draft documents (default 3), integration points only marked, the approved one becomes a new page or the new look of an existing one; facts from the conversation and account go in as text, markers only for what is missing. Directions replace the catalog pick below. `mcp__plugin_clickmax_clickmax__pages_studio_create` available → the directions go in a page design with a gallery in the chat ([studio in the chat](references/page-design.md#studio-in-the-chat-pages_studio_)).
 - **Default design = a catalog design** (`page_designs_list` → `page_designs_get` → slug in manifest `designIdOrSlug`). Its palette/type become the page tokens; the style guide only keeps logo + brand name. New page, no design named, restyle, or the user asks to see/list the designs → `question` type `pageDesign` (cards + full catalog in the chat), never a text list; skipped → choose the best fit and say which. Bundled editorial HTML = section structure only, or full fallback when nothing fits → [visual system](references/visual-system.md).
 - The project's style guide is a fresh default (commonly light mode, blue/navy palette, small type scale) until someone changes it, and no tool changes it. A dark/accent request that conflicts with it must be satisfied by an explicit local palette applied to every section — never by half-styled markup that lets bare tags inherit the default.
-- `editorVersion` (`mcp__plugin_clickmax_clickmax__pages_get`) decides the edit path: `html` = HTML page (page design, import, or moved from v3), edited in the new page editor, through its design artboard (`mcp__plugin_clickmax_clickmax__pages_apply_design`) or with the `pages_source_*` tools → [HTML pages](references/html-pages.md); `v3` = old-editor blocks, edited in that editor or rebuilt by import. v3 → html (`mcp__plugin_clickmax_clickmax__pages_convert_to_html`) ONLY when the user asks to move the page to the new editor: `dryRun` first, tell the warnings, convert after they confirm. html → v3 never exists.
+- `editorVersion` (`mcp__plugin_clickmax_clickmax__pages_get`) decides the edit path: `html` = every new page and every copy, edited in the new page editor, through its design artboard (`mcp__plugin_clickmax_clickmax__pages_apply_design`) or with the `pages_source_*` tools → [HTML pages](references/html-pages.md); `v3` = an older page still in the old editor (no new page is ever v3), edited in that editor or rebuilt by import. v3 → html (`mcp__plugin_clickmax_clickmax__pages_convert_to_html`) ONLY when the user asks to move the page to the new editor: `dryRun` first, tell the warnings, convert after they confirm. html → v3 never exists.
 - Imported author scripts are stripped. Use native HTML/CSS interactions or the documented declarative motion contract.
 - Page created from the Pages list AI box = placeholders: name `Nova página`|`New page`|`Nueva página`, type guessed from the goal chip, path `/rascunho-<id>`, project default domain. After authoring → `mcp__plugin_clickmax_clickmax__pages_update` name|type|description|slug `path` from the content; never change `domainId` (the user picks it in the first-publish review).
 - Images: real asset known → use it; otherwise mark a reserved image slot (`data-cx-image-slot` + hint + kind) from the context's `imageSlots`, never a guessed URL → [components](references/components.md#reserved-image-slots).
@@ -87,8 +87,9 @@ Scope boundary — pick the right skill first:
 - The same centered card layout in every section.
 - Padding the page with schedule, modules, instructors, certificate, and bonus blocks the user never gave data for.
 - Regenerating the whole page for a color, spacing, or one-section request.
-- Creating a blank page and telling the user to fill it in themselves.
+- Creating an empty page and telling the user to fill it in themselves.
+- Starting from a template when the user did not ask for one, checkout included.
 
 ---
 
-Clickmax skill revision: `aff184becdc0`
+Clickmax skill revision: `bc7f6ee943db`

@@ -79,7 +79,7 @@ Use the tools in dependency order when later ids come from earlier results.
 - For a custom graph, create nodes with `mcp__plugin_clickmax_clickmax__funnels_nodes_create`, then read back the generated trigger, branch, variant, or output ids before routing them.
 - For page nodes or other trigger-based draft nodes, connect outgoing edges with `mcp__plugin_clickmax_clickmax__funnels_triggers_connect`.
 - For A/B test nodes, route each variant with `mcp__plugin_clickmax_clickmax__funnels_abtest_variants_update`, giving every variant its OWN distinct page node in `connectedTo` (clone the base page once per variant with `mcp__plugin_clickmax_clickmax__pages_clone` first); two variants sharing one page is not a test.
-- For traffic source nodes, route the output with `mcp__plugin_clickmax_clickmax__funnels_traffic_source_update`.
+- For traffic source nodes, route the output with `mcp__plugin_clickmax_clickmax__funnels_traffic_source_update`. Several channels or UTMs asked → [traffic sources and UTMs](references/node-types-and-edges.md#traffic-sources-and-utms): one node per channel or all grouped = the user's choice; UTMs are saved in the link, never handed over to copy and paste.
 - For conditional nodes, route each branch with `mcp__plugin_clickmax_clickmax__funnels_conditional_branches_update`.
 - When real page ids already exist, attach them to the correct page nodes with `mcp__plugin_clickmax_clickmax__funnels_nodes_connect_page` before publishing.
 - Rename a step (the name its card shows) or move it on the canvas with `mcp__plugin_clickmax_clickmax__funnels_nodes_update`; read current positions from `mcp__plugin_clickmax_clickmax__funnels_structure_get` to place it next to another step.
@@ -164,4 +164,4 @@ Common flows:
 
 ---
 
-Clickmax skill revision: `2a8129f4fb2f`
+Clickmax skill revision: `aff184becdc0`

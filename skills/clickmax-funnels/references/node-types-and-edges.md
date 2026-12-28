@@ -19,6 +19,7 @@
   - one output path
   - update with `funnels_traffic_source_update`
   - output target lives in `connectedTo`
+  - several channels / UTMs → [traffic sources and UTMs](#traffic-sources-and-utms)
 
 - `conditional`
   - routes by branches
@@ -41,6 +42,41 @@
 - `notes`
   - informational node
   - usually excluded from publish node ids
+
+## Traffic sources and UTMs
+
+Layout = the user's choice, both work and results are counted per link either way:
+
+|Layout|Build|
+|-|-|
+|Separate|one `traffic_source` node per channel, one link each, every node with its own `connectedTo`|
+|Grouped|one `traffic_source` node, one link per channel in `links`, a single `connectedTo`|
+
+- User already said it ("tudo junto", "um bloco para cada") or the funnel already follows one layout → follow it, no question.
+- 2+ channels and no hint → ask once, before creating: separate or grouped. One channel → one node, no question.
+- Channels going to different pages → separate (a node has a single output); say why.
+
+UTMs = `urlParams` of each link:
+
+```json
+{
+  "type": "facebook",
+  "label": "Meta Ads",
+  "urlParams": [
+    { "key": "utm_source", "value": "facebook" },
+    { "key": "utm_medium", "value": "paid_social" },
+    { "key": "utm_campaign", "value": "lancamento" }
+  ]
+}
+```
+
+- "Add the UTMs" = save them with `funnels_traffic_source_update`. Never answer that the node does not accept UTMs, nor only hand over URLs to paste.
+- Existing links: `funnels_get` → `nodes[].config.links` → resend ALL links of the node whole, same `id`, changing only `urlParams`. A new or missing `id` breaks the tracking of links already published.
+- Loose `utm_*` fields on a link (`utm_source` beside `label`) = saved in the wrong place, invisible in the editor → move them into `urlParams` and drop them. A key already in `urlParams` wins: the user may have typed it.
+- `lk` is reserved (click attribution, the editor adds it): never put it in `urlParams`.
+- After saving, read `funnels_get` again and confirm each link's `urlParams` before saying it is done. Then point to the link row on the card → "Copiar link": that URL has the UTMs and `lk`. A URL written by hand without `lk` is not counted on that link.
+- Link with `redirectLinkId` (custom link): after changing UTMs the shortcut keeps the old ones until the user clicks "Ativar link" again → tell them.
+- Switching layout on an existing funnel: grouping = copy the whole links (same `id`) into one node, confirm by reading, then delete the emptied nodes with the user's yes; separating = create the nodes, move each link with its `id`, remove it from the original node.
 
 ## Unified edge model
 

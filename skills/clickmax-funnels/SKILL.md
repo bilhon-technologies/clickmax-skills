@@ -121,7 +121,7 @@ Common flows:
 - For reads: `name | id | projectId | status | publishedAt | node count | key problems`
 - For create/build: return funnel id, discovery mode, assumptions, visual direction, created page/node labels, validation summary, factual gaps, and next action
 - Build or change leaving the funnel `draft`/`unpublished_changes` with a capture → next page edge on builder or external pages: state that the redirect after capture only works once the funnel is published (testing before that records the lead and stays on the page), and offer to publish; publish only on the user's yes
-- For publish: report whether the funnel went live, how many nodes were published, and any remaining manual element wiring
+- For publish: report whether the funnel went live (confirmed by `deployedAt`, how → `clickmax-pages` `references/page-design.md` "Go live"), each page's link, how many nodes were published, and any remaining manual element wiring
 - For deactivate: explain that the funnel is offline, not deleted
 - For analytics: summarize the main period metrics instead of dumping raw payloads
 - Cap long node/trigger lists and prefer graph summaries
@@ -164,4 +164,4 @@ Common flows:
 
 ---
 
-Clickmax skill revision: `78544d93e9cb`
+Clickmax skill revision: `b699be52e1d4`

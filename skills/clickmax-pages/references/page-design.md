@@ -161,7 +161,7 @@ When `mcp__plugin_clickmax_clickmax__pages_studio_create` is available (an exter
   1. `page_design_check` (Max chat) or `mcp__plugin_clickmax_clickmax__pages_design_analyze` (HTML in hand): lists CTAs by intent, videos, checkout, `[...]` tokens, empty image slots, contract `issues`. `error` → fix the artboard (`page_design_update`) first.
   2. Ask only what it lists as missing ([content discovery](content-discovery.md)): each token's real text or `null` (removes its sentence); a token without an answer is NOT required → stays on the page as written (`PLACEHOLDER_KEPT` warning; the pages list warns before publishing), so never block creation on it; WhatsApp number with country code, video (Vturb embed code, YouTube/Vimeo link, or remove), offer (`offerId`) or external checkout, or no checkout (`removeCheckout`), placement.
   3. `page_design_approve` (Max chat; reads the current artboard, manual edits included) or `mcp__plugin_clickmax_clickmax__pages_create_from_design` (HTML + `design` origin): converts the markers (table above), keeps section/CTA/form ids, creates the `html` page as a draft with a `conversion` revision. The studio button "Criar página com esta versão" does the same.
-  4. Inspect the draft; publish only as a separate approved step.
+  4. Inspect the draft → [go live](#go-live).
 - Existing page ("apply B to page X", new look for a page): which page unclear → ask. Steps 1–2, then:
   1. Check: `page_design_apply` with `dryRun: true` (chat) or `mcp__plugin_clickmax_clickmax__pages_apply_design_check` (HTML in hand); writes nothing. `lostBindings` non-empty = funnel triggers bound to element ids the design lacks → would stop firing: name them (`label`/`triggerType`) and apply only after the user confirms.
   2. Apply: `page_design_apply` (chat) or `mcp__plugin_clickmax_clickmax__pages_apply_design` (`pageId`, `baseRevision` = `contentRevision` from the check or `mcp__plugin_clickmax_clickmax__pages_source_get`, HTML, the same `choices`, `design` origin): same conversion, the page keeps its id, address, domain and funnel; previous document stays a restorable revision. Still a draft change → publish only as a separate approved step. No catalog design in the manifest unless the direction was built on one.
@@ -170,6 +170,22 @@ When `mcp__plugin_clickmax_clickmax__pages_studio_create` is available (an exter
   2. Funnel, BEFORE the pages so they are created with its `funnelId`: the one the existing pages already belong to (`funnelId` in `pages`/the note) | the one the user named | else a NEW funnel in that project (`clickmax-funnels`). An existing funnel of the project with other pages is never reused by name, and its pages are never replaced without asking.
   3. Every artboard still without a page → `page_design_approve` in ONE call (`pages[]`, same `placement`), or `mcp__plugin_clickmax_clickmax__pages_create_from_design` per artboard with the same `projectId` + `funnelId`. An artboard that already has a page → reuse that `pageId`.
   4. Page nodes in visitor order (capture → sales → checkout → upsell/downsell → thank-you) → `mcp__plugin_clickmax_clickmax__funnels_nodes_connect_page` per page → route each node to the next → `mcp__plugin_clickmax_clickmax__funnels_validate`.
-  5. Report the funnel and each linked page; publish only when asked.
+  5. Report the funnel and each linked page → [go live](#go-live).
   - User picks another project than the existing pages' → a funnel only links pages of its own project: say where the pages are and offer (a) the funnel there or (b) recreating the pages in the chosen project (`otherProject: true` on `page_design_approve`; the old pages stay).
+
+### Go live
+
+A created page is a draft with a dead address. Users read "page created" as "page live", so never end there: ask to publish in the same turn.
+
+1. Destination, only when the request did not say it, ONE `question`:
+   - one page → keep it standalone (first option) | an existing funnel | a new funnel
+   - several pages in sequence (capture, sales, thank-you…) → a new funnel with them (first option) | an existing funnel | keep them standalone
+     Funnel chosen → "Funnel with the design's pages" above. A page does not have to be in a funnel.
+2. Something visible still missing (`PLACEHOLDER_KEPT`, WhatsApp or checkout without a target, `funnels_validate` errors) → name it and ask for it before step 3; the user may publish without it.
+3. Ask to publish ONCE, with one yes covering everything: funnel → `mcp__plugin_clickmax_clickmax__funnels_publish` with its page nodes (publishes the pages too, never also `pages_publish`); standalone → `mcp__plugin_clickmax_clickmax__pages_publish`.
+   - Client with an approval card (Max chat) → call it: the card IS the question. No `question` or text asking the same first: a clicked option does not count as approval, the user would confirm twice.
+   - No card → ask in text and wait for the yes.
+   - Declined → stays a draft: say so, with where to publish later. Do not ask again.
+4. Publishing is asynchronous, a success only means it started. Read `mcp__plugin_clickmax_clickmax__pages_get` until `lastPublishedAt` is newer than the publish (funnel: also `mcp__plugin_clickmax_clickmax__funnels_get`, `deployedAt` ≥ `publishedAt`; `deployFailedAt` set → it failed, explain `deployError`), a few tries, then reply with each `pageUrl` and that a new address can take about a minute to open. Not confirmed → say it is still publishing, never that it is live.
+
 - After the page exists: edits = [HTML pages](html-pages.md) (`mcp__plugin_clickmax_clickmax__pages_source_patch`), brand color = patch `:root` via `appendCss`. New directions only when the user asks for a new look.

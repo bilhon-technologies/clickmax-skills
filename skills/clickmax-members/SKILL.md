@@ -35,6 +35,7 @@ Not this skill:
 - Adjust access duration with `mcp__plugin_clickmax_clickmax__member_users_extend_access` only after confirming the exact `(classroom, content)` pair and the requested unit/window. Use `mcp__plugin_clickmax_clickmax__member_users_reset_access` when the user wants to restart access tracking for that scoped item instead of extending the current window.
 - Use `mcp__plugin_clickmax_clickmax__member_users_enable` / `mcp__plugin_clickmax_clickmax__member_users_bulk_enable` to restore access. Use `mcp__plugin_clickmax_clickmax__member_users_disable` / `mcp__plugin_clickmax_clickmax__member_users_bulk_disable` for temporary revocation.
 - Use `mcp__plugin_clickmax_clickmax__member_users_delete` only when the user explicitly wants permanent removal.
+- Access to a Clickmax App (its own login, separate from portals/classrooms): check `mcp__plugin_clickmax_clickmax__app_buyers_list` first, then `mcp__plugin_clickmax_clickmax__app_buyers_grant` for free access. The account owner has no buyer access by default. Removing access → **Acessos** button of the app in the panel (menu **Apps** → the app).
 - For certificates, inspect with `mcp__plugin_clickmax_clickmax__member_users_get_certificate_code`, passing the member-user id.
 
 ## Report
@@ -58,4 +59,4 @@ Not this skill:
 
 ---
 
-Clickmax skill revision: `36e937bad1f0`
+Clickmax skill revision: `d847fb69909e`

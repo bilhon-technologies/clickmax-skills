@@ -17,7 +17,7 @@ Not this skill:
 - Agent runs on the customer's own provider key (OpenAI/Anthropic/Google Gemini). No key in `ai_agents_credentials_list` → still build it: create without `credentialId`/`modelId` (draft), then tell the user what is missing (connect an OpenAI, Anthropic or Google Gemini key in Central de contas > Chaves de IA, pick it on the agent in Modelo e parâmetros). Never ask for the key in chat.
 - Without a key: persona, rules, model choice later, deployment and follow-up all save; publish, activate, test and knowledge (`ai_agents_knowledge_*`) answer 409 `AI_AGENT_NO_CREDENTIAL` → keep the FAQ/URLs in the summary to add after the key.
 - Agent lifecycle: `draft` (created) → `ai_agents_publish` → `active` ⇄ `paused`. Edits (`ai_agents_update`) apply at once, also on an active agent.
-- Deployment lifecycle: `draft` → `ai_agents_deployments_activate` → `active` ⇄ `paused`. Needs an active agent + ≥1 connection. No connection yet → create it with `channelInstanceIds: []` (stays draft) and say the channel is missing.
+- Deployment lifecycle: `draft` → `ai_agents_deployments_activate` → `active` ⇄ `paused`. Needs an active agent. `channelInstanceIds: []` → gets no new conversations, only ones another agent transfers by escalation rule (`transfer` target `agent`); meant to answer contacts directly → say the channel is missing.
 - It answers contacts only when agent `active` AND deployment `active`.
 - There is no suggest/draft mode: an active agent on an active deployment sends to contacts by itself, nobody reviews the messages. `autonomy` in the output only mirrors the deployment status.
 - Role available today: `sdr_inbound` only. Channels: WhatsApp, Instagram, Telegram, Webchat (`channel_instances_list`).
@@ -52,7 +52,7 @@ Not this skill:
 - Editing an active agent or deployment changes live conversations immediately — say it before applying (both updates ask for approval).
 - FAQ answers are repeated to contacts as fact: only use answers the user gave or confirmed.
 - `AI_KNOWLEDGE_NO_TEXT` = scanned PDF: ask for a version with selectable text. `AI_KNOWLEDGE_UNSUPPORTED_FILE` = the agent provider does not read that type (DOCX on Anthropic/Google): ask for PDF or TXT. Over 20 MB → ask the user to split the file.
-- A 409 on publish/activate = agent without key (`AI_AGENT_NO_CREDENTIAL`), agent not published/active or deployment without connection; say which one the user must fix, do not retry blindly.
+- A 409 on publish/activate = agent without key (`AI_AGENT_NO_CREDENTIAL`) or agent not published/active; say which one the user must fix, do not retry blindly.
 - Key errors are the user's to fix, never "service down", never retried: `AI_INVALID_API_KEY` = provider refused the key (check it is correct and active in the provider account); `AI_KEY_UNREADABLE` = Clickmax cannot read the saved key (add the same key again in Chaves de IA, it replaces the saved one, then test; or pick another key for the agent). Both block models, create/publish, knowledge and tests until fixed.
 
 ## Anti-patterns
@@ -64,4 +64,4 @@ Not this skill:
 
 ---
 
-Clickmax skill revision: `4e02013f43e6`
+Clickmax skill revision: `2a8129f4fb2f`

@@ -123,4 +123,4 @@ User-fixable vs platform bug:
 
 ---
 
-Clickmax skill revision: `b699be52e1d4`
+Clickmax skill revision: `4e02013f43e6`

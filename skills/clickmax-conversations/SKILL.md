@@ -1,15 +1,15 @@
 ---
 name: clickmax-conversations
-description: Use when the user wants to read, summarize or analyse live chat conversations or WhatsApp Web groups in Clickmax, such as what was said in a period, who is waiting for a reply, which questions went unanswered or what is scheduled to be sent.
+description: Use when the user wants to read, summarize or analyse live chat conversations or WhatsApp Web groups in Clickmax (what was said, who is waiting for a reply, unanswered questions, scheduled sends), or to assign, transfer or hand a conversation to a person, team or AI SDR.
 ---
 
 ## When this applies
 
-Read-only work over the live chat inbox: one conversation, one group, one connected number or the whole workspace.
+Reading the live chat inbox (one conversation, group, connected number or the whole workspace) and changing who handles one conversation.
 
 Not this skill:
 
-- replying, scheduling, cancelling, transferring, resolving or tagging → no tool here; the user does it in the live chat
+- replying, scheduling, cancelling, resolving or tagging → no tool here; the user does it in the live chat
 - support tickets (queue, SLA, triage) → `clickmax-support-tickets`
 - site chat channel setup → `clickmax-webchat`
 - everything about one contact beyond the chat (purchases, tags, activity) → `clickmax-leads`
@@ -35,6 +35,7 @@ Not this skill:
 - Read it with `mcp__plugin_clickmax_clickmax__conversations_messages_list`, passing `sentAfter`/`sentBefore` for the period and `before = meta.nextCursor` while `meta.hasMore` is true.
 - Aggregate with `mcp__plugin_clickmax_clickmax__conversations_analysis`, narrowed by `channelInstanceIdIn`, `kind` or `threadId`, with `timezone` when the user is not in America/Sao_Paulo.
 - Scheduled sends: `mcp__plugin_clickmax_clickmax__conversations_scheduled_messages_list`.
+- Changing who handles it: `mcp__plugin_clickmax_clickmax__conversations_transfer_targets_list` for the ids, then one of `mcp__plugin_clickmax_clickmax__conversations_assign` (queued conversation to a person), `mcp__plugin_clickmax_clickmax__conversations_transfer` (attendance to a person or team) or `mcp__plugin_clickmax_clickmax__conversations_hand_to_ai_sdr` (back to the AI). One conversation per call, each waiting for approval. The card shows no names for these three, so say the contact and the destination in the chat before calling.
 
 ## Report
 
@@ -47,6 +48,8 @@ Not this skill:
 - Media without a caption and audio without a transcription come with empty text; mention them instead of guessing the content.
 - The analysis leaves out conversations of a disconnected WhatsApp Web number, those still with the bot and, for a restricted attendant, those of other attendants; their messages can still be read one by one.
 - `internal` messages are team notes the contact never saw.
+- `conversations_hand_to_ai_sdr` ends the human attendance in progress; say so before calling it.
+- A transfer may answer `outcome: queued`: nobody in the team could take it. A route refusal means the user lacks the permission or reach; report it instead of trying another tool.
 
 ## Anti-patterns
 
@@ -56,4 +59,4 @@ Not this skill:
 
 ---
 
-Clickmax skill revision: `b699be52e1d4`
+Clickmax skill revision: `4e02013f43e6`

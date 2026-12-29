@@ -71,6 +71,7 @@ Not this skill:
 
 - Read the valid entry/exit events from `mcp__plugin_clickmax_clickmax__flows_triggers_catalog` before suggesting or setting a trigger — it returns each event's friendly `label`, `description`, and the `scopes` it can be narrowed by; pick the exact `eventName` and never invent one. See [trigger events](references/trigger-events.md).
 - Change entry events with the `setTriggers` op (or `mcp__plugin_clickmax_clickmax__flows_steps_triggers_set`), sending the complete `triggerStart` array that should remain. Writing `triggerExit` is rejected: an exit ("sai da automação quando…") is the goal → `mcp__plugin_clickmax_clickmax__flows_goal_set` (replaces the whole goal; `finishOnGoal: true` = leaves the flow on reach). Never tell the user it can only be done in the editor.
+- Goal asked in the user's words ("o objetivo é a pessoa comprar", request sent from the "Objetivo" box of an open canvas) → steps in the `mcp__plugin_clickmax_clickmax__flows_goal_set` description: `flows_goal_get` + `flows_triggers_catalog` + real ids → ask only what is ambiguous (which product/offer, missing criterion) → say what will be saved → `active` flow: wait for the ok (changes right away who keeps receiving messages); draft/paused: save. Pass `expectedGoalState` = the `goalState` you read. An open canvas shows the new goal by itself.
 - Sales recovery (abandoned cart, declined card, pending Pix/boleto, pre-sale nurturing of one product) = ALWAYS set the purchase goal in the same build, unasked: criterion `checkout.transaction.paid.v1` scoped by `productId` (all offers of the product; resolve with `mcp__plugin_clickmax_clickmax__products_list`) or `offerId` (only the offers the user named), `finishOnGoal: true`, `attributionDays: 7` unless the user says otherwise. External checkout → that platform's purchase-approved event from `mcp__plugin_clickmax_clickmax__flows_triggers_catalog`. Without it buyers keep receiving "finish your purchase" messages. Before replacing an existing goal, read it with `mcp__plugin_clickmax_clickmax__flows_goal_get` and keep criteria the user did not ask to drop.
 - For a flow linked to a funnel workflow node, keep flow-level trigger arrays empty unless the user is intentionally converting it into a standalone automation; wire entry/exit from the funnel skill instead.
 - Use `mcp__plugin_clickmax_clickmax__flows_list` to find candidate flows by name before asking for confirmation on ambiguous matches.
@@ -157,4 +158,4 @@ Not this skill:
 
 ---
 
-Clickmax skill revision: `2a5a7ca1a37e`
+Clickmax skill revision: `ad3e4e6b0d5e`

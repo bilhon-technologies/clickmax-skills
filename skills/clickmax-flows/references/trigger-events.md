@@ -30,6 +30,8 @@ or a constraint `field` name (`offerId`, `projectId`, `tagId`, …); those are i
 }
 ```
 
+`onlyIfNoOtherFlow: true` (WhatsApp and WhatsApp Web message received; default off): the trigger is skipped when the same message matches a trigger without it (managed flows never count). Writes replace the trigger list, so resend it.
+
 ## Constraint shape
 
 `{ field, op, valueType, value<Type>, caseSensitive? }` — max **5** constraints per trigger.

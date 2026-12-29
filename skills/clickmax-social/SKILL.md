@@ -23,7 +23,7 @@ Not this skill:
 - approval: `pending_approval` = waiting for someone with manage; approving SCHEDULES the targets (goes live at the time).
 - every write answers the post detail with `issues` = network rules that block scheduling (media required, caption too long, wrong media type…). A rule failure on create/update is a 422 and writes nothing.
 - times are instants (ISO with offset). Never in the past (400). `timezone` = the zone the person works in (IANA).
-- media: Drive files (`source: drive` + `driveFileId`, find them with `mcp__plugin_clickmax_clickmax__drive_search`) or uploads. An upload needs an HTTP PUT of the file bytes to a presigned URL; without file access, use Drive files.
+- media: Drive files (`source: drive` + `driveFileId`, find them with `mcp__plugin_clickmax_clickmax__drive_search`). New file (default path): `mcp__plugin_clickmax_clickmax__drive_files_upload_begin` -> HTTP PUT of the bytes -> `mcp__plugin_clickmax_clickmax__drive_files_upload_complete` -> its id as `driveFileId`. `spaceId` = a `provider: s3` space from `mcp__plugin_clickmax_clickmax__drive_spaces_list` (not Google Drive). `multipart` mode (large videos): `mcp__plugin_clickmax_clickmax__drive_files_upload_sign_part` per part before completing. `MODULE_DISABLED` on the Drive upload -> `mcp__plugin_clickmax_clickmax__social_media_upload_url`. Without file access, use files already in the Drive.
 - metrics = the latest reading of each target, read every 6 hours for 30 days after publishing. No daily history.
 - AI captions spend workspace AI credits on every call.
 - permissions: read / create / update / delete on Redes sociais; editing the queue and connecting accounts is "Gerenciar". A 403 means the person lacks it; a `MODULE_DISABLED` answer means the module is off for the account -> tell the user to contact support.
@@ -50,7 +50,7 @@ Not this skill:
 - Change one network only, after confirmation: `mcp__plugin_clickmax_clickmax__social_targets_update` (caption override, options, post type, `scheduledAt` = reschedule).
 - Change the post: `mcp__plugin_clickmax_clickmax__social_posts_update` (caption, default time, `addTargets`, `removeTargetIds`).
 - Media: `mcp__plugin_clickmax_clickmax__social_posts_set_media` is a FULL REPLACE in carousel order; send the whole list.
-- Failed target: read `errorCode` in `mcp__plugin_clickmax_clickmax__social_posts_get`. `auth_expired` -> reconnect first; `rate_limited` / `provider_unavailable` -> retry later; `media_invalid` / `policy_rejected` -> change media or caption first; then `mcp__plugin_clickmax_clickmax__social_targets_retry` after confirmation.
+- Failed target: read `errorCode` in `mcp__plugin_clickmax_clickmax__social_posts_get`. `auth_expired` -> reconnect first; `rate_limited` / `provider_unavailable` -> retry later; `media_invalid` / `policy_rejected` -> change media or caption first (`media_invalid`: swap in a Drive file); then `mcp__plugin_clickmax_clickmax__social_targets_retry` after confirmation. Another target `publishing`/`published` -> media is locked (409): `mcp__plugin_clickmax_clickmax__social_posts_duplicate`, keep only the failed target.
 - Queue: `mcp__plugin_clickmax_clickmax__social_queue_slots_list` -> `mcp__plugin_clickmax_clickmax__social_queue_slots_replace` with the FULL list (keep the slots the person did not mention). `mcp__plugin_clickmax_clickmax__social_queue_next_free_slot` to propose a time.
 - What is planned: `mcp__plugin_clickmax_clickmax__social_calendar` (`from`/`to`; `truncated: true` -> shorter period). Find a post: `mcp__plugin_clickmax_clickmax__social_posts_list` (paginated: read every page before saying a post does not exist).
 - Results: `mcp__plugin_clickmax_clickmax__social_insights` (`from`, `to`, `timezone`) for totals, per day, per network, best weekday × hour and top posts. Vs previous period / per campaign: `mcp__plugin_clickmax_clickmax__social_report`. E-mailed reports: `mcp__plugin_clickmax_clickmax__social_report_schedules_*` (confirm recipients and frequency).
@@ -79,4 +79,4 @@ Not this skill:
 
 ---
 
-Clickmax skill revision: `ce5e5ec79570`
+Clickmax skill revision: `2a5a7ca1a37e`

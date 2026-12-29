@@ -57,4 +57,4 @@ Say what changed in terms the user sees ("main color is now purple, cards are wh
 
 ---
 
-Clickmax skill revision: `ce5e5ec79570`
+Clickmax skill revision: `2a5a7ca1a37e`

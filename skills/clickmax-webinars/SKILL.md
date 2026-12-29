@@ -21,7 +21,7 @@ Not this skill:
 - Offer card: shows at `offerStartSeconds` of the video. Clickmax product → `productOfferId` (approved offer; fills checkout link, name, prices, image unless sent); external page → `checkoutUrl`. Never both. Prices are display text; the charge is in the linked checkout. Max 20 offers.
 - Room sections (`webinars_room_update`): `audience` (simulated viewer count), `sales` (simulated purchase toasts), `chat` (scripted messages at video seconds), `reactions`, `appearance` (theme, brand, SEO), `endedPage` (replay, offer, community, support after the session). Partial update; arrays replace the whole list. `null` from `webinars_room_get` = defaults.
 - Automations = managed flows on real registrants. Triggers: `registered`, `joined`, `joined_late`, `progress` (+`percent`: 25/50/75/90/100 of the video), `watch_time` (+`watchedMinutes`: 5/10/15/20/30/45/60/90/120 summed in the room — "ficou X min"; late joiners count), `reached_pitch`, `reached_offer`, `offer_clicked`, `session_start` (+`delayMinutes` + `sessionOffset` before/after). Channels: `internal`, `email`, `sms`, `whatsapp` (approved template), `tag`. Saving or turning one on asks the user for approval; `webinars_automations_pause` stops it at once, no approval.
-- Registering someone (`webinars_registrations_create` = one contact, `webinars_registrations_invite_list` = a CRM list) puts them in the current or next session. The access link goes out by the `registered` automation, so it needs a `published` webinar with that automation on and sending a message; `just_in_time` is refused. `registered` proves the automation is on: do not tell the user to check it. Someone already in a session that still counts is skipped; someone whose session ended moves to the next one and gets the link again.
+- Registering someone (`webinars_registrations_create` = one contact, `webinars_registrations_invite_list` = a CRM list) puts them in the current or next session. The access link goes out by the `registered` automation, so it needs a `published` webinar with that automation on and sending a message; `just_in_time` is refused. `registered` proves the automation is on: do not tell the user to check it. Someone already in a session that still counts is skipped; someone whose session ended moves to the next one and gets the link again. To register people from any automation (a tag, a purchase, a form), use the `registerInWebinar` action → `clickmax-flows`.
 - Canceling covers the whole webinar and every registration of the person. Registering them again answers `canceled`: only the app (Leads tab, **Reativar inscrição**) or the person, on the public page, undoes it.
 - Hosts are reusable presenter profiles linked by `hostId`.
 
@@ -64,4 +64,4 @@ Not this skill:
 
 ---
 
-Clickmax skill revision: `a06723e49b34`
+Clickmax skill revision: `ce5e5ec79570`

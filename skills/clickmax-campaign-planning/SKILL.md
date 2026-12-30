@@ -21,7 +21,7 @@ Not this skill:
 - Campaign open/click rates are over sent recipients and count first opens only. Channel-wide `mcp__plugin_clickmax_clickmax__messages_metrics` rates are over reached recipients, include automations, and have no clicks — never mix the two in one comparison. WhatsApp shows up there as platform `gupshup`.
 - Segments can filter by tag, list, purchase/transaction, product/offer, subscription, temperature status, score, UTM/origin, page or funnel visited, form/quiz answers, webinar attendance, email engagement (opened / clicked / received and did not open, in the last N days or on one campaign; opened at least N of the last M campaigns), lead creation date and lead fields. Email engagement counts people only — bot and scanner opens and clicks are excluded, so it can be lower than a campaign's reported opens — and it is the measured "engaged" audience; temperature is a complementary signal, not a substitute.
 - "Engaged across campaigns" is one filter: `openedCount` (e.g. opened at least 2 of the last 5 campaigns received; "opened the last 3" = `min: 3, lastCampaigns: 3`). Prefer it over "opened in the last N days" when the plan cares about consistency, not recency, and say which one you used.
-- WhatsApp free-form text only reaches contacts inside the 24h customer-care window; everything else needs an approved template. A WhatsApp step is only real if the account has a connected number and approved templates (or the plan includes creating them as a step — see `clickmax-flows`).
+- WhatsApp free-form text only reaches contacts inside the 24h customer-care window; everything else needs an approved template. A WhatsApp step is only real if the account has a connected number and approved templates (or the plan includes creating them as a step — see `clickmax-flows`). A plan send gets WhatsApp content only from an `approved` template of a connected number.
 - There is no waitlist entity: a "waitlist" is a tag plus an automation.
 
 ## Thought process
@@ -31,7 +31,7 @@ Not this skill:
 3. Derive the baseline: campaign open/click rate, base size and trend, channel mix and its trend, largest relevant tags.
 4. Shape phases as a narrative that tightens the audience each phase (broad engaged base -> engaged in previous phase -> qualified non-buyers), with a measured size per phase.
 5. Set targets as baseline + a bounded uplift justified by the tighter audience; never a round number pulled from nowhere. Baseline from fewer than 100 reached recipients → show the sample (`3 de 7`), call it a directional reference, and make the first phase's target "medir o baseline real"; never chain later targets off an earlier target.
-6. Map every phase to Clickmax building blocks (tag, segment/list, automation, email, WhatsApp template, page/offer) so it can be built.
+6. Map every phase to Clickmax building blocks (tag, segment/list, automation, email, WhatsApp template, page/offer) so it can be built; before offering to build a phase, prepare the content of each of its sends (execute step 9).
 7. Offer to build phase 1; build nothing without explicit consent.
 
 ## Execute guide
@@ -41,16 +41,27 @@ Not this skill:
 3. If `emailCampaigns.baseline.campaigns` is below 3, also use `mcp__plugin_clickmax_clickmax__messages_metrics` for the same window to get an automation-inclusive email open rate, and label it as such. Need more than the 10 campaigns in `emailCampaigns.recent`? Use `mcp__plugin_clickmax_clickmax__broadcasts_list` with `channel = email`.
 4. For the best past campaign, use `mcp__plugin_clickmax_clickmax__broadcasts_insights` to extract the best send hours (`opensByHour`) and the most-clicked link (`topLinks`) — reuse them as scheduling and CTA evidence.
 5. Resolve audiences: match the user's words to `tags` from the snapshot (top 15 by size; `mcp__plugin_clickmax_clickmax__tags_list` / `mcp__plugin_clickmax_clickmax__lists_list` for the full set); measure each phase's audience with `mcp__plugin_clickmax_clickmax__segments_preview_count`. Combined audience (tag A AND tag B, tag AND temperature) = one top-level filter item per condition, each with a short label `id` ("a", "b"), `valueUuid` = the real tag id, temperature via `temperatureScore` + `valueNumber` (0-100; hot = `greaterThanOrEqual` the account cutoff, default 60). Engaged audience = `emailEngagement` item with `valueString` `{"engagement":"opened","withinDays":<N>}` (format and recipes in the `segments_preview_count` description; inactive = the same item negated). Report the measured count, not an estimate.
-6. WhatsApp: `mcp__plugin_clickmax_clickmax__channel_instances_list`, then `mcp__plugin_clickmax_clickmax__gupshup_templates_list`; if approved templates exist, `mcp__plugin_clickmax_clickmax__gupshup_templates_analytics` on the most used one (by its `externalId`) for read/click rates.
+6. WhatsApp: `mcp__plugin_clickmax_clickmax__channel_instances_list`, then `mcp__plugin_clickmax_clickmax__gupshup_templates_list` (`status = approved`); if approved templates exist, `mcp__plugin_clickmax_clickmax__gupshup_templates_analytics` on the most used one (by its `externalId`) for read/click rates. Keep the approved list for the send content (step 9).
 7. Product: the user's product, else `topProducts` from the snapshot or `mcp__plugin_clickmax_clickmax__insights_top_offers`.
-8. Ask the questions of step 2 (tone, brand) and anything else you need BEFORE writing the plan; never write a text version first and ask after. Deliver the plan as a board next to the chat when the board is available (Max; never the phases or angles as chat text there): FIRST `canvas_render` with the diagnosis KPIs and the `campaign-timeline` (each phase audience = the filters you measured in step 5; each target = a baseline source + a bounded `uplift`), as in the `campaign-plan` layout of `canvas_guide`: the board is the plan. Only then, if useful, the written version with [the plan template](references/plan-template.md) as a document (`document_render`) added to the board as a `document` card. Reply with 2 sentences, the `cx-canvas` card and the offer to build phase 1. No board (another MCP client, or the user asked for text only) → the full plan as the reply text. A plan that stays in your reasoning was never delivered.
-9. Only after the plan is delivered, offer concrete next actions: build phase 1 ("Montar fase" on the board creates its new tags and its segment), then build the phase automation or draft its sends in the brand voice. Only execute after the user says yes; the button already asks to confirm.
+8. Ask the questions of step 2 (tone, brand) and anything else you need BEFORE writing the plan; never write a text version first and ask after. Deliver the full plan with [the plan template](references/plan-template.md): in the format your client offers for it (document, board), else as the reply text. A plan that stays in your reasoning was never delivered.
+9. Only after the plan is delivered, prepare the content of the phase sends, then offer to build the phase (its new tags, its segment, its sends as campaign drafts). Per send:
+
+   |channel|content|
+   |-|-|
+   |email|write subject + full email HTML in the brand voice → `mcp__plugin_clickmax_clickmax__email_templates_create` with `customHtml`; the send already has a template → `mcp__plugin_clickmax_clickmax__email_templates_update` on it with `customHtml`, never a second template|
+   |WhatsApp, official number|choose the number that sends, then only an `approved` template of THAT number (template `appId` = the number id; step 6); `mcp__plugin_clickmax_clickmax__gupshup_templates_get` for its variables → fill all of them in order, or none (`paramMapping`)|
+   |WhatsApp, no approved template|no content; say "falta template aprovado" and offer to write variants and save a template draft|
+   |WhatsApp, no connected number|no content; say why|
+   |SMS, Telegram, Instagram|no content: no mass send for these channels|
+
+   Saving a template changes account data → same approval as any write. Drafting, reviewing and scheduling the sends → `clickmax-broadcasts`; the phase automation → `clickmax-flows`. Execute only after the user says yes.
+
 10. Saving the brand voice (only after the user agreed — the save question of step 2, or a later "salva o tom"): `mcp__plugin_clickmax_clickmax__brand_save_draft` with `voiceTone` plus anything the user already stated in this conversation (`businessName`, `businessAudience`, `businessUsp`, words to prefer/avoid in `voiceVocabulary`) — never invent fields. Pass the `id` of the brand in use (the one the user chose, else the snapshot's `brand`); omit `id` only when `brand` was null (the brand is created as the account default). The brand stays a draft, which is enough for the next plan to use the tone. Publish with `mcp__plugin_clickmax_clickmax__brand_mark_ready` only if the user asks and the brand has `businessName`. Without permission to change account settings the save fails: say so and keep the tone for this conversation only.
 
 ## Report
 
 - Open with "Diagnóstico da conta": 4–6 lines, each a number with its source window (base size + trend, campaign open/click baseline, channel mix and trend, relevant tags with sizes, product).
-- Every KPI target shows `baseline -> target` (e.g. "abertura 29,5% -> 33%"). On the board the target is `baseline × (1 + uplift)`: pick the uplift, never the final number, and keep it at or below 0.5.
+- Every KPI target shows `baseline -> target` (e.g. "abertura 29,5% -> 33%"). Target = `baseline × (1 + uplift)`: pick the uplift, never the final number, and keep it at or below 0.5.
 - Every audience shows how it is built in Clickmax and its measured size.
 - Mark anything not measured as `estimativa` explicitly.
 - Tone chosen in this conversation: say in one line whether it was saved to the brand. If the user declined or was never asked, include "salvar o tom na marca" among the next actions.
@@ -79,4 +90,4 @@ Not this skill:
 
 ---
 
-Clickmax skill revision: `22ab2f307171`
+Clickmax skill revision: `0e2eb5585592`

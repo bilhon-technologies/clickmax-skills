@@ -28,7 +28,7 @@ Under `attendant` the template is referenced by name (`content` = `elementName`)
 
 1. `gupshup_templates_list` — an existing `approved` template that already says what the user wants. Nothing to submit, sends today.
 2. `gupshup_templates_library_list` + `gupshup_templates_library_create` — Meta's own pre-vetted library (`UTILITY`/`AUTHENTICATION` only), for generic use cases: OTP, order update, appointment reminder. Near-instant approval. `libraryTemplateName` must come from the list call, never invented; this tool submits to Meta immediately.
-3. `gupshup_templates_create` — author one. Saves a local draft and validates it against Meta's rules first. Then show the exact copy to the user, get their confirmation, and `gupshup_templates_submit`.
+3. `gupshup_templates_create` — author one. Saves a local draft and validates it against Meta's rules first. Then show the exact copy to the user, get their confirmation, and `gupshup_templates_submit`. `file.url` must be a PERMANENT public link: it is read again on every send, so a signed link (`drive_files_download_url`, 300 s) is refused with `TEMPORARY_HEADER_MEDIA_URL`; ask the user to upload the file on the template screen.
 
 Wire the step with `format: 'template'` + `gupshupTemplateId`. `content` in this mode is the template's `elementName`, not prose. Template variables are filled by lead/flow tokens (`{{name}}`, `{{email}}`, `{{custom.<key>}}`), resolved per contact:
 

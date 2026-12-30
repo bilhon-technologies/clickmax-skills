@@ -52,6 +52,15 @@ field is what makes the update reject; use these shapes verbatim.
   — `cta` button + `doneNote` (✓ line) at the end; `redirectUrl` navigates after `text`. URLs
   `http(s)` only, never personal data in them.
 
+Ad pixel on a step: every type except `condition` takes `pixelEvent` (`viewContent` | `contact` |
+`schedule` | `submitApplication` | `completeRegistration` | `initiateCheckout` | `startTrial` |
+`subscribe`) OR `customPixelEvent` (free name, letters/digits/`_`, ≤40, Meta only), fired when the
+visitor reaches the step. `pixelValue?: { amountCents?, currency?, rules?: [{ when: [{ variable, op,
+value? }], amountCents }] }` = the value it carries: cents, first rule whose `when` all match, else
+the default `amountCents`; `variable`/`op` as in `condition`; no `currency` = BRL; no effect without
+an event. Value per profile = `variable: "grade"`, `op: "equals"`, on a step AFTER the scored
+questions. Editing a flow → resend these fields as read, or the step stops firing.
+
 Texts accept `{{first_name}}`, `{{name}}`, `{{email}}`, `{{phone}}`, `{{score}}`, `{{grade}}`,
 `{{answer.<stepId>}}`; an empty variable is removed.
 
@@ -62,7 +71,7 @@ Flow-level `scoring?: { field?, grades?: [{ label, min }], mode?, matrix? }` (�
 highest `min` reached by the score; `field` (native key or `cf.<uuid>`) receives the grade (or
 score) when the flow ends. `mode: "matrix"` + `matrix: { rowStepId, colStepId, cells: [{ row, col,
 grade }], fallback? }` takes the grade from the cell of the two chosen option ids (two option
-questions) instead — use it when the grade is not a sum (e.g. revenue × role); `min` is ignored,
+questions) instead (optional third question: `layerStepId` + `layer` = its option id in EVERY cell) — use it when the grade is not a sum (e.g. revenue × role); `min` is ignored,
 `grades` only list the labels; missing cell/answer = `fallback`.
 Grade labels are free text (`"A"`, `"Hot"`, `"90"`). When the flow ends the session stores `score`
 and `result` (shown in the channel's submissions); the lead only gets them through `field`. The

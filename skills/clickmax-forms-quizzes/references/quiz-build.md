@@ -37,10 +37,17 @@ define both what renders and how it branches. `next` = default-next step id when
 option/button/loading target applies (linear fall-through). Every block shares
 `{ id, displayRule? }` (`displayRule` gates visibility, see Conditions).
 
-`forms_steps_upsert` input = `{ id, stepId?, name?, next?, blocks?, index?, expectedUpdatedAt? }`;
+`forms_steps_upsert` input = `{ id, stepId?, name?, next?, blocks?, pixelEvent?, customPixelEvent?, pixelValue?, index?, expectedUpdatedAt? }`;
 `id` (required) = the quiz id from `forms_create`/`forms_get`, never a step id. It only
 carries step-level fields — theme/settings/qualification/formulas are NOT settable here (use
 `forms_replace_schema`).
+
+Ad pixel on a step: `pixelEvent` (`viewContent` | `contact` | `schedule` | `submitApplication` |
+`completeRegistration` | `initiateCheckout` | `startTrial` | `subscribe`) OR `customPixelEvent` (free
+name, Meta only) fires when the visitor reaches the step. `pixelValue: { amountCents?, currency?,
+rules?: [{ when: [{ field, op, value }], amountCents }] }` = the value it carries, in cents: first
+rule whose `when` all match, else the default; `field` = block id of an EARLIER answer or `$score`,
+`op` as in `displayRule`; no `currency` = BRL. `null` clears a field; omitted = kept.
 
 ## Blocks that drive branching + capture + checkout
 

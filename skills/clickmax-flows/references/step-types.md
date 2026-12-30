@@ -51,6 +51,8 @@
   - `resolveSupportTicket` -> `{ closeReason? }` — some stages require it.
   - `reopenSupportTicket` -> `{}`
 
+  Live chat: `assignConversationTeam` -> `{ teamId }` — moves the contact's ongoing conversation to that team's queue; needs "Receber conversas do Live chat" on the team; never removes whoever is already attending. Output: `applied`, `reason`.
+
   Opportunity actions — all resolve the card as in [which opportunity](#which-opportunity-an-opportunity-action-uses); no open opportunity → step skipped, execution continues. Ids: pipelines `pipelines_list`, stages `stages_list`, attendants `attendants_list`.
   - `setOpportunityField` -> `{ customFieldId, value, writeMode? }` | `customFieldId` = an OPPORTUNITY custom field (`custom_fields_list` with `entityType: 'opportunities'`; a contact field is a no-op) | `value` 1..2000, text with variables/data expressions | `writeMode`: `always` (default) | `ifEmpty`. Coerced to the field type like `updateContactField` (what does not fit is discarded); a value that resolves empty clears nothing.
   - `setOpportunityResponsible` -> `{ attendantId }` — changes the card's responsible WITHOUT moving it. The attendant must belong to the workspace AND to the card's pipeline, else no-op.

@@ -135,3 +135,6 @@ Optional: `logoUrl`, `fontFamily` (`inter` | `system` | `serif`), `backgroundCol
 (`#rrggbb`), `consent.mode: "notice"` (text only, no checkbox), `offerBanner: { enabled, title?,
 highlight?, subtitle?, priceFrom?, priceTo?, note?, countdown?: { enabled, weekday 0–6, time "HH:MM" } }`
 (countdown in Brasília time, renews weekly).
+
+Hosted chat page (`/chat/<slug>` or custom domain), only when asked: `ogTitle` (browser tab + share
+card; empty = attendant/channel name), `ogDescription`, `ogImageUrl` (1.91:1), `faviconUrl` (tab icon).

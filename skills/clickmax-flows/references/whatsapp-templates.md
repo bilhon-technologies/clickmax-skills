@@ -34,6 +34,7 @@ Wire the step with `format: 'template'` + `gupshupTemplateId`. `content` in this
 
 - `paramMapping` = body variables, positional (`{{1}}`, `{{2}}`… in order). Nothing checks the count when saving — read the template's `positionParams` and send one token per variable, or Meta drops the message (#131008).
 - `headerParamMapping` = the ONE variable of a text header (a single token, not an array).
+- `headerParamMapping` on an IMAGE/VIDEO/DOCUMENT template = optional `https://` link of the file for THIS send (one approved template, a different video per message): fixed link, or per contact `{{custom.video}}` / `{{custom.video|https://site.com/default.mp4}}`. Contact without a valid link -> skipped. The link must not expire: never a `drive_files_download_url` (300 s).
 - `buttonParamMapping` = button variables (coupon of a copy-code button, URL suffix), keyed by the button's `order` as a string.
 
 ## Free-text options (`format: 'text'` only)

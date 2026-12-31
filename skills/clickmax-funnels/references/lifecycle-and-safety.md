@@ -10,7 +10,7 @@
 ## What they mean
 
 - `draft` = editable working state
-- `published` = live graph
+- `published` = publish requested or live graph; live only when confirmed → `clickmax-pages` `references/page-design.md` "Go live" step 4
 - `unpublished_changes` = edited after publication; republish required to push changes live
 - `disabled` = offline without deletion
 

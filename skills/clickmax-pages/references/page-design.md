@@ -195,6 +195,17 @@ A created page is a draft with a dead address. Users read "page created" as "pag
    - Client with an approval card (Max chat) → call it: the card IS the question. No `question` or text asking the same first: a clicked option does not count as approval, the user would confirm twice.
    - No card → ask in text and wait for the yes.
    - Declined → stays a draft: say so, with where to publish later. Do not ask again.
-4. Publishing is asynchronous, a success only means it started. Read `mcp__plugin_clickmax_clickmax__pages_get` until `lastPublishedAt` is newer than the publish (funnel: also `mcp__plugin_clickmax_clickmax__funnels_get`, `deployedAt` ≥ `publishedAt`; `deployFailedAt` set → it failed, explain `deployError`), a few tries, then reply with each `pageUrl` and that a new address can take about a minute to open. Not confirmed → say it is still publishing, never that it is live.
+4. A publish success only means it STARTED.
+   - Max chat → the app adds a card that follows it and shows the address once live: say it started and end the reply; no polling, no link as live. User asks later → read once, rules below.
+   - Other clients → read `mcp__plugin_clickmax_clickmax__pages_get` (funnel: `mcp__plugin_clickmax_clickmax__funnels_get`) a few tries, by `publication`:
+
+     |`publication`|Reply|
+     |-|-|
+     |`step: "live"`|live, with each `pageUrl` (page with `lastPublishedAt: null` = taken offline since)|
+     |`errorCode` (funnel: also in `pages[]`)|failed: explain it in plain words, offer to fix and publish again|
+     |`stalled` or still pending|still publishing, never live|
+     |`null` (nothing recorded)|live once `lastPublishedAt` is newer than the publish (funnel: `deployedAt` ≥ `publishedAt`; `deployFailedAt` → failed, explain `deployError`); a new address can take about a minute to open|
+
+   - `publication` present → never confirm by `lastPublishedAt`/`deployedAt`: they change before the address opens.
 
 - After the page exists: edits = [HTML pages](html-pages.md) (`mcp__plugin_clickmax_clickmax__pages_source_patch`), brand color = patch `:root` via `appendCss`. New directions only when the user asks for a new look.

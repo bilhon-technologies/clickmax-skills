@@ -20,7 +20,7 @@ Not this skill:
 - Segment = its synced list: `segments_get` → `listId` → `audience.listIds`.
 - Email needs a CONFIRMED, non-revoked sender (`email_sender_signatures_list`, `confirmed: true` + `revokedAt: null`) to schedule/send; a draft may skip it. Unusable sender → cause via `clickmax-integrations` (domain DNS).
 - WhatsApp has two paths, decided by the sending number (`channel_instances_list`):
-  - official API (`channel: 'gupshup'`) → `whatsapp`: approved template only (free text has no 24h window here). `paramMapping` all or none, one token per `positionParams`: `{{name}}`, `{{email}}`, `{{custom.<key>}}`.
+  - official API (`channel: 'gupshup'`) → `whatsapp`: approved template only (free text has no 24h window here). `paramMapping` all or none, one token per `positionParams`: `{{name}}`, `{{email}}`, `{{custom.<key>}}`. A/B test of images/videos/values → `variants` (2-30, same template, `percentage` sums 100, each fills every variable).
   - WhatsApp Web / QR code (`channel: 'whatsapp_unofficial'`) → `whatsappWeb`: no template, no 24h window; content = a message set, one variant drawn per contact. Variables in the text: `{{name}}`, `{{custom.<key>}}`, `{{name|Cliente}}` = fallback. Connected = `evolution.connectionState: 'open'` or `waha.status: 'WORKING'`; `status: 'live'` alone does not mean connected.
 - Only one kind of number connected → use it and say which. Both kinds → ask which, in one sentence: official = Meta-approved templates, more stable, needs a template per message; WhatsApp Web = ready in minutes with the phone's number, free text with variants, higher ban risk. None → `clickmax-integrations` (connection is done on the connections screen).
 - WhatsApp Web has no fixed batches ("10 every 20 min" does not exist there): pace = `whatsappWeb.rhythm` preset (cautious 25-60 s, balanced 10-35 s, fast 6-15 s between sends, plus a few-minute pause every 25-40 sends), optional business hours and daily cap (only lowers the number's own cap; a new number starts at 200/day and grows with age). Map a batch request to the closest preset + daily cap and tell the user it is not an exact match.
@@ -75,4 +75,4 @@ Not this skill:
 
 ---
 
-Clickmax skill revision: `ecb8a526598a`
+Clickmax skill revision: `9e67ffdc311a`

@@ -35,7 +35,7 @@
   - a workflow without `flowId` is flagged by `funnels_validate.workflowsMissingFlow`
 
 - `quiz`
-  - serves a quiz (`crm.Form` `kind: "quiz"`): link it with `quizFormId` on `funnels_nodes_create`, or link/swap it on an existing node with `funnels_nodes_connect_quiz` (activates the quiz; never delete the node to relink)
+  - serves a quiz (`crm.Form` `kind: "quiz"`): keep it empty in drafts/tests. Only with explicit activation approval link it with `quizFormId` on `funnels_nodes_create`, or link/swap it on an existing node with `funnels_nodes_connect_quiz` (activates the quiz; never delete the node to relink)
   - no page triggers: its exit is "quiz completed", set with `funnels_nodes_connect_quiz` `nextNodeId`; `funnels_triggers_connect` refuses quiz nodes
   - state = `quiz` (`formId`, `url`, `nextNodeId`) in `funnels_structure_get` / `funnels_nodes_get`; `formId: null` = empty node (`pendingSetup: "quiz"`): `funnels_publish` refuses it when listed and the trigger leading to it redirects nowhere
   - a page trigger INTO the quiz (e.g. `contact_captured` → quiz node) is a normal `funnels_triggers_connect` on the page

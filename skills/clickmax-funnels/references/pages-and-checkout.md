@@ -8,7 +8,8 @@ A funnel `page` node is only a graph slot — it has no content until a page is 
 
 |The user wants|Path|
 |-|-|
-|Authored content while Max Maker is available in the workspace|[Max Maker site pages](#max-maker-site-pages) (default over the draft import below)|
+|Max studio funnel|[AI funnel creation](ai-funnel-creation.md), one saved page per step|
+|Max Maker selected|[Max Maker site pages](#max-maker-site-pages)|
 |A ready-made Clickmax design, asked for by the user|`mcp__plugin_clickmax_clickmax__pages_templates_list` → `mcp__plugin_clickmax_clickmax__pages_create` with `templateId`|
 |A page with real copy, sections, and a working form (sales, capture, thank-you, checkout, upsell/downsell)|The authoring pipeline in `clickmax-pages`, ending in `mcp__plugin_clickmax_clickmax__pages_import_html_draft`|
 |A plain checkout, no design asked|`mcp__plugin_clickmax_clickmax__pages_create` `type: "checkout"` + `offerId`, no `templateId` ([checkout page](#checkout-page))|

@@ -15,7 +15,7 @@ Sources (adapted and condensed, not copied): direction process from Anthropic `f
 - Must know before drafting: what is sold (subject), audience, page job (= recipe: `capture` | `sales` | `thank-you` | `upsell` | `downsell` | `checkout`), brand assets that exist (logo, colors, photos). Unknown subject → propose one concrete subject + audience + job and confirm.
 - Short, vague or personal request ("a site for my cat", a hobby, a small local business) → subject and job are already known: draft without questions, unknown facts as markers, asked with the delivery.
 - Fill before marking: collect every content fact from the request, the whole conversation and the account (product/offer → `clickmax-products`/`clickmax-offers`; brand/logo/style guide → `mcp__plugin_clickmax_clickmax__pages_generation_context_get`) and write it as real text.
-- Bracket marker (below) only for a fact the page needs AND that cannot be inferred safely: price, dates, social-proof numbers, real testimonials, guarantee, delivery links. Supporting copy (benefits, objections, FAQ, subheads) → plausible copy from the brief, never a marker. Markers do NOT block drafting; they block approval → [content discovery](content-discovery.md).
+- Bracket marker (below) only for a fact the page needs AND that cannot be inferred safely: price, dates, social-proof numbers, real testimonials, guarantee, delivery links. Supporting copy (benefits, objections, FAQ, subheads) → plausible copy from the brief, never a marker. Markers do not block authorized unpublished funnel drafts. Resolve them before publishing → [content discovery](content-discovery.md).
 - Video/photos: a direction with a VSL or photos and no asset in the brief → ask with the delivery of the directions, never before it (is there a video? link or Vturb? photos of the product/author?); meanwhile `data-cx-video` / `data-cx-image-slot` with a hint that says what goes there.
 - Count: what the user asked, minimum 2; unsaid → 3. Each extra direction must earn its place.
 - Funnel with several pages → directions only for the first page; the rest go into the same design ([more pages](#more-pages-of-the-same-funnel)).
@@ -161,7 +161,11 @@ Same design, every version side by side, edited by hand by the user. Steps 3–7
 
 ### More pages of the same funnel
 
-- "Follow B and make the thank-you / capture page" ("segue a B e cria captura e obrigado") → new artboards in the SAME design (`page_design_update` `add`, one per page), never a new design and never real pages (no `page_design_approve`, no project lookup); a separate design only when the user asks for one.
+Explicit funnel creation (including a submitted guide) → follow the `clickmax-funnels` AI workflow. A request for structure and capture first authorizes saving and linking that capture now. Ask for the requested review only after checking both. Approval of both releases every remaining page in the map, through thank-you. For `funnel_draft_sync` put the returned primaryCtaId on the primary next-step CTA, verify its presence after saving, and use the returned keys as `funnelStep`, never create a second graph or switch to a Max App. On failure reconcile before retry. An artboard alone has no pageId.
+
+For visual exploration only:
+
+- "Follow B and make the thank-you / capture page" ("segue a B e cria captura e obrigado") → new artboards in the SAME design (`page_design_update` `add`, one per page), keep them as artboards until the user asks for real pages (no `page_design_approve`, no project lookup); a separate design only when the user asks for one.
 - Name = direction letter + page: `B · Captura`, `B · Obrigado` (page names in the user's language).
 - Same `<style>` as the chosen direction (`:root` `--cx-*`, fonts, buttons, section rhythm); only content and the page's recipe sections change. Each page keeps the integration contract (capture → `form[data-cx-ingest-form]`, sales → `data-cx-cta="checkout"`, thank-you → no checkout).
 - Limit = 12 artboards and 2.4 MB of HTML per design (3 directions + a full funnel fit). Full → remove the discarded directions first, after the user picked one.
@@ -170,13 +174,13 @@ Same design, every version side by side, edited by hand by the user. Steps 3–7
   1. `page_design_check` (Max chat) or `mcp__plugin_clickmax_clickmax__pages_design_analyze` (HTML in hand): lists CTAs by intent, videos, checkout, `[...]` tokens, empty image slots, contract `issues`. `error` → fix the artboard (`page_design_update`) first.
   2. Ask only what it lists as missing ([content discovery](content-discovery.md)): each token's real text or `null` (removes its sentence); a token without an answer is NOT required → stays on the page as written (`PLACEHOLDER_KEPT` warning; the pages list warns before publishing), so never block creation on it; WhatsApp number with country code, video (Vturb embed code, YouTube/Vimeo link, or remove), offer (`offerId`) or external checkout, or no checkout (`removeCheckout`), placement.
   3. `page_design_approve` (Max chat; reads the current artboard, manual edits included) or `mcp__plugin_clickmax_clickmax__pages_create_from_design` (HTML + `design` origin): converts the markers (table above), keeps section/CTA/form ids, creates the `html` page as a draft with a `conversion` revision. The studio button "Criar página com esta versão" does the same.
-  4. Inspect the draft → [go live](#go-live).
+  4. Inspect the draft. For a planned funnel return to its remaining steps or review gate before [go live](#go-live).
 - Existing page ("apply B to page X", new look for a page): which page unclear → ask. `v3` page (old editor) → the apply answers `PAGE_NOT_HTML`: offer to move the page to the new editor ([HTML pages](html-pages.md)) and go on only if the user accepts. Steps 1–2, then:
   1. Check: `page_design_apply` with `dryRun: true` (chat) or `mcp__plugin_clickmax_clickmax__pages_apply_design_check` (HTML in hand); writes nothing. `lostBindings` non-empty = funnel triggers bound to element ids the design lacks → would stop firing: name them (`label`/`triggerType`) and apply only after the user confirms.
   2. Apply: `page_design_apply` (chat) or `mcp__plugin_clickmax_clickmax__pages_apply_design` (`pageId`, `baseRevision` = `contentRevision` from the check or `mcp__plugin_clickmax_clickmax__pages_source_get`, HTML, the same `choices`, `design` origin): same conversion, the page keeps its id, address, domain and funnel; previous document stays a restorable revision. Still a draft change → publish only as a separate approved step. No catalog design in the manifest unless the direction was built on one.
-- Funnel with the design's pages:
+- Outside a saved funnel plan, assembling a funnel with the design's pages:
   1. Project = the project of the pages already created from the design (`page_design_check` `pages` or a `<page_design_page_link>` note, both include studio-button pages); never ask it again. None yet → ask once (`clickmax-projects`); never pick a project by name yourself.
-  2. Funnel, BEFORE the pages so they are created with its `funnelId`: the one the existing pages already belong to (`funnelId` in `pages`/the note) | the one the user named | else a NEW funnel in that project (`clickmax-funnels`). An existing funnel of the project with other pages is never reused by name, and its pages are never replaced without asking.
+  2. Funnel, BEFORE the pages so they are created with its `funnelId`: the one the existing pages already belong to (`funnelId` in `pages`/the note) | the one the user named | else a NEW funnel in that project (`clickmax-funnels`). Missing or ambiguous membership → inspect `mcp__plugin_clickmax_clickmax__pages_list` and verify the page ID before creating a funnel. An existing funnel of the project with other pages is never reused by name, and its pages are never replaced without asking.
   3. Every artboard still without a page → `page_design_approve` in ONE call (`pages[]`, same `placement`), or `mcp__plugin_clickmax_clickmax__pages_create_from_design` per artboard with the same `projectId` + `funnelId`. An artboard that already has a page → reuse that `pageId`.
   4. Page nodes in visitor order (capture → sales → checkout → upsell/downsell → thank-you) → `mcp__plugin_clickmax_clickmax__funnels_nodes_connect_page` per page → route each node to the next → `mcp__plugin_clickmax_clickmax__funnels_validate`.
   5. Report the funnel and each linked page → [go live](#go-live).
@@ -184,7 +188,7 @@ Same design, every version side by side, edited by hand by the user. Steps 3–7
 
 ### Go live
 
-A created page is a draft with a dead address. Users read "page created" as "page live", so never end there: ask to publish in the same turn.
+For a requested review gate, unfinished plan, explicit draft or test, stop before publication and report pending items. Otherwise, a created page is a draft with a dead address. Users read "page created" as "page live", so never end there: ask to publish in the same turn.
 
 1. Destination, only when the request did not say it, ONE `question`:
    - one page → keep it standalone (first option) | an existing funnel | a new funnel

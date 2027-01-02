@@ -9,7 +9,7 @@ makes `mcp__plugin_clickmax_clickmax__forms_steps_upsert` reject and loop.
 Build a quiz INCREMENTALLY on top of the server-generated seed. Never re-emit a whole hand-authored
 schema and re-try on rejection.
 
-1. `mcp__plugin_clickmax_clickmax__forms_create` with `{ name, kind: 'quiz' }` and **NO `schema`** → returns a complete
+1. `mcp__plugin_clickmax_clickmax__forms_create` with `{ name, kind: 'quiz', status: 'draft' }` and **NO `schema`** → returns a complete
    valid seed (valid `theme`/`settings` + one step: a `text` block + an `options` block). This is the
    only reliable way to get a valid `theme`/`settings` — do not author them by hand.
 2. `mcp__plugin_clickmax_clickmax__forms_get` by the returned `id` → read `schema.steps[].id`, `schema.theme`,
@@ -20,11 +20,14 @@ schema and re-try on rejection.
    - pass `stepId` → edits that step; `blocks` REPLACES that one step's block list (send the full
      list for that step, not the whole quiz). `name`/`next` optional.
    - the server merges into the freshest saved quiz, so untouched steps are never dropped.
-   - pass `expectedUpdatedAt` (from step 2) for lost-update protection.
+   - edit the seed first. Use the latest `updatedAt` as `expectedUpdatedAt`, refresh after EACH save, collect real step IDs before wiring targets.
+   - On a conflict or lost response read the same quiz, compare IDs and content. Reuse a saved step. Retry only a confirmed missing change once after correction. If ambiguous or still blocked, stop and report quiz ID, step IDs and outstanding work. In draft mode leave activation and linking via `quizFormId` pending.
 4. Wholesale theme/settings/qualification edits → `mcp__plugin_clickmax_clickmax__forms_replace_schema` (entire document + `expectedUpdatedAt`).
    Prefer step-upsert for structure; use replace ONLY for global fields.
-5. Publish with `mcp__plugin_clickmax_clickmax__forms_update` `{ status: 'active' }`. `paused` takes it offline.
+5. Only with explicit permission publish with `mcp__plugin_clickmax_clickmax__forms_update` `{ status: 'active' }`. `paused` takes it offline.
    `mcp__plugin_clickmax_clickmax__forms_update` CANNOT touch `schema`, so it can never clobber quiz content.
+
+Before finishing, read the saved schema. Trace each answer through option goto, button target, loading goto, step next and finally order. Check every target exists, no path revisits a step, required capture cannot be skipped and results never fall through to another segment. Use a shared final step after separate results if needed. An unreachable result, missing checkout or loop stays pending. Do not submit real leads to test.
 
 Rule: one `forms_steps_upsert` per step, built on the seed. If a call is rejected, FIX that one
 payload against the shapes below — do NOT recreate the quiz or re-emit the whole schema. A second
@@ -66,8 +69,8 @@ VTurb) or a direct video file url; autoplay always starts muted. The load-bearin
   "type": "options",
   "title": "Qual seu nível?",
   "options": [
-    { "id": "o1", "label": "Iniciante", "score": 1, "goto": "step-iniciante" },
-    { "id": "o2", "label": "Avançado", "score": 5, "goto": "step-avancado" }
+    { "id": "o1", "label": "Iniciante", "score": 1, "goto": "step_iniciante" },
+    { "id": "o2", "label": "Avançado", "score": 5, "goto": "step_avancado" }
   ],
   "layout": "list",
   "required": true
@@ -111,7 +114,7 @@ VTurb) or a direct video file url; autoplay always starts muted. The load-bearin
   "type": "button",
   "label": "Ver meu resultado",
   "action": "goto",
-  "target": "step-resultado",
+  "target": "step_resultado",
   "variant": "solid"
 }
 ```
@@ -127,7 +130,7 @@ VTurb) or a direct video file url; autoplay always starts muted. The load-bearin
   "type": "loading",
   "label": "Analisando…",
   "durationMs": 2500,
-  "goto": "step-avancado",
+  "goto": "step_avancado",
   "displayRule": { "when": [{ "field": "$score", "op": "gte", "value": 5 }] }
 }
 ```
@@ -233,7 +236,7 @@ absent/empty ⇒ always render.
 A result step holds an `offer` block whose `checkoutUrl` (+ `offerId`, `ctaLabel`) sends the visitor
 to checkout. To route "advanced vs beginner checkout by answer":
 
-1. Two result steps (e.g. `step-avancado`, `step-iniciante`), each with its own `offer` block pointing
+1. Two result steps (e.g. `step_avancado`, `step_iniciante`), each with its own `offer` block pointing
    at the correct offer's checkout URL.
 2. Reach them by branching: `option.goto` / `button goto`, or by `option.score` → `loading.displayRule`
    over `$score` → `goto`.

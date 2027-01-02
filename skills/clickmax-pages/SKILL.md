@@ -5,6 +5,8 @@ description: Use when the user wants to create, inspect, restyle, rebuild, clone
 
 ## When this applies
 
+Guide/tutorial text submitted in Max follows the same page workflow as direct input. When the studio is available use [page design](references/page-design.md). For a requested funnel activate `clickmax-funnels` too. Preserve the agreed phase and persist every authorized page, including checkout and thank-you.
+
 Any native Clickmax page job: discovery, inspection, authoring a page with real content, a targeted edit, a clone, configuration, checkout binding, or publication.
 
 Scope boundary — pick the right skill first:
@@ -92,4 +94,4 @@ Scope boundary — pick the right skill first:
 
 ---
 
-Clickmax skill revision: `9e67ffdc311a`
+Clickmax skill revision: `4ec974e55417`
